@@ -1,5 +1,8 @@
 # WINNER — adfrad wordmark
 
+**LOCKED: user-approved 2026-12-26 (HANDOFF D-10).** Do not re-open route
+selection or edit the path data; fill-swap only.
+
 **`adfrad-wordmark.svg` is the mark.** Route B (mirror-bowls), variation v1,
 seed 20413469, rendered by Qwen-Image 2.1 int8 at 1328×768 on 2026-12-26,
 vectorised by `../vectorize_wordmark.py` (single even-odd path, transparent
