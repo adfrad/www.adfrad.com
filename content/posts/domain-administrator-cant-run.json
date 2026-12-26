@@ -1,0 +1,11 @@
+{
+ "slug": "domain-administrator-cant-run",
+ "title": "Domain Administrator Can't Run ActiveSync on Exchange 2010",
+ "published": "2011-01-07T13:31:00.000+00:00",
+ "updated": "2011-01-07T13:31:40.131+00:00",
+ "labels": [
+  "Exchange"
+ ],
+ "url": "https://www.adfrad.com/2011/01/domain-administrator-cant-run.html",
+ "body_html": "<img src=\"assets/images/3f9AcvqV-ex2010-thumb.jpg\">While deploying a new Exchange 2010 server I cam across an annoying issue.\n\nAfter testing the new server, I moved my mailbox over, and everything good, however my phone refused to connect using ActiveSync.\n\nAfter much swearing, and a very useful visit to https://www.testexchangeconnectivity.com, I found out that Domain Admin accounts have Security Permissions inheritance blocked. This meant that the Exchange Servers group did not have the correct permissions on my mailbox.\n\nTo check whether inheritance is disabled on the user:<ol><li>Open <strong>Active Directory Users and Computers</strong>.</li>\n<li>On the menu at the top of the console, click <strong>View</strong> > <strong>Advanced Features</strong>.</li>\n<li>Locate and right-click the mailbox account in the console, and then click <strong>Properties</strong>.</li>\n<li>Click the <strong>Security</strong> tab.</li>\n<li>Click <strong>Advanced</strong>.</li>\n<li>Make sure that the check box for \"Include inheritable permissions from this object's parent\" is selected.</li>\n</ol>A few minutes later I was able to successfully sync my Android phone to my Exchange 2010 server.\n\nI hope this article proves useful, please click on an advert to show your thanks."
+}

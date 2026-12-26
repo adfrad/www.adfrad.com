@@ -1,0 +1,11 @@
+{
+ "slug": "touchpad-settings-keep-reverting-scroll",
+ "title": "Touchpad settings keep reverting - scroll in the wrong direction",
+ "published": "2017-10-01T15:18:00.001+01:00",
+ "updated": "2017-10-01T15:18:51.610+01:00",
+ "labels": [
+  "Win10"
+ ],
+ "url": "https://www.adfrad.com/2017/10/touchpad-settings-keep-reverting-scroll.html",
+ "body_html": "I love my HP Envy, but I hate the way that the touchpad settings keep switching back after a few weeks.\n\nThis is due to the latest Synaptics touchpad drivers being loaded and it overwriting the settings. This is particularly noticeable as the scroll direction switched to \"reverse\"... honestly Synaptics why would you force reverse settings on anyone when it's obviously not the \"right\" way!\n\nAnyway, enough about my pet peeves... how do you fix it.\n\nSimple!\n\nOpen up regedit and go to:\n\nComputer\\HKEY_LOCAL_MACHINE\\SOFTWARE\\Synaptics\\SynTP\\Install\n\nChange the setting DeleteUserSettingsOnUpgrade from 1 to 0#\n\nExit out of regedit, and that should be all you need to do. Your settings will not be overwritten when you get a new version of the touchpad driver."
+}

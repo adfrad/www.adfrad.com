@@ -1,0 +1,28 @@
+Really quick answer to a question I seem to keep looking for....
+
+<img src="assets/images/jf4GhWvU-F5_Logo_Full_Color_JPEG.png">
+
+Q: How do I set up my F5 Load Balancer to output syslog entries to a remote server (e.g. splunk)
+
+A: If you have and LTM v10+
+
+<ol><li>Log in to the command line.</li>
+<li>To add a single remote syslog server, type a command similar to the following:
+
+bigpipe syslog remote server { {host }}
+
+e.g. bigpipe syslog remote server {monitor.company.com {host 192.168.99.99}}
+
+To add multiple remote syslog servers, type a command similar to the following:
+
+bigpipe syslog remote server { {host }  {host } ... }
+
+bigpipe syslog remote server {monitor.company.com {host 192.168.99.99} watcher.company.com {host 192.168.99.88} ... } 
+
+                               </li>
+<li>To save the configuration, type the following command:
+
+bigpipe save</li>
+</ol> More information can be found at <a href="https://support.f5.com/kb/en-us/solutions/public/5000/500/sol5527.html">https://support.f5.com/kb/en-us/solutions/public/5000/500/sol5527.html</a>
+
+ where there is more information about different software versions.

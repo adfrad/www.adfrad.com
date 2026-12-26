@@ -1,0 +1,12 @@
+{
+ "slug": "running-nokia-software-updater-on",
+ "title": "Running Nokia Software Updater on Windows 7 x64",
+ "published": "2009-10-30T14:29:00.003+00:00",
+ "updated": "2009-11-15T18:02:23.873+00:00",
+ "labels": [
+  "Nokia",
+  "Windows7"
+ ],
+ "url": "https://www.adfrad.com/2009/10/running-nokia-software-updater-on.html",
+ "body_html": "I have been running Nokia PC Suite and NSU on my Windows 7 x64 PC with no problems for a while... but now Win7's been officially released, NSU tried to run an upgrade when I ran it, then told me that it doesn't support the operating system!\n\nLooks like someone is covering their backside until they get a copy of Win7 to play with :-)\n\nAnyway, the good news is that it DOES work on Windows 7 32 and 64 bit.\n\n<ol><li>Forget about the automatic updater... </li>\n<li>Download the updater file direct from the <a href=\"http://europe.nokia.com/get-support-and-software/download-software/device-software-update\">nokia site</a></li>\n<li>Right click the file you downloaded and select Properties\n\n<img src=\"assets/images/Ajx5x5cH-nsu.png\"></li>\n<li>Select the compatibilty tab and choose Windows Vista (Service Pack 2)</li>\n<li>Click OK</li>\n<li>Right click on the NokiaSoftwareUpdaterSetup_en.exe file again and select Run as Administrator\n\n<img src=\"assets/images/UzN1ydLw-runs-as-admin.png\"></li>\n<li>Install as usual and away you go!</li>\n</ol>I hope this helps you out.. if it does, please click on the ads on this page to show your appreciation."
+}

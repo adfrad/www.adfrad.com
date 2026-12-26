@@ -1,0 +1,49 @@
+Hopefully you now have a nicely root POV Mobii / Advent Vega (if not, please see <a href="http://www.adfrad.com/2010/12/rooting-your-advent-vega-pov-mobii.html">here</a>).
+
+Now it's time to get a recover image onto your system.
+
+A recovery image is a very basic operating system that allows you to do fundamental operations on the system... for those of you old enough, think of it as a boot floppy disk!
+
+It's a bit complicated to get it set up the first time, but here we go...
+
+First you need to install the <a href="http://developer.android.com/sdk/index.html">Android Development Kit</a>.
+
+Then turn on debugging on your tablet : Settings > Applications > Development > USB Debugging
+
+<img src="assets/images/JZt3M0JQ-debug.png">
+
+Plug in your tablet, and you should see a little bug in the task bar.
+
+Once you have installed the Android Dev Kit (I recommend you install it to the c:\android directory) open up a command prompt and navigate to C:\android\tools
+
+Type: adb devices
+
+You should then see your device listed:
+
+<img src="assets/images/cnT95FMm-devices.png">
+
+If you don't see it you'll need to go to device manager, find the unknown device, and install the ADB driver from C:\android\usb_driver
+
+Now you are ready to start installing the Recovery Image.
+
+Download the recovery image from:
+
+and extract the two files and place them in c:\android\tools
+
+Then run the following commands:
+
+adb push recovery.img /data/local/
+
+adb push flash_image /data/local/
+
+adb shell chmod 4755 /data/local/flash_image
+
+adb shell /data/local/flash_image recovery /data/local/recovery.img
+
+Now all you need is a simple way to reboot your Vega into Recovery Mode: just install <a href="http://draft.blogger.com/goog_1132052338">V</a><a href="http://www.appbrain.com/app/vega-recovery-boot/com.modaco.vegarecoveryboot">ega Recovery Boot</a> from the market. 
+
+<img src="http://chart.apis.google.com/chart?cht=qr&chs=150x150&chl=http://www.appbrain.com/app/com.modaco.vegarecoveryboot?install=web">
+
+Many thanks must must go to Paul at Modaco for <a href="http://android.modaco.com/content/advent-vega-vega-modaco-com/324601/29-nov-2-5-1-3-clockworkmod-for-the-advent-vega/">these instructions</a> (and the file). I'm a subscriber to Modaco, and am very happy with the support for the Advent Vega there.
+
+Hopefuly this proved useful, please click on one of the adverts on this page to show your appreciation.

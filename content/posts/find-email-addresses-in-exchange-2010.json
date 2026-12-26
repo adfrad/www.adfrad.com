@@ -1,0 +1,12 @@
+{
+ "slug": "find-email-addresses-in-exchange-2010",
+ "title": "Find email addresses in Exchange 2010",
+ "published": "2012-01-27T12:18:00.000+00:00",
+ "updated": "2012-01-27T12:18:37.501+00:00",
+ "labels": [
+  "ActiveDirectory",
+  "Exchange"
+ ],
+ "url": "https://www.adfrad.com/2012/01/find-email-addresses-in-exchange-2010.html",
+ "body_html": "The quickest and easiest way to work out who (or what) is using an email address is to open up a PowerShell command window and run:\n\nget-recipient -results unlimited | where {$_.emailaddresses -match \"address@company.com\"} | select name,emailaddresses,recipienttype\n\nfor full details on the result, try\n\nget-recipient -results unlimited | where {$_.emailaddresses -match \"\naddress@company.com \"} | fl"
+}

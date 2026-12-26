@@ -1,0 +1,13 @@
+{
+ "slug": "changing-default-user-and-computer-ou",
+ "title": "Changing the default User and Computer OU",
+ "published": "2011-08-26T15:13:00.000+01:00",
+ "updated": "2011-08-26T15:15:29.765+01:00",
+ "labels": [
+  "ActiveDirectory",
+  "Windows2003",
+  "Windows2008"
+ ],
+ "url": "https://www.adfrad.com/2011/08/changing-default-user-and-computer-ou.html",
+ "body_html": "I like to keep my \"Real\" Users in a separate folder away from all the other system accounts. This ensures that only valid accounts are displayed if you use LDAP lookups for various applications (e.g. a network scanner)\n\nWindows 2003 introduced a couple of new commands that allow you to change the default location:\n\nUsers:\n\nReDirUsr \"OU=RealUsers,DC=domain,DC=com\"\n\nComputers:\n\nReDirCmp \"OU=RealComputers,DC=domain,DC=com\"\n\nYou need to run this on a Domain Controller, and you need the AD to be in Windows 2003 mode as a minimum.\n\nAs you want to ensure the path to the new directory is correct, I recommend <a href=\"http://www.ldapbrowser.com/info_softerra-ldap-browser.htm\">Softerra LDAP browser</a> (it's free) which allows you to connect to the AD with LDAP and copy object locations.\n\nI hope this helps you out...please click on an advert to show your appreciation."
+}

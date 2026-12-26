@@ -98,6 +98,26 @@ These are the nasty ones: the SVG still rendered, just *wrong*.
 
 ## 6. Local findings (this project)
 
+- **Qwen-Image 2.1 int8 renders short lowercase words reliably** — `adfrad`
+  spelled correctly in 60/60 renders (drafts + finals). The duckgoesquack
+  "never generate text" rule is word-specific, not absolute; still spell-check
+  every render by eye (contact sheets make it fast).
+- Wordmark vectorising (see `experiments/adfrad-logo/vectorize_wordmark.py`):
+  - vtracer stacked output = ground path first, then fills, then bg-coloured
+    counter blobs. Drop path 0, merge everything into ONE `fill-rule="evenodd"`
+    path → counters become transparent holes. No bw mode in this vtracer build
+    (`cfg.bw` read-only); call `cfg.convert_file(in, out)`.
+  - Identifying the ground by path-string length is wrong (a full-canvas rect
+    is a tiny path); by raw `d` numbers is wrong (relative curves = deltas).
+    Use stacked order + fill-colour assertion.
+  - IoU audits must compare in matching coordinates — a cropped viewBox
+    stretched over the full-canvas mask reads 0.08 for a perfect trace.
+- Blogger URL anatomy: `…/img/b/<ns>/<UPLOAD-ID>/<sSIZE>/name` — the upload-id
+    is its own segment; group size variants on it, not on the namespace.
+- ComfyUI on this box is NOT auto-started. Launch with
+  `/home/adam/ComfyUI-Installs/ComfyUI/start-comfyui.sh --listen 127.0.0.1 --port 8188`
+  — the launcher carries the ROCm 7.14 idle-spin LD_PRELOAD fix and the shared
+  model-paths YAML. Qwen int8 1152×640 ≈ 10 s, 1328×768 ≈ 15 s.
 - `www.adfrad.com` is Blogger: the Atom feed
   (`/feeds/posts/default?alt=json`) carries full post HTML bodies, so a
   migration needs no HTML scraping. `max-results=150` returned all 74 in one

@@ -1,0 +1,11 @@
+{
+ "slug": "moving-public-folders-from-exchange",
+ "title": "Moving Public Folders from Exchange 2003 to Exchange 2010",
+ "published": "2011-04-11T13:12:00.000+01:00",
+ "updated": "2011-04-11T13:12:27.119+01:00",
+ "labels": [
+  "Exchange"
+ ],
+ "url": "https://www.adfrad.com/2011/04/moving-public-folders-from-exchange.html",
+ "body_html": "Migrating from Exchange 2003 can be a worrisome process.\n\nExchange is probably the most mission critical server in your organisation you want to ensure that no data is lost.\n\nPublic folders are often overlooked and it's only when you get towards decommissioning the server that you start to think about how to get the data off it.\n\nThe concept is easy, Exchange 2003 will only allow you to delete a PF store, if all PFs are replicated on other servers.\n\nMicrosoft have provided a few scripts to help you set up the PF replication they are located on the Ex2010 server in C:\\Program Files\\Microsoft\\Exchange Server\\V14\\Scripts:\n\n<strong>AddReplicaToPFRecursive.ps1</strong> \u2013 adds a server to the replica list for a public folder and subfolders.For example, to add EX2010 as a replica for all public folders on server EX2003 starting at the root folder of \\ you would run this command.<pre>AddReplicaToPFRecursive.ps1 \u2013Server EX2003\n \u2013TopPublicFolder \\ \u2013ServerToAdd EX2010</pre><b>\n\n</b>\n\n<strong>MoveAllReplicas.ps1</strong> \u2013 this script replaces all of the replicas on one server with the new server. It works over the whole Public Folder store so there is no need to specify the root folder.To move all replicas from EX2003 to EX2010 you would run this command.<pre>MoveAllReplicas.ps1 \u2013Server EX2003 \u2013NewServer EX2010</pre><h2>\n\n</h2>To check that the replicas have been set on the folders, you can run:<pre>Get-publicfolder -recurse |fl identity,replicas</pre><h2>Once the replicas are all up to date, you should be able to remove the Ex 2003 public folder store.</h2>\n\n<b>I hope this tip proves useful for you, please remember to click on the ads to show your thanks.</b>"
+}

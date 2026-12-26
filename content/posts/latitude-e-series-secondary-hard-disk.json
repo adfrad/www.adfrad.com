@@ -1,0 +1,11 @@
+{
+ "slug": "latitude-e-series-secondary-hard-disk",
+ "title": "Latitude E Series secondary hard disk",
+ "published": "2009-09-18T13:20:00.004+01:00",
+ "updated": "2010-01-03T18:46:49.674+00:00",
+ "labels": [
+  "Dell"
+ ],
+ "url": "https://www.adfrad.com/2009/09/latitude-e-series-secondary-hard-disk.html",
+ "body_html": "If you have a Dell Latitude E Series laptop you'll probably be very happy with the device (especially if you get the backlit keyboard which allows you to pretend to switch between typing and watching the TV like I do).\n\nAs an IT professional though, you may well have come across the problem of re-imaging these systems, because you need somewhere to store your Ghost or True Image files. Sure you can store them on the network, but a secondary storage device is so much quicker (and if your company is anything like mine, the first you hear about a new joiner is when someone stands at your desk and introduces themselves).\n\n...and so to the Latitude E.\n\nDell can supply a Media Module to give you a second SATA hard disk, but it's external only and only allows you to use a 1.8\" disk. This means that the maximum storage space is compromised and the performance is very poor.\n\nBut we do have another option...\n\nLenovo make a module for their laptops called the ThinkPad Serial ATA Hard Drive Bay Adapter II (Part Number 43R1980) which replaces the removable drive bay with a 2.5\" HDD.\n\n<img src=\"assets/images/lPFopqoK-DSC_0792.JPG\">\n\nSee those two plastic plugs on the back? You don't need 'em. Chop them off with a sharp knife...\n\n<img src=\"assets/images/o2L6SlM1-DSC_0793.JPG\">  \n\nThen fit in your hard disk... in this case a very nice 500Gb one...\n\n<img src=\"assets/images/VZtGUW03-DSC_0796.JPG\">\n\n... and slap it in the drive bay.\n\n<img src=\"assets/images/FILpzaHK-DSC_0801.JPG\">  \n\nIt might be a bit tight, but it does the job and doesn't look wrong if you leave it in there all the time."
+}

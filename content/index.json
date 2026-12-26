@@ -1,0 +1,788 @@
+[
+ {
+  "slug": "adding-time-tracking-time-estimates-to",
+  "title": "Adding Time Tracking / Time Estimates to a Kanban project",
+  "published": "2019-07-09T13:40:00.001+01:00",
+  "updated": "2019-07-09T13:40:46.659+01:00",
+  "labels": [
+   "jira"
+  ],
+  "url": "https://www.adfrad.com/2019/07/adding-time-tracking-time-estimates-to.html"
+ },
+ {
+  "slug": "vagrant-file-sync-in-windows",
+  "title": "Vagrant file sync in Windows",
+  "published": "2018-10-11T21:40:00.000+01:00",
+  "updated": "2018-10-11T21:41:47.444+01:00",
+  "labels": [
+   "Linux",
+   "vagrant",
+   "virtualbox"
+  ],
+  "url": "https://www.adfrad.com/2018/10/vagrant-file-sync-in-windows.html"
+ },
+ {
+  "slug": "installing-latest-version-of-git-on",
+  "title": "Installing latest version of git on Centos",
+  "published": "2018-08-14T09:38:00.003+01:00",
+  "updated": "2018-08-14T09:38:50.078+01:00",
+  "labels": [
+   "Linux"
+  ],
+  "url": "https://www.adfrad.com/2018/08/installing-latest-version-of-git-on.html"
+ },
+ {
+  "slug": "enabling-mac-to-use-pc-keyboard-with",
+  "title": "Fixing a PC Keyboard on a Mac (Home and End keys)",
+  "published": "2018-07-26T08:05:00.000+01:00",
+  "updated": "2018-07-26T08:07:34.207+01:00",
+  "labels": [
+   "mac"
+  ],
+  "url": "https://www.adfrad.com/2018/07/enabling-mac-to-use-pc-keyboard-with.html"
+ },
+ {
+  "slug": "ubuntu-184-right-click-doesnt-work-on",
+  "title": "Ubuntu 18.4 - Right click doesn't work on the touchpad",
+  "published": "2018-05-07T11:22:00.000+01:00",
+  "updated": "2018-05-07T11:22:01.018+01:00",
+  "labels": [
+   "Linux",
+   "Ubuntu"
+  ],
+  "url": "https://www.adfrad.com/2018/05/ubuntu-184-right-click-doesnt-work-on.html"
+ },
+ {
+  "slug": "automatically-remove-old-kernels",
+  "title": "Automatically remove old kernels versions",
+  "published": "2018-01-13T18:25:00.001+00:00",
+  "updated": "2018-01-14T15:16:34.857+00:00",
+  "labels": [
+   "Linux"
+  ],
+  "url": "https://www.adfrad.com/2018/01/automatically-remove-old-kernels.html"
+ },
+ {
+  "slug": "get-graylog-running-on-port-80-instead",
+  "title": "Get graylog running on port 80 instead of 9000",
+  "published": "2017-10-05T16:23:00.000+01:00",
+  "updated": "2017-10-05T16:23:32.220+01:00",
+  "labels": [
+   "Linux",
+   "graylog",
+   "logging"
+  ],
+  "url": "https://www.adfrad.com/2017/10/get-graylog-running-on-port-80-instead.html"
+ },
+ {
+  "slug": "touchpad-settings-keep-reverting-scroll",
+  "title": "Touchpad settings keep reverting - scroll in the wrong direction",
+  "published": "2017-10-01T15:18:00.001+01:00",
+  "updated": "2017-10-01T15:18:51.610+01:00",
+  "labels": [
+   "Win10"
+  ],
+  "url": "https://www.adfrad.com/2017/10/touchpad-settings-keep-reverting-scroll.html"
+ },
+ {
+  "slug": "using-redis-failover-with-f5-and-kemp",
+  "title": "Using redis failover with F5 and Kemp load balancers",
+  "published": "2017-07-17T13:23:00.001+01:00",
+  "updated": "2017-07-17T13:23:48.676+01:00",
+  "labels": [
+   "F5",
+   "Kemp"
+  ],
+  "url": "https://www.adfrad.com/2017/07/using-redis-failover-with-f5-and-kemp.html"
+ },
+ {
+  "slug": "setting-up-redis-sentinel-as-service-in",
+  "title": "Setting up Redis Sentinel as a service in Ubuntu",
+  "published": "2017-06-21T14:58:00.001+01:00",
+  "updated": "2017-06-21T15:14:26.289+01:00",
+  "labels": [
+   "Linux",
+   "Redis",
+   "Ubuntu"
+  ],
+  "url": "https://www.adfrad.com/2017/06/setting-up-redis-sentinel-as-service-in.html"
+ },
+ {
+  "slug": "configuring-graylog-for-ldap-and-active",
+  "title": "Configuring Graylog for LDAP and Active Directory",
+  "published": "2017-03-01T23:22:00.000+00:00",
+  "updated": "2017-03-01T23:22:14.916+00:00",
+  "labels": [
+   "graylog",
+   "monitoring"
+  ],
+  "url": "https://www.adfrad.com/2017/03/configuring-graylog-for-ldap-and-active.html"
+ },
+ {
+  "slug": "disable-shutdown-and-suspend-start-menu",
+  "title": "Disable Shutdown and Suspend start menu on Windows 10 Home",
+  "published": "2017-02-27T15:09:00.001+00:00",
+  "updated": "2017-02-27T15:09:26.226+00:00",
+  "labels": [],
+  "url": "https://www.adfrad.com/2017/02/disable-shutdown-and-suspend-start-menu.html"
+ },
+ {
+  "slug": "very-slow-disk-access-with-vmware-esx",
+  "title": "Very slow disk access with VMware ESX and HP Gen8 Microserver",
+  "published": "2017-01-29T12:28:00.000+00:00",
+  "updated": "2018-03-17T17:40:05.769+00:00",
+  "labels": [
+   "ESX",
+   "Gen8",
+   "HP",
+   "Hardware",
+   "vmware"
+  ],
+  "url": "https://www.adfrad.com/2017/01/very-slow-disk-access-with-vmware-esx.html"
+ },
+ {
+  "slug": "idrac-6-communication-failure-on-pe-710",
+  "title": "iDRAC 6 communication failure on PE 710",
+  "published": "2017-01-23T14:54:00.002+00:00",
+  "updated": "2017-01-23T14:54:55.115+00:00",
+  "labels": [],
+  "url": "https://www.adfrad.com/2017/01/idrac-6-communication-failure-on-pe-710.html"
+ },
+ {
+  "slug": "ms-onenote-onedrive-stops-syncing-using",
+  "title": "MS OneNote / OneDrive stops syncing using Pi-Hole",
+  "published": "2017-01-02T16:43:00.002+00:00",
+  "updated": "2017-01-02T16:43:45.030+00:00",
+  "labels": [
+   "microsoft",
+   "onenote",
+   "pi-hole",
+   "pihole"
+  ],
+  "url": "https://www.adfrad.com/2017/01/ms-onenote-onedrive-stops-syncing-using.html"
+ },
+ {
+  "slug": "static-addresses-with-graylog",
+  "title": "Static addresses with Graylog",
+  "published": "2016-12-21T10:19:00.000+00:00",
+  "updated": "2016-12-21T10:19:01.764+00:00",
+  "labels": [
+   "Linux",
+   "graylog",
+   "logging",
+   "monitoring"
+  ],
+  "url": "https://www.adfrad.com/2016/12/static-addresses-with-graylog.html"
+ },
+ {
+  "slug": "resize-lvm-in-centos-7-using-gparted",
+  "title": "Resize LVM in Centos 7 using gparted",
+  "published": "2016-11-29T17:29:00.000+00:00",
+  "updated": "2017-03-16T16:46:00.440+00:00",
+  "labels": [
+   "Linux"
+  ],
+  "url": "https://www.adfrad.com/2016/11/resize-lvm-in-centos-7-using-gparted.html"
+ },
+ {
+  "slug": "connecting-esxi-6-to-unraid-nfs-share",
+  "title": "Connecting ESXi 6 to a Unraid NFS share",
+  "published": "2016-09-08T11:10:00.003+01:00",
+  "updated": "2016-09-08T11:10:53.801+01:00",
+  "labels": [],
+  "url": "https://www.adfrad.com/2016/09/connecting-esxi-6-to-unraid-nfs-share.html"
+ },
+ {
+  "slug": "automating-with-energenie-mihome_99",
+  "title": "Automating with the Energenie MiHome controller: The API",
+  "published": "2016-07-31T17:52:00.002+01:00",
+  "updated": "2016-07-31T17:53:59.511+01:00",
+  "labels": [
+   "Energenie",
+   "MiHome",
+   "tips"
+  ],
+  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome_99.html"
+ },
+ {
+  "slug": "automating-with-energenie-mihome_31",
+  "title": "Automating with the Energenie MiHome controller: The Android app, and IFTTT",
+  "published": "2016-07-31T17:33:00.002+01:00",
+  "updated": "2016-07-31T17:35:19.902+01:00",
+  "labels": [
+   "Energenie",
+   "MiHome",
+   "tips"
+  ],
+  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome_31.html"
+ },
+ {
+  "slug": "automating-with-energenie-mihome",
+  "title": "Automating with the Energenie MiHome controller: Initial setup",
+  "published": "2016-07-23T16:26:00.003+01:00",
+  "updated": "2016-07-23T16:26:55.844+01:00",
+  "labels": [
+   "Energenie",
+   "MiHome",
+   "tips"
+  ],
+  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome.html"
+ },
+ {
+  "slug": "sync-pidgin-logs-betoeen-systems-using",
+  "title": "Sync Pidgin logs between systems using Dropbox, Google Drive or OneDrive",
+  "published": "2014-04-16T13:16:00.001+01:00",
+  "updated": "2015-01-09T10:24:29.803+00:00",
+  "labels": [
+   "dropbox",
+   "gdrive",
+   "livedrive",
+   "pidgin",
+   "sync"
+  ],
+  "url": "https://www.adfrad.com/2014/04/sync-pidgin-logs-betoeen-systems-using.html"
+ },
+ {
+  "slug": "notepad-tips",
+  "title": "Notepad++ Tips",
+  "published": "2014-04-14T08:57:00.000+01:00",
+  "updated": "2015-01-09T10:24:01.229+00:00",
+  "labels": [
+   "notepad++",
+   "tips"
+  ],
+  "url": "https://www.adfrad.com/2014/04/notepad-tips.html"
+ },
+ {
+  "slug": "rename-windows-72008-in-powershell",
+  "title": "Rename Windows 7/2008 in Powershell",
+  "published": "2013-03-18T17:27:00.002+00:00",
+  "updated": "2013-03-18T18:17:56.326+00:00",
+  "labels": [
+   "powershell"
+  ],
+  "url": "https://www.adfrad.com/2013/03/rename-windows-72008-in-powershell.html"
+ },
+ {
+  "slug": "encrypting-passwords-in-cisco-routers",
+  "title": "Encrypting passwords in Cisco Routers",
+  "published": "2013-01-18T12:27:00.000+00:00",
+  "updated": "2013-01-21T11:08:25.063+00:00",
+  "labels": [
+   "Cisco"
+  ],
+  "url": "https://www.adfrad.com/2013/01/encrypting-passwords-in-cisco-routers.html"
+ },
+ {
+  "slug": "improving-arcserve-aws-s3-backup-speeds",
+  "title": "Improving ArcServe AWS S3 backup speeds",
+  "published": "2012-12-10T11:27:00.003+00:00",
+  "updated": "2012-12-10T11:27:53.167+00:00",
+  "labels": [
+   "ArcServe",
+   "CA"
+  ],
+  "url": "https://www.adfrad.com/2012/12/improving-arcserve-aws-s3-backup-speeds.html"
+ },
+ {
+  "slug": "accessing-external-nat-ips-on-cisco-asa",
+  "title": "Accessing External NAT IPs on a Cisco ASA",
+  "published": "2012-09-13T14:54:00.003+01:00",
+  "updated": "2012-09-13T14:54:39.338+01:00",
+  "labels": [
+   "ASA",
+   "Cisco"
+  ],
+  "url": "https://www.adfrad.com/2012/09/accessing-external-nat-ips-on-cisco-asa.html"
+ },
+ {
+  "slug": "mcafee-hips-breaks-iis-when-uninstalling",
+  "title": "McAfee HIPS breaks IIS when uninstalling",
+  "published": "2012-08-23T14:03:00.002+01:00",
+  "updated": "2012-08-23T14:03:56.777+01:00",
+  "labels": [
+   "HIPS",
+   "McAfee",
+   "Windows2008"
+  ],
+  "url": "https://www.adfrad.com/2012/08/mcafee-hips-breaks-iis-when-uninstalling.html"
+ },
+ {
+  "slug": "default-calendar-permissions-for",
+  "title": "Default Calendar Permissions for Resources",
+  "published": "2012-08-16T15:03:00.001+01:00",
+  "updated": "2012-08-16T15:03:32.746+01:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2012/08/default-calendar-permissions-for.html"
+ },
+ {
+  "slug": "dell-md3200i-vmware-esx-hanging-issues",
+  "title": "Dell MD3200i + VMware ESX hanging issues",
+  "published": "2012-04-19T14:27:00.002+01:00",
+  "updated": "2012-04-19T14:29:11.563+01:00",
+  "labels": [
+   "Dell",
+   "ESX",
+   "SAN",
+   "vmware"
+  ],
+  "url": "https://www.adfrad.com/2012/04/dell-md3200i-vmware-esx-hanging-issues.html"
+ },
+ {
+  "slug": "cant-open-discovery-search-mailbox",
+  "title": "Can't open Discovery Search Mailbox",
+  "published": "2012-04-18T17:55:00.003+01:00",
+  "updated": "2012-04-18T17:56:10.860+01:00",
+  "labels": [
+   "ActiveDirectory",
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2012/04/cant-open-discovery-search-mailbox.html"
+ },
+ {
+  "slug": "exchange-2010-litigation-hold-now-what",
+  "title": "Exchange 2010 Litigation Hold - Now What Do I Do?",
+  "published": "2012-04-18T17:41:00.000+01:00",
+  "updated": "2012-04-18T17:41:47.617+01:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2012/04/exchange-2010-litigation-hold-now-what.html"
+ },
+ {
+  "slug": "adding-net-35-to-windows-2008-r2",
+  "title": "Adding .NET 3.5 to Windows 2008 R2",
+  "published": "2012-03-12T18:21:00.002+00:00",
+  "updated": "2012-03-12T18:21:15.608+00:00",
+  "labels": [],
+  "url": "https://www.adfrad.com/2012/03/adding-net-35-to-windows-2008-r2.html"
+ },
+ {
+  "slug": "finding-whos-using-your-bandwidth-on",
+  "title": "Finding who's using your bandwidth on Cisco ASA",
+  "published": "2012-02-16T14:35:00.002+00:00",
+  "updated": "2012-02-16T14:35:45.144+00:00",
+  "labels": [
+   "ASA",
+   "Cisco",
+   "Firewall"
+  ],
+  "url": "https://www.adfrad.com/2012/02/finding-whos-using-your-bandwidth-on.html"
+ },
+ {
+  "slug": "find-email-addresses-in-exchange-2010",
+  "title": "Find email addresses in Exchange 2010",
+  "published": "2012-01-27T12:18:00.000+00:00",
+  "updated": "2012-01-27T12:18:37.501+00:00",
+  "labels": [
+   "ActiveDirectory",
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2012/01/find-email-addresses-in-exchange-2010.html"
+ },
+ {
+  "slug": "thumbsdb-cant-be-deleted-because-its-in",
+  "title": "thumbs.db can't be deleted because it's in use",
+  "published": "2012-01-01T13:30:00.002+00:00",
+  "updated": "2012-01-01T13:30:53.002+00:00",
+  "labels": [
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2012/01/thumbsdb-cant-be-deleted-because-its-in.html"
+ },
+ {
+  "slug": "expanding-lvm-linux-partition",
+  "title": "Expanding a LVM linux partition",
+  "published": "2011-12-08T15:14:00.001+00:00",
+  "updated": "2011-12-28T23:02:46.808+00:00",
+  "labels": [
+   "Linux"
+  ],
+  "url": "https://www.adfrad.com/2011/12/expanding-lvm-linux-partition.html"
+ },
+ {
+  "slug": "backing-up-ex2010-mailboxes-to-pst",
+  "title": "Backing up Ex2010 mailboxes to PST",
+  "published": "2011-11-29T20:47:00.001+00:00",
+  "updated": "2012-08-22T15:02:08.377+01:00",
+  "labels": [
+   "ActiveDirectory",
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2011/11/backing-up-ex2010-mailboxes-to-pst.html"
+ },
+ {
+  "slug": "configuring-room-finder-lists-in",
+  "title": "Configuring Room Finder Lists in Exchange 2010",
+  "published": "2011-10-13T14:27:00.001+01:00",
+  "updated": "2011-10-13T14:27:52.145+01:00",
+  "labels": [],
+  "url": "https://www.adfrad.com/2011/10/configuring-room-finder-lists-in.html"
+ },
+ {
+  "slug": "microsoft-seem-to-make-every-effort-to",
+  "title": "",
+  "published": "2011-09-06T16:17:00.002+01:00",
+  "updated": "2011-09-06T16:17:48.173+01:00",
+  "labels": [
+   "Windows2003",
+   "Windows2008",
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2011/09/microsoft-seem-to-make-every-effort-to.html"
+ },
+ {
+  "slug": "changing-default-user-and-computer-ou",
+  "title": "Changing the default User and Computer OU",
+  "published": "2011-08-26T15:13:00.000+01:00",
+  "updated": "2011-08-26T15:15:29.765+01:00",
+  "labels": [
+   "ActiveDirectory",
+   "Windows2003",
+   "Windows2008"
+  ],
+  "url": "https://www.adfrad.com/2011/08/changing-default-user-and-computer-ou.html"
+ },
+ {
+  "slug": "0x8007010b-errors-in-task-scheduler",
+  "title": "0x8007010b errors in Task Scheduler",
+  "published": "2011-08-16T11:31:00.003+01:00",
+  "updated": "2011-08-16T11:31:46.861+01:00",
+  "labels": [
+   "Windows2008",
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2011/08/0x8007010b-errors-in-task-scheduler.html"
+ },
+ {
+  "slug": "f5-url-and-uri-variables",
+  "title": "F5 URL and URI Variables",
+  "published": "2011-08-05T16:01:00.001+01:00",
+  "updated": "2011-08-05T16:03:26.723+01:00",
+  "labels": [
+   "F5"
+  ],
+  "url": "https://www.adfrad.com/2011/08/f5-url-and-uri-variables.html"
+ },
+ {
+  "slug": "moving-public-folders-from-exchange",
+  "title": "Moving Public Folders from Exchange 2003 to Exchange 2010",
+  "published": "2011-04-11T13:12:00.000+01:00",
+  "updated": "2011-04-11T13:12:27.119+01:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2011/04/moving-public-folders-from-exchange.html"
+ },
+ {
+  "slug": "setting-up-exchange-2010-to-relay",
+  "title": "Setting up Exchange 2010 to relay",
+  "published": "2011-04-04T15:52:00.002+01:00",
+  "updated": "2011-04-04T15:56:32.085+01:00",
+  "labels": [
+   "Exchange",
+   "Windows2008"
+  ],
+  "url": "https://www.adfrad.com/2011/04/setting-up-exchange-2010-to-relay.html"
+ },
+ {
+  "slug": "domain-administrator-cant-run",
+  "title": "Domain Administrator Can't Run ActiveSync on Exchange 2010",
+  "published": "2011-01-07T13:31:00.000+00:00",
+  "updated": "2011-01-07T13:31:40.131+00:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2011/01/domain-administrator-cant-run.html"
+ },
+ {
+  "slug": "tweak-for-more-battery-life-on-advent",
+  "title": "Tweak for more battery life on the Advent Vega",
+  "published": "2011-01-01T21:42:00.000+00:00",
+  "updated": "2011-01-01T21:42:23.862+00:00",
+  "labels": [
+   "Android",
+   "vega"
+  ],
+  "url": "https://www.adfrad.com/2011/01/tweak-for-more-battery-life-on-advent.html"
+ },
+ {
+  "slug": "advent-vega-restore-procedure",
+  "title": "Advent Vega Restore Procedure",
+  "published": "2010-12-30T21:57:00.000+00:00",
+  "updated": "2010-12-30T21:57:55.491+00:00",
+  "labels": [
+   "Android",
+   "vega"
+  ],
+  "url": "https://www.adfrad.com/2010/12/advent-vega-restore-procedure.html"
+ },
+ {
+  "slug": "installing-recovery-image-clockworkmod",
+  "title": "Installing a recovery image (Clockworkmod) onto your Advent Vega / POV Mobii",
+  "published": "2010-12-27T13:55:00.000+00:00",
+  "updated": "2010-12-27T13:55:49.587+00:00",
+  "labels": [
+   "Android",
+   "vega"
+  ],
+  "url": "https://www.adfrad.com/2010/12/installing-recovery-image-clockworkmod.html"
+ },
+ {
+  "slug": "rooting-your-advent-vega-pov-mobii",
+  "title": "Rooting your Advent Vega / POV Mobii",
+  "published": "2010-12-26T16:46:00.002+00:00",
+  "updated": "2010-12-29T11:50:06.896+00:00",
+  "labels": [
+   "Android",
+   "vega"
+  ],
+  "url": "https://www.adfrad.com/2010/12/rooting-your-advent-vega-pov-mobii.html"
+ },
+ {
+  "slug": "exchange-20102007-servers-not-routing",
+  "title": "Exchange 2010/2007 servers not routing email internally",
+  "published": "2010-12-23T15:38:00.001+00:00",
+  "updated": "2010-12-23T15:39:32.438+00:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2010/12/exchange-20102007-servers-not-routing.html"
+ },
+ {
+  "slug": "boxee-box-displays-subtitles-in-mkv",
+  "title": "Boxee Box displays subtitles in MKV",
+  "published": "2010-12-03T01:10:00.000+00:00",
+  "updated": "2010-12-03T01:10:41.777+00:00",
+  "labels": [
+   "Boxee"
+  ],
+  "url": "https://www.adfrad.com/2010/12/boxee-box-displays-subtitles-in-mkv.html"
+ },
+ {
+  "slug": "exchange-2010-deployment",
+  "title": "Exchange 2010 Deployment",
+  "published": "2010-10-11T14:16:00.001+01:00",
+  "updated": "2010-10-11T16:46:16.023+01:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2010/10/exchange-2010-deployment.html"
+ },
+ {
+  "slug": "fixed-running-vmware-vsphere-client-4x",
+  "title": "FIXED: Running VMWare vSphere Client 4.x on Windows 7 x64",
+  "published": "2010-08-03T15:53:00.001+01:00",
+  "updated": "2010-08-03T15:54:03.294+01:00",
+  "labels": [
+   "vmware"
+  ],
+  "url": "https://www.adfrad.com/2010/08/fixed-running-vmware-vsphere-client-4x.html"
+ },
+ {
+  "slug": "fixing-mapi-session-exceeded-error-in",
+  "title": "Fixing MAPI session exceeded error in message Exchange 2003",
+  "published": "2010-04-27T10:53:00.000+01:00",
+  "updated": "2010-04-27T10:53:16.603+01:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2010/04/fixing-mapi-session-exceeded-error-in.html"
+ },
+ {
+  "slug": "fixing-mcafee-w32wecorla-false-alerts",
+  "title": "Fixing McAfee W32.wecorl.a false alerts",
+  "published": "2010-04-21T21:21:00.000+01:00",
+  "updated": "2010-04-21T21:21:44.767+01:00",
+  "labels": [],
+  "url": "https://www.adfrad.com/2010/04/fixing-mcafee-w32wecorla-false-alerts.html"
+ },
+ {
+  "slug": "cisco-router-break-sequence",
+  "title": "Cisco Router Break Sequence",
+  "published": "2010-04-21T01:37:00.000+01:00",
+  "updated": "2010-04-21T01:37:11.439+01:00",
+  "labels": [
+   "Cisco"
+  ],
+  "url": "https://www.adfrad.com/2010/04/cisco-router-break-sequence.html"
+ },
+ {
+  "slug": "exchange-activesync-errors-with",
+  "title": "Exchange ActiveSync errors with misconfigured firewall",
+  "published": "2010-04-09T12:25:00.002+01:00",
+  "updated": "2010-04-09T12:45:00.576+01:00",
+  "labels": [
+   "Cisco",
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2010/04/exchange-activesync-errors-with.html"
+ },
+ {
+  "slug": "get-redhatcentosoracle-enterprise-linux",
+  "title": "Get a Redhat/CentOS/Oracle Enterprise Linux box to register on a Windows DNS",
+  "published": "2010-04-01T18:42:00.000+01:00",
+  "updated": "2010-04-01T18:42:33.049+01:00",
+  "labels": [
+   "Linux",
+   "Oracle"
+  ],
+  "url": "https://www.adfrad.com/2010/04/get-redhatcentosoracle-enterprise-linux.html"
+ },
+ {
+  "slug": "cant-export-from-oracle",
+  "title": "Can't Export from Oracle",
+  "published": "2010-03-30T12:00:00.000+01:00",
+  "updated": "2010-03-30T12:00:28.157+01:00",
+  "labels": [
+   "Oracle"
+  ],
+  "url": "https://www.adfrad.com/2010/03/cant-export-from-oracle.html"
+ },
+ {
+  "slug": "oracle-yellow-bar-stops-cut-and-paste",
+  "title": "Oracle \"Yellow Bar\" stops cut and paste",
+  "published": "2010-03-30T11:37:00.000+01:00",
+  "updated": "2010-03-30T11:37:03.327+01:00",
+  "labels": [
+   "Oracle"
+  ],
+  "url": "https://www.adfrad.com/2010/03/oracle-yellow-bar-stops-cut-and-paste.html"
+ },
+ {
+  "slug": "exchange-2007-not-receiving-internet",
+  "title": "Exchange 2007 not receiving Internet emails",
+  "published": "2010-03-17T16:56:00.001+00:00",
+  "updated": "2010-03-17T16:56:28.420+00:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2010/03/exchange-2007-not-receiving-internet.html"
+ },
+ {
+  "slug": "popcorn-hour-samba-issues-with-windows",
+  "title": "Popcorn Hour Samba issues with Windows 7",
+  "published": "2010-03-14T12:22:00.004+00:00",
+  "updated": "2010-03-17T16:57:19.135+00:00",
+  "labels": [
+   "Popcorn Hour",
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2010/03/popcorn-hour-samba-issues-with-windows.html"
+ },
+ {
+  "slug": "sharedview-free-alternative-to-webex",
+  "title": "SharedView - a free alternative to Webex and GoToAssist from Microsoft",
+  "published": "2010-01-03T18:33:00.004+00:00",
+  "updated": "2010-01-03T19:10:53.676+00:00",
+  "labels": [
+   "Windows2008",
+   "Windows7",
+   "WindowsXP"
+  ],
+  "url": "https://www.adfrad.com/2010/01/sharedview-free-alternative-to-webex.html"
+ },
+ {
+  "slug": "fixing-slow-ringtones-on-android-phones",
+  "title": "Fixing slow ringtones on Android phones",
+  "published": "2009-12-27T00:42:00.001+00:00",
+  "updated": "2010-01-03T18:46:31.032+00:00",
+  "labels": [
+   "Android"
+  ],
+  "url": "https://www.adfrad.com/2009/12/fixing-slow-ringtones-on-android-phones.html"
+ },
+ {
+  "slug": "windows-2008-remore-desktop-gateway",
+  "title": "Windows 2008 Remote Desktop Gateway Woes (but finally fixed)",
+  "published": "2009-12-02T15:55:00.002+00:00",
+  "updated": "2009-12-25T19:43:07.017+00:00",
+  "labels": [
+   "Windows2008"
+  ],
+  "url": "https://www.adfrad.com/2009/12/windows-2008-remore-desktop-gateway.html"
+ },
+ {
+  "slug": "exchange-slow-to-add-new-users-to-gal",
+  "title": "Exchange slow to add new users to GAL",
+  "published": "2009-11-11T14:49:00.000+00:00",
+  "updated": "2009-11-11T14:49:36.187+00:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2009/11/exchange-slow-to-add-new-users-to-gal.html"
+ },
+ {
+  "slug": "fix-windows-7-media-player-streaming",
+  "title": "Fix Windows 7 Media Player Internet Streaming",
+  "published": "2009-11-10T14:29:00.003+00:00",
+  "updated": "2009-11-15T18:00:40.400+00:00",
+  "labels": [
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2009/11/fix-windows-7-media-player-streaming.html"
+ },
+ {
+  "slug": "windows-7-and-technisat-skystar-hd",
+  "title": "Windows 7 and the Technisat Skystar HD Satellite card - SOLVED",
+  "published": "2009-10-31T00:19:00.003+00:00",
+  "updated": "2009-12-08T19:14:15.380+00:00",
+  "labels": [
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2009/10/windows-7-and-technisat-skystar-hd.html"
+ },
+ {
+  "slug": "running-nokia-software-updater-on",
+  "title": "Running Nokia Software Updater on Windows 7 x64",
+  "published": "2009-10-30T14:29:00.003+00:00",
+  "updated": "2009-11-15T18:02:23.873+00:00",
+  "labels": [
+   "Nokia",
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2009/10/running-nokia-software-updater-on.html"
+ },
+ {
+  "slug": "setting-up-your-f5-to-use-syslog",
+  "title": "Setting up your F5 to use syslog on Version 10 (v10)",
+  "published": "2009-10-28T16:06:00.002+00:00",
+  "updated": "2009-10-28T16:09:10.229+00:00",
+  "labels": [
+   "F5"
+  ],
+  "url": "https://www.adfrad.com/2009/10/setting-up-your-f5-to-use-syslog.html"
+ },
+ {
+  "slug": "over-years-ive-puzzled-over-best-way-to",
+  "title": "Backup Exchange Server to a remote site for free",
+  "published": "2009-10-07T14:16:00.004+01:00",
+  "updated": "2009-11-15T18:03:16.383+00:00",
+  "labels": [
+   "Exchange"
+  ],
+  "url": "https://www.adfrad.com/2009/10/over-years-ive-puzzled-over-best-way-to.html"
+ },
+ {
+  "slug": "latitude-e-series-secondary-hard-disk",
+  "title": "Latitude E Series secondary hard disk",
+  "published": "2009-09-18T13:20:00.004+01:00",
+  "updated": "2010-01-03T18:46:49.674+00:00",
+  "labels": [
+   "Dell"
+  ],
+  "url": "https://www.adfrad.com/2009/09/latitude-e-series-secondary-hard-disk.html"
+ },
+ {
+  "slug": "windows-7-64-bit-and-adobe-acrobat",
+  "title": "Windows 7 64 bit and Adobe Acrobat preview bug",
+  "published": "2009-09-17T11:01:00.004+01:00",
+  "updated": "2009-11-15T18:04:14.205+00:00",
+  "labels": [
+   "Windows7"
+  ],
+  "url": "https://www.adfrad.com/2009/09/windows-7-64-bit-and-adobe-acrobat.html"
+ }
+]

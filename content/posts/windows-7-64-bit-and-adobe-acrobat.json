@@ -1,0 +1,11 @@
+{
+ "slug": "windows-7-64-bit-and-adobe-acrobat",
+ "title": "Windows 7 64 bit and Adobe Acrobat preview bug",
+ "published": "2009-09-17T11:01:00.004+01:00",
+ "updated": "2009-11-15T18:04:14.205+00:00",
+ "labels": [
+  "Windows7"
+ ],
+ "url": "https://www.adfrad.com/2009/09/windows-7-64-bit-and-adobe-acrobat.html",
+ "body_html": "<img src=\"assets/images/GWW6bsAz-acrobatx64.png\">\n\nSo you've just installed Windows 7, and decided to go 64 bit because you think one day you'll need more than 4Gb of RAM. Then you fire up Outlook, click on a PDF attachment and you get:\n\nThis file cannot be previewed because of an error with the following previewer: \n\nPDF Preview Handler for Vista \n\nTo open this file in its own program, double-click it.\n\nWhat!!! How can my nice shiny new Operating System not understand a PDF!\n\nAnyway, it's an Adobe bug and there are a couple of ways to fix it.. because it's been around for a couple of years and Adobe can't be bothered to!\n\nFirst you could ditch Adobe as the previewer and use <a href=\"http://timheuer.com/blog/archive/2008/05/09/foxit-pdf-preview-handler.aspx\">Foxit previewer</a> crafted by Tim Heuer (it's free).\n\nAlternatively you could try this <a href=\"http://www.pretentiousname.com/adobe_pdf_x64_fix/index.html\">registry fix</a> by Leo Davidson at <a href=\"http://www.pretentiousname.com/\">http://www.pretentiousname.com</a>\n\nI hope this helps you out.. if it does, please click on the ads on this page to show your appreciation."
+}

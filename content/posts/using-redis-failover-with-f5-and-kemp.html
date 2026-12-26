@@ -1,0 +1,27 @@
+I normally use an F5 for all my load balancing needs, but recently found myself needing to use a Kemp.
+
+Setting up an F5 is easy, just create a pool, and set up monitor like so:
+
+<img src="assets/images/sqcVv7bT-2017-07-17-1313.png">
+
+Basically this detects which node is the master and sets it as the only node active. Upon a failover, there will be a short outage and a new node will be elected and come online.
+
+The principal is the same for the Kemp LB, but unfortunately you cannot send clear text.
+
+You need to set:
+
+<i>Real Server Check Method: <b>Binary Data</b></i>
+
+<i>Checked Port: <b>6379 </b></i>(or whatever port you are using)
+
+<i>Data to Send: <b>696e666f0d0a717569740d0a </b>(this is the binary equivalent of the info command)</i>
+
+<i>Reply Pattern: <b>726f6c653a6d6173746572</b></i>
+
+<i>Find Match Within: <b>0</b></i>
+
+<img src="assets/images/Q8AP3XTE-2017-07-17-1318.png">
+
+Your redis should now be working with your Kemp
+
+Note that this does not work with Authenticated sessions.

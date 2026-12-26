@@ -1,0 +1,12 @@
+{
+ "slug": "popcorn-hour-samba-issues-with-windows",
+ "title": "Popcorn Hour Samba issues with Windows 7",
+ "published": "2010-03-14T12:22:00.004+00:00",
+ "updated": "2010-03-17T16:57:19.135+00:00",
+ "labels": [
+  "Popcorn Hour",
+  "Windows7"
+ ],
+ "url": "https://www.adfrad.com/2010/03/popcorn-hour-samba-issues-with-windows.html",
+ "body_html": "I have owned a Popcorn Hour media streamer for a couple of years now, and been very  impressed with it's support for pretty much any video file I throw at it.\n\nI recently upgraded my NAS from a DroboShare to a Windows 7 Professional PC with the drobo attached directly.\n\nEverything wa going swimmingly, but for some reason the PCH kept losing connection to the SMB share on the Win 7 machine. It kept giving me a \"No content found\" message whne connecting to the share.When I browse to the share, I can see the server but the PCH reports that there are no shares on the PC. Other Windows clients have no problem accessing the shares.\n\nIf I rebooted the Popcorn Hour I got an \"out of memory\" error when accessing the server! \n\nAfter much reading around, I started to despair.. turning off Homegroup didn't work, neither did wuninstalling Windows Live Login Assistant.\n\nEventually I spotted the following error in my event log:\n\nSource: srvEvent ID: 2017Level: ErrorThe server was unable to allocate from the system nonpaged pool because the server reached the configured limit for nonpaged pool allocations.\n\nNow I had something to trach down, and sure enough at the bottom of <a href=\"http://technet.microsoft.com/en-us/sysinternals/bb897446.aspx\">http://technet.microsoft.com/en-us/sysinternals/bb897446.aspx</a>I found the follwoing instructions:\n\nSet HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\LargeSystemCache to 1\n\nSet HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\\Size to 3\n\nWomder of wonders, the issue has now been fixed!\n\n<b>Hopefully this tip will help you out, and if it proves useful, feel free to click onto one of the ads on this page to show your thanks.</b>"
+}

@@ -1,0 +1,49 @@
+Exchange 2010 SP1 has a new command to import and export to a PST.
+
+First you need to give yourself permissions to do this with the following command:
+
+<i>New-ManagementRoleAssignment –Role “Mailbox Import Export” –User “<username>”</i>
+
+<u>You will need to close down and open up the console again to gain access to the commands below.</u>
+
+Then you need to run the following to actually Export for a PST
+
+<i>New-MailboxExportRequest -Mailbox </i><i>user@domain.com -FilePath</i><i> \\path\to\file.pst </i>
+
+If it's a backup of the archive you're after add <i>-IsArchive</i> on the end
+
+You can check on the progress of the backup with:
+
+<i>Get-MailboxExportRequest</i>
+
+<i>
+</i>
+or
+
+<i>
+</i>
+<i>Get-MailboxExportRequestStatistics username\MailboxExport -IncludeReport | fl | Out-File c:\temp\output.txt</i>
+
+For full details.
+
+You can clear any old Mailbox requests with:
+
+<i>Remove-MailboxExportRequest -Identity "username\MailboxExport"</i>
+
+<i>
+</i>
+or 
+
+<i>
+</i>
+<i>Get-MailboxExportRequest | Remove-MailboxExportRequest</i>
+
+<i>
+</i>
+to remove them all (and be prompted)
+
+<i>
+</i>
+Very simple!
+
+I hope this article helps you out... please click on an advert to show your appreciation.

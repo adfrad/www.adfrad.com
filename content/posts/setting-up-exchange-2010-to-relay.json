@@ -1,0 +1,12 @@
+{
+ "slug": "setting-up-exchange-2010-to-relay",
+ "title": "Setting up Exchange 2010 to relay",
+ "published": "2011-04-04T15:52:00.002+01:00",
+ "updated": "2011-04-04T15:56:32.085+01:00",
+ "labels": [
+  "Exchange",
+  "Windows2008"
+ ],
+ "url": "https://www.adfrad.com/2011/04/setting-up-exchange-2010-to-relay.html",
+ "body_html": "By default, Exchange 2010 is locked down to stop unauthenticated users sending out emails to the Internet.\n\nThis is very good practice, but sometimes you do want this functionality (for example I want my monitoring system to alert me by SMS which involves sending an email to to phone provider).\n\nFirst, you're going to need a new internal IP address.. there might be ways around this, but this will minimise any security risks... you don't need another NIC, just add a second IP address to your existing one.\n\n<img src=\"assets/images/96ikVoc7-ip.png\">\n\nOne you have that set up, go to Server Config \u2013 Hub Transport:\n\nEdit Default Receive Connector to only listen on the OLD IP address.\n\nThen:  \n\nActions \u2013 New Receive Connector\n\nFollow the wizard filling in the information:\n\nName: RelayConnectorUse: Custom\n\nLocal Network settings: FQDN: \n\nRemote Network Settings: \n\nThen edit the new Receive Connector so nothing is ticked on the Authentication Tab<img src=\"assets/images/JJmyPHEU-relay3.png\">\n\nThen make sure Anonymous users is selected on the Permissions Groups tab<img src=\"assets/images/AGTrOJsW-relay4.png\">\n\nOnce this is done, open up Exchange PowerShell and allow anonymous users to authenticate using:\n\n<b>Get-ReceiveConnector RelayConnector | Add-ADPermission -User \u201cNT AUTHORITY\\ANONYMOUS LOGON\u201d -ExtendedRights \u201cms-Exch-SMTP-Accept-Any-Recipient\u201d</b>\n\nYou should then be able to relay from you own subnet to external IPs.\n\nI hope this tip helps you out... show your appreciation by clicking on an advert on the site."
+}

@@ -1,0 +1,27 @@
+I use two computers and need to have my Pidgin logs available on both systems.
+
+I found some instructions whereby you redirect the whole %APPDATA%\.purple directory to the Dropbox folder, but this resulted in continuous syncing as the buddy icons were constantly refreshing.
+
+So, how did I fix it?
+
+Easy, I set up a symbolic link from the logs directory to point at another folder in the Dropbox folder.
+
+First open up a command prompt, running as an Administrator:
+
+Click on Start, find the Command Prompt icon, right click on it and select "Run as Administrator"
+
+In the window that opens, type the following to copy the old log files to your Dropbox folder:
+
+<pre><code>xcopy C:\Users\<username>\AppData\Roaming\.purple\logs C:\Users\<username>\Dropbox\Application_Sync\Pidgin\adam /s /r
+</code></pre>
+
+Then delete your original log file folder
+
+<pre><code>rmdir C:\Users\<username>\AppData\Roaming\.purple\logs</code> /s /q</pre>
+
+Then we create a symbolic link from the original log file location to the Dropbox location
+
+<pre><code>mklink /d %APPDATA%\.purple\logs C:\Users\<username>\Dropbox\Application_Sync\Pidgin\logs
+</code></pre>
+
+Do this on both systems, fire up pidgin and you are good to go!

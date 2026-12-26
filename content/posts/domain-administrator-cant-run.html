@@ -1,0 +1,15 @@
+<img src="assets/images/3f9AcvqV-ex2010-thumb.jpg">While deploying a new Exchange 2010 server I cam across an annoying issue.
+
+After testing the new server, I moved my mailbox over, and everything good, however my phone refused to connect using ActiveSync.
+
+After much swearing, and a very useful visit to https://www.testexchangeconnectivity.com, I found out that Domain Admin accounts have Security Permissions inheritance blocked. This meant that the Exchange Servers group did not have the correct permissions on my mailbox.
+
+To check whether inheritance is disabled on the user:<ol><li>Open <strong>Active Directory Users and Computers</strong>.</li>
+<li>On the menu at the top of the console, click <strong>View</strong> > <strong>Advanced Features</strong>.</li>
+<li>Locate and right-click the mailbox account in the console, and then click <strong>Properties</strong>.</li>
+<li>Click the <strong>Security</strong> tab.</li>
+<li>Click <strong>Advanced</strong>.</li>
+<li>Make sure that the check box for "Include inheritable permissions from this object's parent" is selected.</li>
+</ol>A few minutes later I was able to successfully sync my Android phone to my Exchange 2010 server.
+
+I hope this article proves useful, please click on an advert to show your thanks.

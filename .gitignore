@@ -1,5 +1,7 @@
 # scratch experiments are throwaway (experiments/WINNER/ and named dirs stay)
 experiments/_*/
+experiments/*/out/_*
+experiments/*/sweep_*.log
 
 # dev tooling deps (duckgoesquack lesson: 900+ files committed by forgetting this)
 node_modules/

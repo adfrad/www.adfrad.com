@@ -1,0 +1,12 @@
+{
+ "slug": "tweak-for-more-battery-life-on-advent",
+ "title": "Tweak for more battery life on the Advent Vega",
+ "published": "2011-01-01T21:42:00.000+00:00",
+ "updated": "2011-01-01T21:42:23.862+00:00",
+ "labels": [
+  "Android",
+  "vega"
+ ],
+ "url": "https://www.adfrad.com/2011/01/tweak-for-more-battery-life-on-advent.html",
+ "body_html": "The Advent Vega has pretty impressive battery life, but if you want to squeeze even more life out of the beast, you may want to try this hack.\n\nIf you look at your battery stats, you'll see that the Device Standby process is sucking down a lot of the battery use... strange, that's the process for your cellular radio... and the Vega doesn't have a phone!\n\n<img src=\"assets/images/TUb5KVkW-device-standby.png\">\n\nSo, let's connect the Vega to the computer, and run the following ADB commands (these are from the android development kit).\n\n<pre>adb shell mount -o remount,rw /dev/block/mmcblk0p5 /system\nadb shell mv /system/app/Phone.apk /system/app/Phone.OLD\nadb shell mv /system/app/TelephonyProvider.apk /system/app/TelephonyProvider.OLD\nadb reboot</pre>\n\nThe Advent will reboot and when it comes up it'll be no longer running the useless process.\n\n<img src=\"assets/images/o0TcLtB5-device-standby-off-battery.png\">\n\nYou'll also get a notification telling you that there is no signal... annoying, but at least you know it's worked!\n\n<img src=\"assets/images/KeHtFfT3-device-standby-off.png\">\n\nTo undo the changes, just run this script.\n\n<pre>adb shell mount -o remount,rw /dev/block/mmcblk0p5 /system\nadb shell mv /system/app/Phone.OLD /system/app/Phone.apk\nadb shell mv /system/app/TelephonyProvider.OLD /system/app/TelephonyProvider.apk\nadb reboot</pre>\n\nHopefully you'll find this hint useful, please click on an advert to show your appreciation :)"
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "fixing-mapi-session-exceeded-error-in",
+ "title": "Fixing MAPI session exceeded error in message Exchange 2003",
+ "published": "2010-04-27T10:53:00.000+01:00",
+ "updated": "2010-04-27T10:53:16.603+01:00",
+ "labels": [
+  "Exchange"
+ ],
+ "url": "https://www.adfrad.com/2010/04/fixing-mapi-session-exceeded-error-in.html",
+ "body_html": "I have recently been suffering a spate of users being disconnected from  Outlook.\n\nWe are running Exchange 2003 and the clients experiencing the  problems are Outlook 2003 and 2007. All are on the same LAN.\n\nIn the Exchange server I got the following error message:\n\n<strong>Event ID: 9646</strong><strong>Mapi session \"/o=COMPANY NAME/ou=UK/cn=USERS/cn=JOHN.SMITH\"  exceeded the maximum of 32 objects of type \"session\".</strong>\n\nIP connectivity was fine (they can browse shares on the mail server)  and eventually (after an hour or so), they could connect back on to the  Exchnage server.I found this article <a href=\"http://support.microsoft.com/kb/842022\">http://support.microsoft.com/kb/842022</a> and made  all the changes it recommended, increasing the limit from 32 to 64.I've also got people to clear out their mailboxes so they don't have  more than 3000 items.but the disconnections still kept happening....\n\nAfter contacting MS Support, I got the following suggestions: On the Exchange servers: 1. HP network cards teaming enabled. This is a known cause for this  type of scenario. If you have teaming enabled on the network cards,  break it and retest without it.2. TCP Chimney. Disable it by running the following command and  rebooting afterwards: Netsh int ip set chimney DISABLED   (<a href=\"http://support.microsoft.com/default.aspx?scid=kb;EN-US;242468\">http://support.microsoft.com/default.aspx?scid=kb;EN-US;242468</a>)3. Add the following registry key on the servers:  MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\KeepAliveTime   , DWORD, value 300000 ( that means 5 minutes in miliseconds)\n\nWe didn;t have network teaming enabled, so I just applied 2 and 3, and after a quick reboot, I had no more error messages.\n\nI hope this hint helps you out, please feel free to click the ads on this page to show your thanks."
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "windows-2008-remore-desktop-gateway",
+ "title": "Windows 2008 Remote Desktop Gateway Woes (but finally fixed)",
+ "published": "2009-12-02T15:55:00.002+00:00",
+ "updated": "2009-12-25T19:43:07.017+00:00",
+ "labels": [
+  "Windows2008"
+ ],
+ "url": "https://www.adfrad.com/2009/12/windows-2008-remore-desktop-gateway.html",
+ "body_html": "Windows 2008 Remote Desktop gateway is a great idea.\n\nInstead of opening up multiple machines on your firewall to allow users to remote dektop in, RD gateway allows you to open up a single IP which then tunnels through to RDP servers inside of your network.\n\nRDG uses a combnation of RDRAP and RDCAP to verify who is allowed to use the gateway, and what servers they can connect to.\n\nI had a situation were we needed to grant business Partners access to one of our servers bu I didn't want them to be able to access any other network resources.\n\nSo I created a new user and put him in his own group. I also clicked the \"Logon to\" button and gave him access to the targer server: TARGET\n\nThen I granted that group access to TARGET with RDRAP.\n\nI also added the user into the \"Administrators\" group on the TARGET machine.\n\nBut...\n\nSomething didn't work...\n\nI could connect using RDP in the office with that username to the TARGET machine but not through the RD gateway. I kept getting logon error messages and asked to re enter the password.\n\nAfter much headscratching it was found that it was the \"Logon to\" setting that was causing the problem.\n\nRD Gateway will not work with a user with \"Logon to\" set. You can either delete the setting OR add in the client machine name.. yes.. really... the name of the PC you wil be running the Remote Desktop Client from!It sounds crazy, but it definitely works, so hopefully you don't have to go throught the same hoops I did to work it out.\n\n<img src=\"assets/images/kbFuixSy-logonto.png\">\n\nThanks go to the guys on the <a href=\"http://social.technet.microsoft.com/Forums/en-US/winserverTS/threads\">Windows Server Forums</a> for helping me work this out.\n\n<i><b>If this post helped you out, please show your thanks by clicking on one of the adverts located on the page.</b></i>"
+}

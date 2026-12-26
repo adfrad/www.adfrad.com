@@ -1,0 +1,11 @@
+{
+ "slug": "exchange-2010-litigation-hold-now-what",
+ "title": "Exchange 2010 Litigation Hold - Now What Do I Do?",
+ "published": "2012-04-18T17:41:00.000+01:00",
+ "updated": "2012-04-18T17:41:47.617+01:00",
+ "labels": [
+  "Exchange"
+ ],
+ "url": "https://www.adfrad.com/2012/04/exchange-2010-litigation-hold-now-what.html",
+ "body_html": "It's easy to put a mailbox on Exchange Litigation Hold... but how do you get the information back out?\n\nTo view what's in the mailbox, you need to do a Discovery Search.\n\nFirst you need to ensure you have the Discovery Management role assigned to your mailbox.\n\nAdd-RoleGroupMember -Identity \"Discovery Management\" -Member jsmith\n\nNow you have this, you can perform a Discovery Search through the ECP webpage https://mailserver/ecp\n\nClick on Mail Control - Discovery\n\n<img src=\"assets/images/MK0CH6jl-ecp.png\">\n\nThen create a new Mailbox Search, you can choose what type of items, which mailboxes and what dates. You can do an Estimate Search which is handy for showing what the results will be, and then choose a \"Discovery Search Mailbox\" to output the results to.\n\n<img src=\"assets/images/GnOV76bG-details.PNG\">\n\nOnce the search completes, you can open the \"Discovery Search Mailbox\" using Outlook or OWA (Click on your name and type Discovery Search Mailbox).\n\nI hope you find this article helpful, please click on an advert to show your appreciation"
+}

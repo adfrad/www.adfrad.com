@@ -1,0 +1,12 @@
+{
+ "slug": "cant-open-discovery-search-mailbox",
+ "title": "Can't open Discovery Search Mailbox",
+ "published": "2012-04-18T17:55:00.003+01:00",
+ "updated": "2012-04-18T17:56:10.860+01:00",
+ "labels": [
+  "ActiveDirectory",
+  "Exchange"
+ ],
+ "url": "https://www.adfrad.com/2012/04/cant-open-discovery-search-mailbox.html",
+ "body_html": "While I was playing about with Discovery Search, I had the issue that I couldn't open up the Discovery Search Mailbox with either OWA or Outlook.\n\nI suspected it was a permissions issue, but I was already a member of the Discovery Management group and when I looked at the Full Access Permissions in Exchange Management Console I could see that group listed.\n\nAfter much scratching of my head, I decided to dive into ADSIedit and have a look at that Mailbox.\n\nI found the Mailbox under Default Naming Context > DC=Domain,DC=Name > CN=Users, CN=DiscoverySearchMailbox{blahblahblah}\n\n<img src=\"assets/images/LmR5rfhm-dsm.png\">\n\nand when I took a look, I saw that the Discovery Management group wasn't listed. I just added it back in and gave it full control and the problem was solved!\n\nI hope this tip proves useful please click on an advert to show your appreciation."
+}

@@ -1,0 +1,49 @@
+Graylog is a great tool for storing your syslog data.
+
+Even better, they provide a virtual appliance to simplify downloading.
+
+Probably the first thing you will want to do is give it a static IP address (as most network devices don't allow you to use a name as a syslog destination).
+
+So first log on to the console and:
+
+<i>vim /etc/network/interfaces</i>
+
+change
+
+<i>iface eth0 inet dhcp</i>
+
+to
+
+<i>iface eth0 inet static</i>
+
+<i>    address 10.0.0.41</i>
+
+<i>    netmask 255.255.255.0</i>
+
+<i>    network 10.0.0.0</i>
+
+<i>    broadcast 10.0.0.255</i>
+
+<i>    gateway 10.0.0.1</i>
+
+<i>    dns-nameservers 10.0.0.1 8.8.8.8</i>
+
+<i>    dns-domain acme.com</i>
+
+<i>    dns-search acme.com</i>
+
+Using your IP addresses obviously!
+
+exit, and run:
+
+<i>ifdown eth0</i>
+
+<i>ifup eth0</i>
+
+to restart networking with the new settings.
+
+Now you need to tell graylog that things have changed, so just run
+
+<i>sudo graylog-ctl reconfigure</i>
+
+This will go through all the settings and ensure it works with the new IP address

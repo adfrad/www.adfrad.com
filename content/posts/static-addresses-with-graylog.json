@@ -1,0 +1,14 @@
+{
+ "slug": "static-addresses-with-graylog",
+ "title": "Static addresses with Graylog",
+ "published": "2016-12-21T10:19:00.000+00:00",
+ "updated": "2016-12-21T10:19:01.764+00:00",
+ "labels": [
+  "Linux",
+  "graylog",
+  "logging",
+  "monitoring"
+ ],
+ "url": "https://www.adfrad.com/2016/12/static-addresses-with-graylog.html",
+ "body_html": "Graylog is a great tool for storing your syslog data.\n\nEven better, they provide a virtual appliance to simplify downloading.\n\nProbably the first thing you will want to do is give it a static IP address (as most network devices don't allow you to use a name as a syslog destination).\n\nSo first log on to the console and:\n\n<i>vim /etc/network/interfaces</i>\n\nchange\n\n<i>iface eth0 inet dhcp</i>\n\nto\n\n<i>iface eth0 inet static</i>\n\n<i>    address 10.0.0.41</i>\n\n<i>    netmask 255.255.255.0</i>\n\n<i>    network 10.0.0.0</i>\n\n<i>    broadcast 10.0.0.255</i>\n\n<i>    gateway 10.0.0.1</i>\n\n<i>    dns-nameservers 10.0.0.1 8.8.8.8</i>\n\n<i>    dns-domain acme.com</i>\n\n<i>    dns-search acme.com</i>\n\nUsing your IP addresses obviously!\n\nexit, and run:\n\n<i>ifdown eth0</i>\n\n<i>ifup eth0</i>\n\nto restart networking with the new settings.\n\nNow you need to tell graylog that things have changed, so just run\n\n<i>sudo graylog-ctl reconfigure</i>\n\nThis will go through all the settings and ensure it works with the new IP address"
+}

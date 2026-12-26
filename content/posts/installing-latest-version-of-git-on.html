@@ -1,0 +1,21 @@
+The Centos repo for git is waaay out of date. Here's how to download an up to date version.
+
+<i>sudo yum -y install epel-release</i>
+
+<i>sudo yum -y groupinstall development</i>
+
+<i>sudo yum -y install curl-devel expat-devel gettext-devel openssl-devel perl-devel zlib-devel asciidoc xmlto docbook2X wget</i>
+
+<i>sudo ln -s /usr/bin/db2x_docbook2texi /usr/bin/docbook2x-texi</i>
+
+obtain the URL of the version of git that you want to use from https://github.com/git/git/releases
+
+<i>wget <url of git release> -O git.tar.gz</i>
+
+<i>tar -xvf git.tar.gz</i>
+
+<i>cd git*</i>
+
+<i>make all doc prefix=/usr && sudo make install install-doc installhtml install-man prefix=/usr</i>
+
+then run <i>git --version</i> to check if you are now on the one you want.

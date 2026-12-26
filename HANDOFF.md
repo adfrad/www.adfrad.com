@@ -16,17 +16,21 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 
 ## 1. State of play
 
-**Phase: 0 — workspace bootstrapped, source inventoried. No migration work done
-yet, by design.** Nothing is blocked.
+**Phase: 1 — content extracted, logo won. Site build is next.** Nothing is
+blocked.
 
 | | |
 |---|---|
 | Source site | Blogger blog `www.adfrad.com` — **74 posts** (2009-09-17 → 2019-07-09), 0 static pages, 53 labels |
 | Source snapshot | `inventory/` — full Atom feed with HTML bodies, manifest, label counts, image URL list. Committed. |
-| Comments | Hidden from the blog (`/feeds/comments/default` returns "Comments are hidden from the blog.") → nothing to migrate |
-| Target repo | `adfrad/www.adfrad.com` on GitHub — created, empty, no branch. Local clone committed (`3807675`, 140 files), **push pending** |
+| Raw scrape | `archive/pages/` — all 74 rendered post pages (Chrome UA, polite pacing, 0 failures) + `scrape.log` |
+| Images | `assets-src/images/` — **67/70** downloaded (3 dead Google-Chart QRs, permanently gone upstream); `image-map.json` maps every URL → local file |
+| Clean content | `content/posts/` — 74 posts as `{slug}.json` (front-matter + cleaned semantic HTML) + `{slug}.html`; `content/index.json` |
+| Logo | **WON** — `experiments/adfrad-logo/out/WINNER/` — single-path SVG wordmark, audits passed (see its README) |
+| Comments | Hidden from the blog → nothing to migrate |
+| Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
 | Target host | Cloudflare Pages — **project not created yet** |
-| Decisions made | D-01…D-04 (this workspace, protocol, inventory method, snapshot scope) |
+| Decisions made | D-01…D-09 |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
 
 ## 2. Locked constraints (inherited, do not re-litigate)
@@ -106,6 +110,69 @@ every future clone).
 **Rule:** reference copies are read-only; changes belong to the live originals,
 then re-snapshot. Exclusions and reading guide: `reference/README.md`.
 
+### D-06 · Polite page scrape as a supplement to the feed, not a replacement
+`tools/scrape_posts.py` fetched all 74 rendered pages (74/74, 0 failures) with
+a real desktop Chrome UA (no "headless"), full browser header set with
+client-hints, referer chained like one browsing tab, jittered 2.5–7 s pauses
+plus a longer "reading" pause every 8th request, one slow retry on error.
+Raw HTML stored verbatim in `archive/pages/`; resume-safe.
+
+**Why:** the feed already carries every body (D-02/D-03), but the rendered
+pages are the ground truth for anything the feed normalises away, and the
+script is reusable at cutover verification. **Rejected:** parallel fetching
+(what a bot looks like), Playwright (overkill for static Blogger pages).
+**Design rule inherited:** the old Blogger CSS/design is *discarded* — the
+extractor keeps text and structure only.
+
+### D-07 · Content format: cleaned semantic HTML fragments + JSON front-matter
+`tools/extract_posts.py` → `content/posts/<slug>.json` (+ `.html` preview) and
+`content/index.json`. Cleaning: drop script/noscript/iframe; unwrap
+span/font/div (kills 2190 inline-style spans — the paste-from-web junk);
+`<br>` runs → blank lines; `pre`/`code` verbatim; lightbox anchors wrapping an
+img collapse to the img; `</img>` voided; img src rewritten to
+`assets/images/<local>` **only when the file exists** (3 dead QRs keep their
+original dead URLs — honest, not silently broken). Zero style attributes
+survive (grep-verified 0 across all 74).
+
+**Why:** lossless, zero-dependency, and the future site generator embeds
+fragments directly. **Rejected:** markdown conversion (mangles code blocks,
+adds a dependency, loses nothing gained).
+
+### D-08 · Images deduped by upload-id, largest variant kept, map committed
+`tools/fetch_images.py` groups `/img/b/<ns>/<UPLOAD-ID>/<sNNN>/name` URLs on
+UPLOAD-ID+name, keeps the largest size, downloads to `assets-src/images/`,
+and writes `image-map.json` (every original URL → local file). 67/70 saved;
+the 3 failures are `chart.apis.google.com` QR codes — service dead for years,
+nothing to do.
+
+**Why:** the 125-URL inventory list counted src+href variants of the same
+upload; after lightbox collapse only 70 distinct images are actually
+referenced. **Gotcha found:** the upload-id is its own path segment — a regex
+greedy for one segment groups every size separately (first run downloaded 70
+"unique" images that were really ~55 + variants).
+
+### D-09 · Logo: generated wordmark won; Qwen int8 is reliable for `adfrad`
+The duckgoesquack rule "never generate text" was tested and found to be
+word-specific: `adfrad` (6 lowercase letters) rendered **correctly in all 60
+sweep images** on Qwen-Image 2.1 int8. Full playbook in
+`experiments/adfrad-logo/brand-brief.md`; winner + audits in
+`experiments/adfrad-logo/out/WINNER/README.md`.
+
+Process: 6 concept routes × 3 variations × 2 palettes = 36 drafts @1152×640
+(~10 s each), contact-sheeted and spell-checked by eye; routes A (grotesque
+baseline) + B (mirror-bowls) took finals (24 renders @1328×768, 2 seeds).
+Winner **Bv1** — geometric a↔d mirror, the brief's structural idea.
+Vectorised by a purpose-built `vectorize_wordmark.py` (the duck `to_svg.py`
+has its palette hardcoded): measure bg/ink from pixels → threshold + morph
+smooth → 2-colour quantise → vtracer stacked → **drop ground path, merge all
+subpaths into one `fill-rule="evenodd"` path** (counter blobs become real
+holes) → viewBox from content bbox. Audits: IoU 0.912, legible at 24 px,
+ground 96% alpha-0. Colour variants generated by fill-swap only
+(`make_colour_variants.py` → `COLOURS.md` with measured contrast).
+**Rejected:** route C terminal-cursor (renders as an "L" glyph), E stencil
+(small-size risk), hand-building from an open font (kept as documented
+fallback if regeneration ever fails).
+
 ## 4. Measured facts — do not re-derive these
 
 All measured 2026-12-26 unless noted. Re-verify anything DNS/DNSSEC-looking
@@ -139,6 +206,20 @@ apex needs CNAME flattening (Cloudflare DNS) or keeps the Squarespace forward.
 duckgoesquack D-16/D-23 is the precedent: subdomain first, apex later, and
 `_headers` cannot be scoped by hostname.
 
+### Content pipeline (measured 2026-12-26, session 1)
+
+| Fact | Value | How |
+|---|---|---|
+| Page scrape | 74/74 OK, 0 failures, ~8 min at 2.5–7 s jitter | `archive/scrape.log` |
+| Images referenced by `<img src>` | **70** distinct uploads (67 downloadable + 3 dead QRs) | `assets-src/image-map.json` |
+| Dead images | 3× `chart.apis.google.com` QR (posts: installing-recovery-image-clockworkmod, rooting-your-advent-vega-pov-mobii ×2) | fetch log |
+| Style junk in raw feed bodies | 2190 `span`, 1604 `br`, 1252 `div`; 4 `script`/`iframe` embed tags | tag census over `content:$t` |
+| Style attrs surviving extraction | **0** files with `style=`/`font-family`/`<script` | grep over `content/posts/*.html` |
+| Logo sweep | 36 drafts + 24 finals, 0 render failures, 0 misspellings in 60 | `sweep_draft.log`, `sweep_final.log`, contact sheets |
+| Winner vector | 1 path, even-odd, viewBox 104 213 1127 310, ink `#111112` | `WINNER/adfrad-wordmark.svg` |
+| Winner IoU vs raster | 0.9118 | cairosvg render vs threshold mask |
+| Winner contrast | ink-on-paper 18.06:1 · white-on-ink 18.42:1 | `WINNER/COLOURS.md` |
+
 ### Access & tooling (verified 2026-12-26)
 
 | Tool | State |
@@ -171,7 +252,11 @@ gets a command in this file or in the session log.
 
 | Bug | Cause | Fix |
 |---|---|---|
-| *(none yet in this project — see duckgoesquack's two HANDOFFs for the inherited list, summarised in §4 and LEARNINGS.md)* | | |
+| Image dedupe silently did nothing (70 "unique" files, reuse count 1) | Blogger URL regex treated `/img/b/<ns>/` as the base; the upload-id is its own segment, so every size variant grouped alone | base now includes the upload-id segment (`fetch_images.py` BLOGGER_RE) |
+| Vectorised wordmark rendered as a solid black rectangle | "largest path = ground" heuristic — a plain rect is a *short* path string; the letters are the long ones, so a letter got dropped and the ground got inked | ground identified as vtracer's stacked path 0 (assert fill == measured bg), then everything merged into one even-odd path |
+| IoU audit reported 0.08 for a visually perfect SVG | cropped viewBox stretched over full-canvas mask — coordinate mismatch, not geometry error | compare in matching coordinates (crop mask to viewBox rect) |
+| `vtracer.Config` attribute errors (`__dict__`, `bw` read-only) | this vtracer build exposes `cfg.convert_file(...)` and read-only `bw` | call `cfg.convert_file()`; no bw mode — use stacked + even-odd merge instead |
+| Dead QR images rewritten to nonexistent local paths | image-map contained entries for failed downloads | extractor rewrites only when the local file exists |
 
 ## 7. Open work, in priority order
 
@@ -192,15 +277,11 @@ gets a command in this file or in the session log.
    `manifest.csv`). Recommendation: (b) — duckgoesquack precedent is
    extensionless canonicals, and a 301 map is the professional move for a
    domain with a decade of inbound links. Needs a D-nn.
-4. **Build the extraction pipeline** in `tools/`: feed JSON → per-post source
-   files (HTML or markdown front-matter — decide, D-nn) + download the 125
-   images into `assets/images/` with a URL→local rewrite map. Dedupe
-   size-variant URLs (same upload, different `/sNNNN/` prefix).
-5. **Design & brand.** New identity for adfrad.com using the duckgoesquack
-   pipeline (draft sweep with Z-Image, finals with Qwen int8, `to_svg.py`
-   raster→SVG, `check_line_weight.py` audit) in `experiments/`. The site's
-   visual direction (dev-blog, personal, IT-pro) is a user conversation —
-   ask before generating 70 images.
+4. **~~Build the extraction pipeline~~ DONE session 1** — `tools/extract_posts.py`
+   + `tools/fetch_images.py` produce `content/` and `assets-src/`.
+5. **Design & brand — logo DONE session 1** (`experiments/adfrad-logo/out/WINNER/`).
+   Still open: page palette + typography for the site itself (the wordmark is
+   ink `#111112`; pick page colours around it — user conversation when back).
 6. **Create the Pages project** following duckgoesquack D-15/D-20/D-22 exactly
    (stage-by-exclusion build cmd, `path_includes: ["*"]`, `path_excludes`
    covering `inventory/*`, `experiments/*`, `tools/*`, `*.md`). Include
@@ -216,6 +297,27 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-26 — session 1: content extracted, wordmark won (unattended run)
+
+- Scrape: `tools/scrape_posts.py` — all 74 pages, Chrome UA, chained referer,
+  jittered pauses, 0 failures → `archive/pages/` (D-06).
+- Images: `tools/fetch_images.py` — 67/70 (3 dead Google-Chart QRs), dedupe
+  bug found and fixed (bug table) → `assets-src/` (D-08).
+- Content: `tools/extract_posts.py` — 74 clean posts + index, zero style junk
+  (D-07). Old Blogger design discarded by instruction.
+- Logo: full duckgoesquack-style sweep (36 drafts + 24 finals, all spelled
+  right), winner Bv1 mirror-bowls vectorised to a single even-odd path with
+  IoU 0.912 and 24 px legibility → `experiments/adfrad-logo/out/WINNER/` (D-09).
+- ComfyUI was not running at session start; started via
+  `/home/adam/ComfyUI-Installs/ComfyUI/start-comfyui.sh --listen 127.0.0.1
+  --port 8188` (the launcher carries the ROCm idle-spin LD_PRELOAD fix —
+  always use it).
+- Pushed to GitHub (first push of this repo).
+
+**Next session:** §7 steps 2–3 (URL scheme decision), then site build —
+template + index/post/label pages using `content/` + WINNER mark, then Pages
+project per duckgoesquack recipe, then domain cutover plan.
 
 ### 2026-12-26 — session 0: workspace bootstrapped, source inventoried
 

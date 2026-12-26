@@ -1,0 +1,11 @@
+{
+ "slug": "cant-export-from-oracle",
+ "title": "Can't Export from Oracle",
+ "published": "2010-03-30T12:00:00.000+01:00",
+ "updated": "2010-03-30T12:00:28.157+01:00",
+ "labels": [
+  "Oracle"
+ ],
+ "url": "https://www.adfrad.com/2010/03/cant-export-from-oracle.html",
+ "body_html": "So, you've been using Oracle and want to export your data out to a spreadsheet... easy huh? Just click File - Export and a window pops up and closes straight away! What the...!!!This took me ages to work out, so hopefully it'll save you some time.\n\nFirst, add the site to your Trusted Sites List - if you trust it with your finances, you should be happy to do this :) Then click on Custom Level and set Downloads > Automatic Prompting for file downloads to Enable Downloads > File downloads to Enable \n\n<img src=\"assets/images/sJjeZJls-iesettings.png\">A quick restart of IE, and you should be able to File > Export from Oracle with ease.\n\nYou may also want to associate TSV files Excel, just right click it and select Open, Select a program from a list of installed programs and choose Excel Hopefully this hint helped you out, please feel free to click on the Ads on this page to show your appreciation."
+}

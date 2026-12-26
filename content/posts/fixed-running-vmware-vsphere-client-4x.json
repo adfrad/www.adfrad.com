@@ -1,0 +1,11 @@
+{
+ "slug": "fixed-running-vmware-vsphere-client-4x",
+ "title": "FIXED: Running VMWare vSphere Client 4.x on Windows 7 x64",
+ "published": "2010-08-03T15:53:00.001+01:00",
+ "updated": "2010-08-03T15:54:03.294+01:00",
+ "labels": [
+  "vmware"
+ ],
+ "url": "https://www.adfrad.com/2010/08/fixed-running-vmware-vsphere-client-4x.html",
+ "body_html": "Having installed a fresh new ESXi 4.1 server, I downloaded the Client Application from the server itself, and ran it.\n\nPart of the way through the install, I get the error message:\n\nThe Microsoft Visual J# 2.0 Second Edition installer returned error code '4113'.\n\nTo fix this, you need to uninstall any existing copies of \"Microsoft Visual J# 2.0 Redistribuatble Package\" using Control Panel > Programs > Programs and Features\n\nOnce that has finished, install <a href=\"http://www.microsoft.com/downloads/details.aspx?familyid=42C46554-5313-4348-BF81-9BB133518945&displaylang=en\">this version</a> from Microsoft.\n\nNow you should be able to install the VMWare client. :)\n\nI hope this helps you out, if so please click on one of the goolge ads to show your appreciation."
+}

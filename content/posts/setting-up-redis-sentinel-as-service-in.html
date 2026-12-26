@@ -1,0 +1,69 @@
+There are plenty of excellent documents on how to set up a Redis Master/Slave system, but very little on Sentinel.
+
+Once you have Sentinel running reliably on the commend line, you will want to get Sentinel working as a service.
+
+First, open up a new file:
+
+<i>vim /etc/systemd/system/sentinel.service</i>
+
+In there you probably want something like:
+
+<i>[Unit]</i>
+
+<i>Description=Sentinel for Redis</i>
+
+<i>After=network.target</i>
+
+<i>
+</i>
+<i>[Service]</i>
+
+<i>LimitNOFILE=64000</i>
+
+<i>User=redis</i>
+
+<i>Group=redis</i>
+
+<i>ExecStart=/usr/local/bin/redis-sentinel /etc/redis/<your configuration file>.conf --daemonize no</i>
+
+<i>
+</i>
+<i>[Install]</i>
+
+<i>WantedBy=multi-user.target</i>
+
+You then need to make sure that the user you are using to run the service (in this case redis) has permissions for both the configuration file 
+
+<i>
+</i>
+
+<i>chown redis:redis /etc/redis/<your configuration file>.conf</i>
+
+and the log files you have set up in your configuration file
+
+<i>
+</i>
+
+<i>chown redis:redis /var/log/redis/<your log file>.log</i>
+
+<i>
+</i>
+
+Test everything works as expected by:
+
+<i>systemctl start sentinel</i>
+
+then
+
+<i>systemctl status sentinel</i>
+
+You should get something that looks like:
+
+<img src="assets/images/4SyF4tpk-2017-06-21-1455.png">
+
+If you do, then everything is good and you can set your service to start automatically with:
+
+<i>
+</i>
+
+<i>systemctl enable sentinel</i>

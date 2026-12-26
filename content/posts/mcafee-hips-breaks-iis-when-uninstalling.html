@@ -1,0 +1,22 @@
+McAfee HIPS has proven to be more of a hindrance than help, so I've been going around uninstalling it.
+
+Unfortunately this frequently breaks IIS in Windows 2008 (yes, really, in an "Enterprise" product!) and you end up with Error 503 messages when you try to access the website and event log messages:
+
+The Module DLL C:\Windows\System32\inetsrv\HipIISEngineStub.dll failed to load.  The data is the error.
+
+If you remove Host Intrusion Prevention (Host IPS) 8.0 from a Microsoft Server 2008 running with IIS 7.0, the ISAPI filter references are not removed from the IIS <b>applicationHost.config </b>file.
+
+Edit the IIS 7.0 <b>applicationHost.config </b>file and remove the following configuration lines:
+
+<ol>
+<li>Click <b>Start</b>, <b>Run</b>, type <b>explorer </b>and click <b>OK</b>.</li>
+<li>Navigate to: <strong>%windir%\system32\inetsrv\config</strong></li>
+<li>Open the file <b>applicationHost.config </b>as <b>Administrator </b>for editing in Notepad.</li>
+<li>Edit the <b><globalModules></b> section and remove the following line:
+
+<b><add name="MfeEngine" image="%windir%\System32\inetsrv\HipIISEngineStub.dll" /></b> </li>
+<li>Edit the <b><modules></b> section and remove the following line:
+
+<b><add name="MfeEngine" /></b> </li>
+<li>After you have finished editing the <b>applicationHost.config </b>file, save the file, then restart the IIS server using <b>iisreset </b>or by restarting the system.</li>
+</ol>

@@ -1,0 +1,11 @@
+{
+ "slug": "exchange-slow-to-add-new-users-to-gal",
+ "title": "Exchange slow to add new users to GAL",
+ "published": "2009-11-11T14:49:00.000+00:00",
+ "updated": "2009-11-11T14:49:36.187+00:00",
+ "labels": [
+  "Exchange"
+ ],
+ "url": "https://www.adfrad.com/2009/11/exchange-slow-to-add-new-users-to-gal.html",
+ "body_html": "Exchange was very slow to dsiplay new users... when I say very slow, I mean several hours wait.\n\nI'd put it off for a while as there weren't many people joining, but eventually I realised it was something I was going to have to fix.\n\nTaking a look at the Event Viewer gave no clues, so I headed onto the properites on the server just to see if I could spot anything obviously wrong.\n\n<img src=\"assets/images/vxXqYITp-mail-dc.png\">\n\nOpening up the Directory Access tab, I noticed that none of my Domain Controllers (or indeed Global Catalogs) were listed.\n\nHmmm, something is up...\n\nFirst I tried to manually add my DCs, but I thought better about this.. there must be a reason why this is behaving this way.\n\nThen I got a suggestion that I should take a look at the AD to check if the DomainPrep changes were applied. I thought this was ridiculous as Exchange has been running perfectly for the last five years in this environment... heck I've even DomainPrep'd it for Exchange 2007... ah!\n\nAfter running the Policytest tool found on the Exchange 2003 install disk, I got the following results.\n\n<b>DC = \"DC1\"  \n\nIn site = \"USA\"  \n\n!!! Right NOT found !!! </b>\n\n<b>DC = \"DC2\"  \n\nIn site = \"USA\"  \n\n!!! Right NOT found !!! </b>\n\n<b>DC = \"DC4\"  \n\nIn site = \"USA\"  \n\n!!! Right NOT found !!!  </b>\n\nGreat.. now I know what's wrong.. one swift reinstallation of the DomainPrep later ( X:\\setup\\i386\\setup /DomainPrep) and everything is cool.\n\nI ran the Policytest tool again and watched as the schema changes were replicated to my three DCs, then opened up properties on the Exchange Server node and saw that it was now using the local servers.\n\nPhew!\n\nI hope this helps you out.. if it does, please click on the ads on this page to show your appreciation."
+}

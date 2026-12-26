@@ -1,0 +1,26 @@
+<h2>
+Centos</h2>
+sudo yum install yum-utils -y
+
+sudo package-cleanup --oldkernels --count=2
+
+<h2>
+Ubuntu</h2>
+<h3>
+Free up space if you don't have any on your /boot partition</h3>
+
+Find out which kernel you are running uname -r
+
+Delete files that are not related to that kernel (e.g. rm *-79-*)
+
+Now you have space you can run apt-get autoremove --purge
+
+if you have any errors coming up add -f to force the command to complete 
+
+finally, stop it happening again by editing /etc/apt/apt.conf.d/50unattended-upgrades and changing:
+
+//Unattended-Upgrade::Remove-Unused-Dependencies "false";
+
+to 
+
+Unattended-Upgrade::Remove-Unused-Dependencies "true";

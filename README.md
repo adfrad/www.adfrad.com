@@ -27,11 +27,16 @@ This is a long-running, multi-session project. The memory lives in three files:
 │   ├── labels.txt       53 labels with post counts
 │   ├── image-urls.txt   125 image URLs referenced by post bodies
 │   └── source-facts.md  DNS / hosting / access facts about the source
+├── archive/pages/     raw scraped HTML of all 74 posts (polite scrape)
+├── assets-src/        downloaded post images + image-map.json (URL→local)
+├── content/           CLEAN CONTENT: posts/<slug>.{json,html} + index.json
 ├── reference/         frozen copies of the two duckgoesquack projects (D-05)
 │   ├── duckgoesquack-brand/  image pipeline scripts + WINNER assets + docs
 │   └── duckgoesquack-site/   Pages site: recipe docs + check.js harness
-├── experiments/       scratch space for logo/image generation (see its README)
-├── tools/             scripts (feed→content converter, image downloader, …)
+├── experiments/
+│   └── adfrad-logo/   wordmark pipeline: brief, queue, vectoriser,
+│       └── out/WINNER/ ⭐ THE MARK — adfrad-wordmark.svg + colour set
+├── tools/             scrape_posts.py · fetch_images.py · extract_posts.py
 └── (site files)       location TBD — see HANDOFF.md §7 open work
 ```
 

@@ -1,0 +1,13 @@
+{
+ "slug": "finding-whos-using-your-bandwidth-on",
+ "title": "Finding who's using your bandwidth on Cisco ASA",
+ "published": "2012-02-16T14:35:00.002+00:00",
+ "updated": "2012-02-16T14:35:45.144+00:00",
+ "labels": [
+  "ASA",
+  "Cisco",
+  "Firewall"
+ ],
+ "url": "https://www.adfrad.com/2012/02/finding-whos-using-your-bandwidth-on.html",
+ "body_html": "Until recently the Cisco ASA had a Top Talkers facility which shows you who is using up your bandwidth.\n\nNow that's no longer available, one quick(ish) and easy(ish) way is to:\n\nConnect to the ASA with <a href=\"http://www.chiark.greenend.org.uk/~sgtatham/putty/\">Putty</a> and capture the output of \"show conn\" to a CSV file.\n\nThen edit the file with a text editor (I suggest <a href=\"http://notepad-plus-plus.org/\">Notepad++</a>) and replace \" bytes \" with \"\"\n\nSave the file, then open it up in Excel and you can sort by size and work out who's using what..."
+}

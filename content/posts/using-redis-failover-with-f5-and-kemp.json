@@ -1,0 +1,12 @@
+{
+ "slug": "using-redis-failover-with-f5-and-kemp",
+ "title": "Using redis failover with F5 and Kemp load balancers",
+ "published": "2017-07-17T13:23:00.001+01:00",
+ "updated": "2017-07-17T13:23:48.676+01:00",
+ "labels": [
+  "F5",
+  "Kemp"
+ ],
+ "url": "https://www.adfrad.com/2017/07/using-redis-failover-with-f5-and-kemp.html",
+ "body_html": "I normally use an F5 for all my load balancing needs, but recently found myself needing to use a Kemp.\n\nSetting up an F5 is easy, just create a pool, and set up monitor like so:\n\n<img src=\"assets/images/sqcVv7bT-2017-07-17-1313.png\">\n\nBasically this detects which node is the master and sets it as the only node active. Upon a failover, there will be a short outage and a new node will be elected and come online.\n\nThe principal is the same for the Kemp LB, but unfortunately you cannot send clear text.\n\nYou need to set:\n\n<i>Real Server Check Method: <b>Binary Data</b></i>\n\n<i>Checked Port: <b>6379 </b></i>(or whatever port you are using)\n\n<i>Data to Send: <b>696e666f0d0a717569740d0a </b>(this is the binary equivalent of the info command)</i>\n\n<i>Reply Pattern: <b>726f6c653a6d6173746572</b></i>\n\n<i>Find Match Within: <b>0</b></i>\n\n<img src=\"assets/images/Q8AP3XTE-2017-07-17-1318.png\">\n\nYour redis should now be working with your Kemp\n\nNote that this does not work with Authenticated sessions."
+}

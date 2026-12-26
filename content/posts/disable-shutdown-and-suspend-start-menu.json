@@ -1,0 +1,9 @@
+{
+ "slug": "disable-shutdown-and-suspend-start-menu",
+ "title": "Disable Shutdown and Suspend start menu on Windows 10 Home",
+ "published": "2017-02-27T15:09:00.001+00:00",
+ "updated": "2017-02-27T15:09:26.226+00:00",
+ "labels": [],
+ "url": "https://www.adfrad.com/2017/02/disable-shutdown-and-suspend-start-menu.html",
+ "body_html": "Shamelessly ripped from a Microsoft article:\n\nWe have to Disable and Remove Shutdown option using Registry Editor.  Open Registry Editor, go to following path: HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\n\nSelect Explorer in the left-hand pane, right click in the right-hand pane and select New >DWORD; then name it as NoClose.\n\nDouble click on NoClose and change the Hex Value to 1; Click OK and Close Registry Editor.\n\nRestart, you will be able to Disable and Remove Shutdown in Windows 7 Home Premium or lower in this way."
+}

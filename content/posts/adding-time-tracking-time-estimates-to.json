@@ -1,0 +1,11 @@
+{
+ "slug": "adding-time-tracking-time-estimates-to",
+ "title": "Adding Time Tracking / Time Estimates to a Kanban project",
+ "published": "2019-07-09T13:40:00.001+01:00",
+ "updated": "2019-07-09T13:40:46.659+01:00",
+ "labels": [
+  "jira"
+ ],
+ "url": "https://www.adfrad.com/2019/07/adding-time-tracking-time-estimates-to.html",
+ "body_html": "Time tracking is, rather unhelpfully, not added as standard in Kanban Projects, which is not ideal when it comes to measuring velocity.\n\nHere's how to get it...\n\nGo to your project and select \"Project Settings\" from the sidebar. Then, click your way to your screen and configure it (e.g. (from Sidebar in Project Settings) Screens -> [pencil icon next to the screen scheme] -> click on desired screen -> Select \"Time Tracking\" )"
+}

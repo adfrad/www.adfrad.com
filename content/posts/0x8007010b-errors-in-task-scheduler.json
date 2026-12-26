@@ -1,0 +1,12 @@
+{
+ "slug": "0x8007010b-errors-in-task-scheduler",
+ "title": "0x8007010b errors in Task Scheduler",
+ "published": "2011-08-16T11:31:00.003+01:00",
+ "updated": "2011-08-16T11:31:46.861+01:00",
+ "labels": [
+  "Windows2008",
+  "Windows7"
+ ],
+ "url": "https://www.adfrad.com/2011/08/0x8007010b-errors-in-task-scheduler.html",
+ "body_html": "Windows 7 and 2008 introduced a new, more comprehensive Task Scheduler.\n\nWhile the \"Create Task\" button provides you with every option available, I could not run any tasks without the  0x8007010b error message.\n\nIt turns out that this error is caused by the \"quotes\" in the Start in field. The \"Program/script\" field needs quotes (if there is a space in the path to the file, but all quotes must be stripped from the \"Start in (optional)\" field.\n\nIt's counter-intuitive, but that's the way Microsoft wrote it.\n\n<img src=\"assets/images/S42aB3v7-task.png\">\n\nAnyway, I hope this tip helps, and don't forget to click on the ads to show your appreciation :)"
+}

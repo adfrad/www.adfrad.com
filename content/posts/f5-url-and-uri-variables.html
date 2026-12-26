@@ -1,0 +1,67 @@
+iRules are a fantastic feature of the F5.  
+
+Sometimes you need to do operations based upon the actual URL which has been typed and this page should give you a handy lookup guide to show which variables give up which parts of the URL.  
+
+Example URL: <strong>http://example.com/directory1/directory2/directory3/</strong><strong>filename.html?
+
+argument1=value1&argument2=value2&argument3=value3 </strong>
+
+<table><tbody>
+<tr> <td>Variable</td> <td>Description</td> <td>Example</td></tr>
+<tr> <td>[HTTP::host]</td> <td>hostname</td> <td>example.com</td></tr>
+<tr> <td>[HTTP::uri]</td> <td>Everything after the hostname</td> <td>example.com/directory1/directory2/directory3/filename.html
+
+?argument1=value1&argument2=value2&argument3=value3 </td></tr>
+<tr> <td>[HTTP::path]</td> <td>the directory path and file name</td> <td>/directory1/directory2/directory3/filename.html</td></tr>
+<tr> <td>[HTTP::query]</td> <td>everything after the ?</td> <td>argument1=value1&argument2=value2&argument3=value3 </td></tr>
+<tr> <td>[URI::path [HTTP::uri] depth]</td> <td>number of directories</td> <td>value of 3</td></tr>
+<tr> <td>[URI::path [HTTP::uri] 1 1]</td> <td>
+directory 1
+</td> <td>
+directory1
+</td></tr>
+<tr> <td>
+[URI::path [HTTP::uri] 2 2]
+</td> <td>
+directory 2
+</td> <td>
+directory2
+</td></tr>
+<tr> <td>
+[URI::path [HTTP::uri] 3 3]
+</td> <td>
+directory 3
+</td> <td>
+directory3
+</td></tr>
+<tr> <td>
+[URI::query [HTTP::uri] "argument1"]
+</td> <td>
+argument 1
+</td> <td>
+value1
+</td></tr>
+<tr> <td>
+[URI::query [HTTP::uri] "argument2"]
+</td> <td>
+argument 2
+</td> <td>
+value2
+</td></tr>
+<tr> <td>
+[URI::query [HTTP::uri] "argument3"]
+</td> <td>
+argument 3
+</td> <td>
+value3
+</td></tr>
+<tr> <td>
+[URI::basename [HTTP::uri]]
+</td> <td>
+file name
+</td> <td>
+filename.html
+</td></tr>
+</tbody></table>
+
+If this page proves useful, please click on one of the adverts on the side

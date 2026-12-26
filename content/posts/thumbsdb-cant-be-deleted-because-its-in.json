@@ -1,0 +1,11 @@
+{
+ "slug": "thumbsdb-cant-be-deleted-because-its-in",
+ "title": "thumbs.db can't be deleted because it's in use",
+ "published": "2012-01-01T13:30:00.002+00:00",
+ "updated": "2012-01-01T13:30:53.002+00:00",
+ "labels": [
+  "Windows7"
+ ],
+ "url": "https://www.adfrad.com/2012/01/thumbsdb-cant-be-deleted-because-its-in.html",
+ "body_html": "If you are like me, you keep all your media on a network drive.\nIn what it thinks is an aid to productivity, Windows 7 (and Vista) will go to these network drives and automatically create a hidden file called thumbs.db which contains a thumbnail image of every media (video or photo) file. Naturally this takes time if you have hundreds of images or some large videos, and I often try to delete the directory before the thumbs.db have finished being created... and get an annoying error message saying that the file can't be deleted as it's still opened by another application.\n\nYou can turn off the generation of this file by going:\n\nStart > Run > Gpedit.msc\n\nUser Configuration > Administrative Templates > Windows Components > Windows Explorer > Turn off caching of thumbnail pictures in hidden thumbs.db> Enabled\n\n<img src=\"assets/images/Q029GOgZ-thumbs.png\">\n\n<img src=\"assets/images/cVJpx4QD-thumbs2.png\">\n\nI hope this proves helpful... if it does, please click on an ad to show your appreciation."
+}
