@@ -6,7 +6,8 @@ why it was chosen, what was tried and rejected, and what to do next.
 
 Working dir: `/scripts/www.adfrad.com/`
 Remote: `https://github.com/adfrad/www.adfrad.com` (**exists, empty as of
-2026-12-26**; local git not yet initialised — see §7 step 1)
+2026-12-26**; local git initialised, first commit `3807675` local-only —
+**not pushed**, see §7 step 1)
 Model project: DuckGoesQuack — frozen reference copies in
 `reference/duckgoesquack-brand/` and `reference/duckgoesquack-site/` (D-05);
 live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
@@ -23,7 +24,7 @@ yet, by design.** Nothing is blocked.
 | Source site | Blogger blog `www.adfrad.com` — **74 posts** (2009-09-17 → 2019-07-09), 0 static pages, 53 labels |
 | Source snapshot | `inventory/` — full Atom feed with HTML bodies, manifest, label counts, image URL list. Committed. |
 | Comments | Hidden from the blog (`/feeds/comments/default` returns "Comments are hidden from the blog.") → nothing to migrate |
-| Target repo | `adfrad/www.adfrad.com` on GitHub — created, empty, no branch |
+| Target repo | `adfrad/www.adfrad.com` on GitHub — created, empty, no branch. Local clone committed (`3807675`, 140 files), **push pending** |
 | Target host | Cloudflare Pages — **project not created yet** |
 | Decisions made | D-01…D-04 (this workspace, protocol, inventory method, snapshot scope) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
@@ -174,11 +175,11 @@ gets a command in this file or in the session log.
 
 ## 7. Open work, in priority order
 
-1. **Initialise git and push.** `git init -b main`, remote
-   `https://github.com/adfrad/www.adfrad.com.git`, commit everything here,
-   push. (Deliberately left undone on 2026-12-26: the instruction was
-   "take no actions" beyond writing the workspace.) Add `.gitignore` first —
-   at minimum `experiments/_*/`, `node_modules/`, `*.log`.
+1. **Push.** Local git is initialised (`main`, remote `origin` =
+   `https://github.com/adfrad/www.adfrad.com.git`, first commit `3807675`
+   with `.gitignore` in place). Deliberately left unpushed on 2026-12-26: the
+   instruction was "take no actions" beyond writing the workspace. Next
+   session: `git push -u origin main`.
 2. **Decide content scope.** 74 posts, 2009–2019 sysadmin fixes. Many are
    objectively dead (Exchange 2003, Advent Vega, Windows 7). Options: migrate
    all (backlink/SEO completeness, cheap once scripted) vs migrate all but mark
@@ -233,8 +234,9 @@ No migration actions taken, per instruction. What happened:
   `reference/` (D-05): brand scripts + WINNER assets + docs (1.6 MB, minus
   ~146 MB of scratch/sweep PNGs) and the whole Pages site minus `.git` and
   `node_modules` (390 KB). Reading guide in `reference/README.md`.
-- Local git deliberately **not** initialised and nothing pushed — that is §7
-  step 1 for the next session.
+- Local git initialised (`main`, origin wired, `.gitignore` in place, first
+  commit `3807675`, 140 files, `node_modules` verified absent); nothing
+  pushed — pushing is §7 step 1 for the next session.
 
 Next session: §7 steps 1–3 (git push, content scope, URL scheme — the last two
 need the user in the loop).
