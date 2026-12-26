@@ -1,0 +1,13 @@
+{
+  "name": "duckgoesquack-site-tools",
+  "private": true,
+  "description": "Verification tooling for the DuckGoesQuack site. Not part of the shipped site.",
+  "scripts": {
+    "check": "node check.js",
+    "overflow": "node overflow.js",
+    "shots": "node shots.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — DuckGoesQuack</title>
+<meta name="description" content="That page does not exist. The three pages that do are one click away.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14161A">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("booted")},1400)</script>
+<!--
+  This is the only page in the site that uses root-absolute URLs (/assets/…, /contact.html)
+  instead of ./relative ones. Cloudflare Pages serves 404.html for unmatched paths at ANY
+  depth — /old/foo/2019/ — and relative links would resolve against that depth and break.
+  Do not "make it consistent" with the other pages; it will only look fine at the root.
+-->
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.html">
+      <img src="/assets/marks/dgq-mark--border-white-head-yellow.svg" alt="" width="34" height="34">
+      <span>DuckGoesQuack</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="/what-we-do.html">What we do</a></li>
+        <li><a href="/who-we-are.html">Who we are</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+  <section class="wrap page-head" aria-labelledby="page-h">
+    <span class="eyebrow enter enter--rise">Error 404</span>
+    <h1 class="display enter enter--wipe" id="page-h">Nothing here.</h1>
+    <p class="lede enter enter--rise" style="--d:160ms">The page you asked for does not exist. Either the link is
+      older than the site or it was mistyped. There is nothing to fix on your end beyond picking
+      one of the three pages below — they are the whole site.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="sorry-h">
+    <div class="board">
+      <div class="tile tile--yellow span-5 reveal">
+        <span class="eyebrow">What happened</span>
+        <h2 class="h2" id="sorry-h">A dead link, most likely.</h2>
+        <p class="lede">We have four pages and no archive, so there is nowhere for a page to have
+          gone. If you followed a link from somewhere and it was meant to work, tell us and we
+          will sort it out.</p>
+        <p><a class="btn btn--sm" href="/contact.html">Report a broken link</a></p>
+      </div>
+
+      <div class="tile tile--mark span-3 reveal">
+        <img src="/assets/marks/e1-smug.svg" width="280" height="280" loading="lazy"
+             alt="The DuckGoesQuack mascot: the same duck with a smug, half-lidded expression.">
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="start-h">
+    <div class="sec-head">
+      <span class="sec-head__num mono">01</span>
+      <h2 class="h2" id="start-h">Start again</h2>
+      <span class="sec-head__rule" aria-hidden="true"></span>
+    </div>
+    <div class="board" style="margin-block-start: var(--s-6)">
+      <a class="tile link-tile span-4 reveal" href="/index.html">
+        <div>
+          <span class="eyebrow">Home</span>
+          <span class="h3">The front page</span>
+          <p class="muted">What the studio is, and the shortest route to the rest of it.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a class="tile link-tile span-4 reveal" href="/what-we-do.html">
+        <div>
+          <span class="eyebrow">Page one</span>
+          <span class="h3">What we do</span>
+          <p class="muted">The three channels, what lives on each, and where to find the
+            specific thing you were told about.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a class="tile link-tile span-4 reveal" href="/who-we-are.html">
+        <div>
+          <span class="eyebrow">Page two</span>
+          <span class="h3">Who we are</span>
+          <p class="muted">A small studio, six people, two countries, and a reasonably strong
+            opinion about captions.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <img class="footer-mark" src="/assets/marks/dgq-mark--mono-cream.svg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div>
+      <div class="footer-brand">
+        <img src="/assets/marks/dgq-mark--border-white-head-yellow.svg" alt="" width="40" height="40">
+        <span>DuckGoesQuack</span>
+      </div>
+      <p class="small muted">Independent content studio.<br>Manchester, UK · Rotterdam, NL.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="/what-we-do.html">What we do</a></li>
+        <li><a href="/who-we-are.html">Who we are</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Channels</h2>
+      <ul>
+        <li><a class="ext" href="https://www.tiktok.com/@duckgoesquack" rel="me noopener">TikTok</a></li>
+        <li><a class="ext" href="https://www.instagram.com/duckgoesquack/" rel="me noopener">Instagram</a></li>
+        <li><a class="ext" href="https://www.youtube.com/@duckgoesquack" rel="me noopener">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap colophon">
+    <span>© <span data-year>2026</span> DuckGoesQuack. Placeholder content — illustrative only.</span>
+    <span>No trackers, no analytics, fonts served from our own server.</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

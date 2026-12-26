@@ -1,0 +1,15 @@
+# https://duckgoesquack.com/robots.txt
+#
+# Everything is open. There is nothing here worth hiding and nothing worth
+# keeping out of an index -- the pages carry no canonical or noindex signals
+# that contradict this, except 404.html, which is noindex in its own <head>
+# and is deliberately absent from the sitemap.
+#
+# If the site ever gains a staging or preview host, it must not inherit this
+# file: a public preview that allows crawling is how placeholder copy ends up
+# in search results.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://duckgoesquack.com/sitemap.xml

@@ -1,0 +1,14 @@
+# scratch experiments are throwaway (experiments/WINNER/ and named dirs stay)
+experiments/_*/
+
+# dev tooling deps (duckgoesquack lesson: 900+ files committed by forgetting this)
+node_modules/
+
+# generator noise
+__pycache__/
+*.log
+*.pyc
+.venv/
+
+# OS
+.DS_Store

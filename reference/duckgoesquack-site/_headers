@@ -1,0 +1,25 @@
+# Cloudflare Pages response headers.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+#  THIS FILE MUST BE DELETED BEFORE duckgoesquack.com IS ATTACHED TO THIS
+#  PROJECT.  It cannot be scoped by hostname — _headers matches on PATH only —
+#  so whatever is here applies to every hostname the project serves:
+#  duckgoesquack.pages.dev, dev.duckgoesquack.com, and the apex the day it is
+#  connected. Leave it in place and you will noindex the real site.
+#
+#  Tracked in HANDOFF.md §7 as a blocking step for the domain attach.
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Why it exists: dev.duckgoesquack.com is the development-stage host. It serves
+# robots.txt (Allow: /) like any other host on this project, and every page
+# carries a canonical pointing at https://duckgoesquack.com — which is parked.
+# A crawler would find a crawlable site canonicalising to a different domain.
+# noindex removes that risk without touching the canonicals, which are already
+# correct for the domain we intend to use.
+#
+# Local note: this file is a Cloudflare Pages feature. `python3 -m http.server`
+# ignores it, so verify it against the deployed host, not locally:
+#   curl -sI https://dev.duckgoesquack.com/ | grep -i x-robots-tag
+
+/*
+  X-Robots-Tag: noindex, nofollow

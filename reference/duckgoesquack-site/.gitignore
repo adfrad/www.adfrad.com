@@ -1,0 +1,19 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Python (assets/build-icons.py)
+__pycache__/
+*.pyc
+
+# Never commit secrets or local overrides
+.env
+*.local
+
+# Node (dev tooling only, installed with: cd tools && npm install)
+node_modules/

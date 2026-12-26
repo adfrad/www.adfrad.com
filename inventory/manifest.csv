@@ -1,0 +1,75 @@
+published,slug,title,labels,url,has_images
+2019-07-09T13:40:00.001+01:00,adding-time-tracking-time-estimates-to,Adding Time Tracking / Time Estimates to a Kanban project,jira,https://www.adfrad.com/2019/07/adding-time-tracking-time-estimates-to.html,False
+2018-10-11T21:40:00.000+01:00,vagrant-file-sync-in-windows,Vagrant file sync in Windows,Linux;vagrant;virtualbox,https://www.adfrad.com/2018/10/vagrant-file-sync-in-windows.html,False
+2018-08-14T09:38:00.003+01:00,installing-latest-version-of-git-on,Installing latest version of git on Centos,Linux,https://www.adfrad.com/2018/08/installing-latest-version-of-git-on.html,False
+2018-07-26T08:05:00.000+01:00,enabling-mac-to-use-pc-keyboard-with,Fixing a PC Keyboard on a Mac (Home and End keys),mac,https://www.adfrad.com/2018/07/enabling-mac-to-use-pc-keyboard-with.html,False
+2018-05-07T11:22:00.000+01:00,ubuntu-184-right-click-doesnt-work-on,Ubuntu 18.4 - Right click doesn't work on the touchpad,Linux;Ubuntu,https://www.adfrad.com/2018/05/ubuntu-184-right-click-doesnt-work-on.html,True
+2018-01-13T18:25:00.001+00:00,automatically-remove-old-kernels,Automatically remove old kernels versions,Linux,https://www.adfrad.com/2018/01/automatically-remove-old-kernels.html,False
+2017-10-05T16:23:00.000+01:00,get-graylog-running-on-port-80-instead,Get graylog running on port 80 instead of 9000,graylog;Linux;logging,https://www.adfrad.com/2017/10/get-graylog-running-on-port-80-instead.html,False
+2017-10-01T15:18:00.001+01:00,touchpad-settings-keep-reverting-scroll,Touchpad settings keep reverting - scroll in the wrong direction,Win10,https://www.adfrad.com/2017/10/touchpad-settings-keep-reverting-scroll.html,False
+2017-07-17T13:23:00.001+01:00,using-redis-failover-with-f5-and-kemp,Using redis failover with F5 and Kemp load balancers,F5;Kemp,https://www.adfrad.com/2017/07/using-redis-failover-with-f5-and-kemp.html,True
+2017-06-21T14:58:00.001+01:00,setting-up-redis-sentinel-as-service-in,Setting up Redis Sentinel as a service in Ubuntu,Linux;Redis;Ubuntu,https://www.adfrad.com/2017/06/setting-up-redis-sentinel-as-service-in.html,True
+2017-03-01T23:22:00.000+00:00,configuring-graylog-for-ldap-and-active,Configuring Graylog for LDAP and Active Directory ,graylog;monitoring,https://www.adfrad.com/2017/03/configuring-graylog-for-ldap-and-active.html,False
+2017-02-27T15:09:00.001+00:00,disable-shutdown-and-suspend-start-menu,Disable Shutdown and Suspend start menu on Windows 10 Home,,https://www.adfrad.com/2017/02/disable-shutdown-and-suspend-start-menu.html,False
+2017-01-29T12:28:00.000+00:00,very-slow-disk-access-with-vmware-esx,Very slow disk access with VMware ESX and HP Gen8 Microserver,ESX;Gen8;Hardware;HP;vmware,https://www.adfrad.com/2017/01/very-slow-disk-access-with-vmware-esx.html,True
+2017-01-23T14:54:00.002+00:00,idrac-6-communication-failure-on-pe-710,iDRAC 6 communication failure on PE 710,,https://www.adfrad.com/2017/01/idrac-6-communication-failure-on-pe-710.html,False
+2017-01-02T16:43:00.002+00:00,ms-onenote-onedrive-stops-syncing-using,MS OneNote / OneDrive stops syncing using Pi-Hole,microsoft;onenote;pi-hole;pihole,https://www.adfrad.com/2017/01/ms-onenote-onedrive-stops-syncing-using.html,False
+2016-12-21T10:19:00.000+00:00,static-addresses-with-graylog,Static addresses with Graylog,graylog;Linux;logging;monitoring,https://www.adfrad.com/2016/12/static-addresses-with-graylog.html,False
+2016-11-29T17:29:00.000+00:00,resize-lvm-in-centos-7-using-gparted,Resize LVM in Centos 7 using gparted,Linux,https://www.adfrad.com/2016/11/resize-lvm-in-centos-7-using-gparted.html,False
+2016-09-08T11:10:00.003+01:00,connecting-esxi-6-to-unraid-nfs-share,Connecting ESXi 6 to a Unraid NFS share,,https://www.adfrad.com/2016/09/connecting-esxi-6-to-unraid-nfs-share.html,True
+2016-07-31T17:52:00.002+01:00,automating-with-energenie-mihome_99,Automating with the Energenie MiHome controller: The API,Energenie;MiHome;tips,https://www.adfrad.com/2016/07/automating-with-energenie-mihome_99.html,True
+2016-07-31T17:33:00.002+01:00,automating-with-energenie-mihome_31,"Automating with the Energenie MiHome controller: The Android app, and IFTTT",Energenie;MiHome;tips,https://www.adfrad.com/2016/07/automating-with-energenie-mihome_31.html,True
+2016-07-23T16:26:00.003+01:00,automating-with-energenie-mihome,Automating with the Energenie MiHome controller: Initial setup,Energenie;MiHome;tips,https://www.adfrad.com/2016/07/automating-with-energenie-mihome.html,True
+2014-04-16T13:16:00.001+01:00,sync-pidgin-logs-betoeen-systems-using,"Sync Pidgin logs between systems using Dropbox, Google Drive or OneDrive",dropbox;gdrive;livedrive;pidgin;sync,https://www.adfrad.com/2014/04/sync-pidgin-logs-betoeen-systems-using.html,False
+2014-04-14T08:57:00.000+01:00,notepad-tips,Notepad++ Tips,notepad++;tips,https://www.adfrad.com/2014/04/notepad-tips.html,False
+2013-03-18T17:27:00.002+00:00,rename-windows-72008-in-powershell,Rename Windows 7/2008 in Powershell,powershell,https://www.adfrad.com/2013/03/rename-windows-72008-in-powershell.html,False
+2013-01-18T12:27:00.000+00:00,encrypting-passwords-in-cisco-routers,Encrypting passwords in Cisco Routers,Cisco,https://www.adfrad.com/2013/01/encrypting-passwords-in-cisco-routers.html,False
+2012-12-10T11:27:00.003+00:00,improving-arcserve-aws-s3-backup-speeds,Improving ArcServe AWS S3 backup speeds,ArcServe;CA,https://www.adfrad.com/2012/12/improving-arcserve-aws-s3-backup-speeds.html,True
+2012-09-13T14:54:00.003+01:00,accessing-external-nat-ips-on-cisco-asa,Accessing External NAT IPs on a Cisco ASA,ASA;Cisco,https://www.adfrad.com/2012/09/accessing-external-nat-ips-on-cisco-asa.html,True
+2012-08-23T14:03:00.002+01:00,mcafee-hips-breaks-iis-when-uninstalling,McAfee HIPS breaks IIS when uninstalling,HIPS;McAfee;Windows2008,https://www.adfrad.com/2012/08/mcafee-hips-breaks-iis-when-uninstalling.html,False
+2012-08-16T15:03:00.001+01:00,default-calendar-permissions-for,Default Calendar Permissions for Resources,Exchange,https://www.adfrad.com/2012/08/default-calendar-permissions-for.html,False
+2012-04-19T14:27:00.002+01:00,dell-md3200i-vmware-esx-hanging-issues,Dell MD3200i + VMware ESX hanging issues,Dell;ESX;SAN;vmware,https://www.adfrad.com/2012/04/dell-md3200i-vmware-esx-hanging-issues.html,False
+2012-04-18T17:55:00.003+01:00,cant-open-discovery-search-mailbox,Can't open Discovery Search Mailbox,ActiveDirectory;Exchange,https://www.adfrad.com/2012/04/cant-open-discovery-search-mailbox.html,True
+2012-04-18T17:41:00.000+01:00,exchange-2010-litigation-hold-now-what,Exchange 2010 Litigation Hold - Now What Do I Do?,Exchange,https://www.adfrad.com/2012/04/exchange-2010-litigation-hold-now-what.html,True
+2012-03-12T18:21:00.002+00:00,adding-net-35-to-windows-2008-r2,Adding .NET 3.5 to Windows 2008 R2,,https://www.adfrad.com/2012/03/adding-net-35-to-windows-2008-r2.html,False
+2012-02-16T14:35:00.002+00:00,finding-whos-using-your-bandwidth-on,Finding who's using your bandwidth on Cisco ASA,ASA;Cisco;Firewall,https://www.adfrad.com/2012/02/finding-whos-using-your-bandwidth-on.html,False
+2012-01-27T12:18:00.000+00:00,find-email-addresses-in-exchange-2010,Find email addresses in Exchange 2010,ActiveDirectory;Exchange,https://www.adfrad.com/2012/01/find-email-addresses-in-exchange-2010.html,False
+2012-01-01T13:30:00.002+00:00,thumbsdb-cant-be-deleted-because-its-in,thumbs.db can't be deleted because it's in use,Windows7,https://www.adfrad.com/2012/01/thumbsdb-cant-be-deleted-because-its-in.html,True
+2011-12-08T15:14:00.001+00:00,expanding-lvm-linux-partition,Expanding a LVM linux partition,Linux,https://www.adfrad.com/2011/12/expanding-lvm-linux-partition.html,False
+2011-11-29T20:47:00.001+00:00,backing-up-ex2010-mailboxes-to-pst,Backing up Ex2010 mailboxes to PST,ActiveDirectory;Exchange,https://www.adfrad.com/2011/11/backing-up-ex2010-mailboxes-to-pst.html,False
+2011-10-13T14:27:00.001+01:00,configuring-room-finder-lists-in,Configuring Room Finder Lists in Exchange 2010,,https://www.adfrad.com/2011/10/configuring-room-finder-lists-in.html,True
+2011-09-06T16:17:00.002+01:00,microsoft-seem-to-make-every-effort-to,,Windows2003;Windows2008;Windows7,https://www.adfrad.com/2011/09/microsoft-seem-to-make-every-effort-to.html,False
+2011-08-26T15:13:00.000+01:00,changing-default-user-and-computer-ou,Changing the default User and Computer OU,ActiveDirectory;Windows2003;Windows2008,https://www.adfrad.com/2011/08/changing-default-user-and-computer-ou.html,False
+2011-08-16T11:31:00.003+01:00,0x8007010b-errors-in-task-scheduler,0x8007010b errors in Task Scheduler,Windows2008;Windows7,https://www.adfrad.com/2011/08/0x8007010b-errors-in-task-scheduler.html,True
+2011-08-05T16:01:00.001+01:00,f5-url-and-uri-variables,F5 URL and URI Variables,F5,https://www.adfrad.com/2011/08/f5-url-and-uri-variables.html,False
+2011-04-11T13:12:00.000+01:00,moving-public-folders-from-exchange,Moving Public Folders from Exchange 2003 to Exchange 2010,Exchange,https://www.adfrad.com/2011/04/moving-public-folders-from-exchange.html,False
+2011-04-04T15:52:00.002+01:00,setting-up-exchange-2010-to-relay,Setting up Exchange 2010 to relay,Exchange;Windows2008,https://www.adfrad.com/2011/04/setting-up-exchange-2010-to-relay.html,True
+2011-01-07T13:31:00.000+00:00,domain-administrator-cant-run,Domain Administrator Can't Run ActiveSync on Exchange 2010,Exchange,https://www.adfrad.com/2011/01/domain-administrator-cant-run.html,True
+2011-01-01T21:42:00.000+00:00,tweak-for-more-battery-life-on-advent,Tweak for more battery life on the Advent Vega,Android;vega,https://www.adfrad.com/2011/01/tweak-for-more-battery-life-on-advent.html,True
+2010-12-30T21:57:00.000+00:00,advent-vega-restore-procedure,Advent Vega Restore Procedure,Android;vega,https://www.adfrad.com/2010/12/advent-vega-restore-procedure.html,False
+2010-12-27T13:55:00.000+00:00,installing-recovery-image-clockworkmod,Installing a recovery image (Clockworkmod) onto your Advent Vega / POV Mobii,Android;vega,https://www.adfrad.com/2010/12/installing-recovery-image-clockworkmod.html,True
+2010-12-26T16:46:00.002+00:00,rooting-your-advent-vega-pov-mobii,Rooting your Advent Vega / POV Mobii,Android;vega,https://www.adfrad.com/2010/12/rooting-your-advent-vega-pov-mobii.html,True
+2010-12-23T15:38:00.001+00:00,exchange-20102007-servers-not-routing,Exchange 2010/2007 servers not routing email internally,Exchange,https://www.adfrad.com/2010/12/exchange-20102007-servers-not-routing.html,True
+2010-12-03T01:10:00.000+00:00,boxee-box-displays-subtitles-in-mkv,Boxee Box displays subtitles in MKV,Boxee,https://www.adfrad.com/2010/12/boxee-box-displays-subtitles-in-mkv.html,False
+2010-10-11T14:16:00.001+01:00,exchange-2010-deployment,Exchange 2010 Deployment,Exchange,https://www.adfrad.com/2010/10/exchange-2010-deployment.html,False
+2010-08-03T15:53:00.001+01:00,fixed-running-vmware-vsphere-client-4x,FIXED: Running VMWare vSphere Client 4.x on Windows 7 x64,vmware,https://www.adfrad.com/2010/08/fixed-running-vmware-vsphere-client-4x.html,False
+2010-04-27T10:53:00.000+01:00,fixing-mapi-session-exceeded-error-in,Fixing MAPI session exceeded error in message Exchange 2003,Exchange,https://www.adfrad.com/2010/04/fixing-mapi-session-exceeded-error-in.html,False
+2010-04-21T21:21:00.000+01:00,fixing-mcafee-w32wecorla-false-alerts,Fixing McAfee W32.wecorl.a false alerts,,https://www.adfrad.com/2010/04/fixing-mcafee-w32wecorla-false-alerts.html,True
+2010-04-21T01:37:00.000+01:00,cisco-router-break-sequence,Cisco Router Break Sequence,Cisco,https://www.adfrad.com/2010/04/cisco-router-break-sequence.html,False
+2010-04-09T12:25:00.002+01:00,exchange-activesync-errors-with,Exchange ActiveSync errors with misconfigured firewall,Cisco;Exchange,https://www.adfrad.com/2010/04/exchange-activesync-errors-with.html,False
+2010-04-01T18:42:00.000+01:00,get-redhatcentosoracle-enterprise-linux,Get a Redhat/CentOS/Oracle Enterprise Linux box to register on a Windows DNS,Linux;Oracle,https://www.adfrad.com/2010/04/get-redhatcentosoracle-enterprise-linux.html,True
+2010-03-30T12:00:00.000+01:00,cant-export-from-oracle,Can't Export from Oracle,Oracle,https://www.adfrad.com/2010/03/cant-export-from-oracle.html,True
+2010-03-30T11:37:00.000+01:00,oracle-yellow-bar-stops-cut-and-paste,"Oracle ""Yellow Bar"" stops cut and paste",Oracle,https://www.adfrad.com/2010/03/oracle-yellow-bar-stops-cut-and-paste.html,False
+2010-03-17T16:56:00.001+00:00,exchange-2007-not-receiving-internet,Exchange 2007 not receiving Internet emails,Exchange,https://www.adfrad.com/2010/03/exchange-2007-not-receiving-internet.html,False
+2010-03-14T12:22:00.004+00:00,popcorn-hour-samba-issues-with-windows,Popcorn Hour Samba issues with Windows 7,Popcorn Hour;Windows7,https://www.adfrad.com/2010/03/popcorn-hour-samba-issues-with-windows.html,False
+2010-01-03T18:33:00.004+00:00,sharedview-free-alternative-to-webex,SharedView - a free alternative to Webex and GoToAssist from Microsoft,Windows2008;Windows7;WindowsXP,https://www.adfrad.com/2010/01/sharedview-free-alternative-to-webex.html,True
+2009-12-27T00:42:00.001+00:00,fixing-slow-ringtones-on-android-phones,Fixing slow ringtones on Android phones,Android,https://www.adfrad.com/2009/12/fixing-slow-ringtones-on-android-phones.html,True
+2009-12-02T15:55:00.002+00:00,windows-2008-remore-desktop-gateway,Windows 2008 Remote Desktop Gateway Woes (but finally fixed),Windows2008,https://www.adfrad.com/2009/12/windows-2008-remore-desktop-gateway.html,True
+2009-11-11T14:49:00.000+00:00,exchange-slow-to-add-new-users-to-gal,Exchange slow to add new users to GAL,Exchange,https://www.adfrad.com/2009/11/exchange-slow-to-add-new-users-to-gal.html,True
+2009-11-10T14:29:00.003+00:00,fix-windows-7-media-player-streaming,Fix Windows 7 Media Player Internet Streaming,Windows7,https://www.adfrad.com/2009/11/fix-windows-7-media-player-streaming.html,True
+2009-10-31T00:19:00.003+00:00,windows-7-and-technisat-skystar-hd,Windows 7 and the Technisat Skystar HD Satellite card - SOLVED,Windows7,https://www.adfrad.com/2009/10/windows-7-and-technisat-skystar-hd.html,True
+2009-10-30T14:29:00.003+00:00,running-nokia-software-updater-on,Running Nokia Software Updater on Windows 7 x64,Nokia;Windows7,https://www.adfrad.com/2009/10/running-nokia-software-updater-on.html,True
+2009-10-28T16:06:00.002+00:00,setting-up-your-f5-to-use-syslog,Setting up your F5 to use syslog on Version 10 (v10),F5,https://www.adfrad.com/2009/10/setting-up-your-f5-to-use-syslog.html,True
+2009-10-07T14:16:00.004+01:00,over-years-ive-puzzled-over-best-way-to,Backup Exchange Server to a remote site for free,Exchange,https://www.adfrad.com/2009/10/over-years-ive-puzzled-over-best-way-to.html,False
+2009-09-18T13:20:00.004+01:00,latitude-e-series-secondary-hard-disk,Latitude E Series secondary hard disk,Dell,https://www.adfrad.com/2009/09/latitude-e-series-secondary-hard-disk.html,True
+2009-09-17T11:01:00.004+01:00,windows-7-64-bit-and-adobe-acrobat,Windows 7 64 bit and Adobe Acrobat preview bug,Windows7,https://www.adfrad.com/2009/09/windows-7-64-bit-and-adobe-acrobat.html,True

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  URLs use the canonical domain (https://duckgoesquack.com), matching the
+  <link rel="canonical"> on every page — not the *.pages.dev hostname, so the
+  sitemap stays correct when the domain is attached. See HANDOFF.md D-02/D-16.
+  404.html is deliberately absent: a not-found page does not belong in a sitemap.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://duckgoesquack.com/</loc></url>
+  <url><loc>https://duckgoesquack.com/what-we-do</loc></url>
+  <url><loc>https://duckgoesquack.com/who-we-are</loc></url>
+  <url><loc>https://duckgoesquack.com/contact</loc></url>
+</urlset>

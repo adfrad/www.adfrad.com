@@ -1,0 +1,59 @@
+Colour variations of dgq-mark.svg — only the yellow head moves (border-* also moves the outline+eye to white/black).
+Every file is transparent. Ratios are measured after compositing the file's own opacity onto the ground.
+contour = border vs ground · face = eye/brow vs head · bill = bill vs head
+
+variation                     transp contour@dark contour@light  face@dark  face@light     bill
+-----------------------------------------------------------------------------------------------
+head-coral                    58.3%       1.05:1       16.98:1     6.74:1      6.74:1   1.79:1
+head-cream                    58.3%       1.05:1       16.98:1    16.98:1     16.98:1   2.33:1
+head-sandstone                58.3%       1.05:1       16.98:1     6.39:1      6.39:1   1.14:1
+head-charcoal                 58.3%       1.05:1       16.98:1    14.94:1     14.94:1   5.73:1
+head-ink                      58.3%       1.05:1       16.98:1    18.11:1     18.11:1   6.95:1
+head-white                    58.3%       1.05:1       16.98:1    18.98:1     18.98:1   2.61:1
+head-black                    58.3%       1.05:1       16.98:1    21.00:1     21.00:1   8.05:1
+border-white-head-yellow      58.3%      18.11:1        1.12:1    12.06:1     12.06:1   1.66:1
+border-white-head-coral       58.3%      18.11:1        1.12:1     6.74:1      6.74:1   1.79:1
+border-white-head-charcoal    58.3%      18.11:1        1.12:1    14.94:1     14.94:1   5.73:1
+border-white-head-ink         58.3%      18.11:1        1.12:1    18.11:1     18.11:1   6.95:1
+border-black-head-yellow      58.3%       1.16:1       18.78:1    13.34:1     13.34:1   1.66:1
+border-black-head-coral       58.3%       1.16:1       18.78:1     7.45:1      7.45:1   1.79:1
+border-black-head-cream       58.3%       1.16:1       18.78:1    18.78:1     18.78:1   2.33:1
+border-black-head-white       58.3%       1.16:1       18.78:1    21.00:1     21.00:1   2.61:1
+border-black-head-sandstone   58.3%       1.16:1       18.78:1     7.07:1      7.07:1   1.14:1
+bug-grey-20                   58.3%       1.28:1        1.23:1     1.00:1      1.00:1   1.00:1
+bug-grey-35                   58.3%       1.62:1        1.46:1     1.00:1      1.00:1   1.00:1
+bug-grey-55                   58.3%       2.24:1        1.87:1     1.00:1      1.00:1   1.00:1
+bug-sandstone-35              58.3%       1.81:1        1.36:1     1.00:1      1.00:1   1.00:1
+mono-cream                    58.3%      16.20:1  1.00:1 merged     1.00:1      1.00:1   1.00:1
+mono-ink                      58.3%  1.00:1 merged       16.20:1     1.00:1      1.00:1   1.00:1
+mono-coral                    58.3%       6.43:1        2.52:1     1.00:1      1.00:1   1.00:1
+mono-yellow                   58.3%      11.51:1        1.41:1     1.00:1      1.00:1   1.00:1
+mono-sandstone                58.3%       6.10:1        2.66:1     1.00:1      1.00:1   1.00:1
+
+Notes
+-----
+head-coral: Warm Coral head with a Duck Yellow bill: orange on coral was 1.08:1 and the bill disappeared, so the bill moves to yellow (1.79:1). Still a light-ground mark.
+head-cream: Warm Cream head: reads as a light duck with an orange bill. Best of the head-* set on a light ground.
+head-sandstone: Sandstone head. FLAG: orange bill on sandstone is 1.14:1 — the bill nearly disappears. Give it a yellow bill too if you want to use it.
+head-charcoal: Elevated Charcoal head with a white eye/brow (ink on charcoal was 1.27:1). The ink border still merges on the dark page — use border-white-head-charcoal there.
+head-ink: Deep Ink Charcoal head, white eye/brow. Reads as a dark duck with a lit eye; border still merges on the dark page.
+head-white: Pure white head, ink border intact. Cleanest on light grounds.
+head-black: Pure black head, white eye/brow. The most extreme dark variant.
+border-white-head-yellow: Yellow head, white border, ink eye. The default mark for the dark page.
+border-white-head-coral: Coral head, white border, ink eye, yellow bill (orange on coral was 1.08:1).
+border-white-head-charcoal: Charcoal head, white border, white eye — the fix for head-charcoal on dark.
+border-white-head-ink: Ink head, white border, white eye. Darkest duck that still reads on the page.
+border-black-head-yellow: Yellow head, black border. For light grounds, or inside a cream card.
+border-black-head-coral: Coral head, black border, yellow bill.
+border-black-head-cream: Cream head, black border. High contrast on both dark and light grounds.
+border-black-head-white: White head, black border. The ground-agnostic one: 18.78:1 on cream, and the black border still reads on the page charcoal at 1.16:1 — use it on surfaces, not bare background.
+border-black-head-sandstone: Sandstone head, black border. Muted but legible; bill still collides at 1.14:1.
+bug-grey-20: Screen bug, 20% opacity. Barely-there watermark.
+bug-grey-35: Screen bug, 35% opacity. The TV-corner default.
+bug-grey-55: Screen bug, 55% opacity. For busy or bright backgrounds.
+bug-sandstone-35: Warm-grey bug in palette Sandstone at 35%, if neutral grey feels dead next to the warm palette.
+mono-cream: One-colour cream silhouette. Footer, favicon, tiny sizes.
+mono-ink: One-colour ink silhouette for light grounds.
+mono-coral: One-colour Warm Coral.
+mono-yellow: One-colour Duck Yellow.
+mono-sandstone: One-colour Sandstone. Disabled / muted state.

@@ -1,0 +1,868 @@
+/* ==========================================================================
+   DuckGoesQuack — site styles
+   Palette is locked: see modern_indie_dark_mode_palette.md and
+   assets/marks/palette.css. No fifth colour, no gradients, no shadows, no 3D.
+   Contrast ratios (measured) are noted against each token.
+   ========================================================================== */
+
+/* --- Fonts: self-hosted, not hot-linked from Google.
+       Avoids sending EU/UK visitors' IPs to a third party on page load. --- */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+}
+
+/* --- Tokens ------------------------------------------------------------- */
+:root {
+  /* Brand & accents */
+  --yellow: #FFC61A;   /* Duck Yellow — primary CTA, focal points */
+  --coral: #FF6B4A;    /* Warm Coral — secondary accent, links */
+
+  /* Backgrounds & surfaces */
+  --ink: #14161A;      /* Deep Ink Charcoal — page canvas (60%) */
+  --surface: #232731;  /* Elevated Charcoal — cards, nav (30%) */
+
+  /* Typography & borders */
+  --cream: #F5F2EB;    /* Warm Cream — primary text. 16.20:1 on ink */
+  --sand: #9C9588;     /* Sandstone — subtext, borders. 6.10:1 on ink, 5.03:1 on surface */
+
+  /* The mark's own fixed parts (never used for text) */
+  --mark-bill: #FF7A1C;
+  --mark-ink: #12100E;
+
+  /* Semantic aliases */
+  --bg: var(--ink);
+  --fg: var(--cream);
+  --fg-muted: var(--sand);
+  --line: #333845;         /* hairline on ink — decorative only, not text */
+  --line-strong: #454b5b;
+  --link: var(--coral);    /* 6.43:1 on ink, 5.30:1 on surface */
+
+  /* Spacing scale */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  /* Type scale (fluid) */
+  --text-s: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-l: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.8vw, 3.5rem);
+  --text-hero: clamp(2.75rem, 1.2rem + 7vw, 6.5rem);
+
+  --font-sans: "Space Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --radius: 14px;
+  --radius-s: 8px;
+  --header-h: 4.25rem;
+  --wrap: 76rem;
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+  --dur: 200ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* --- Reset -------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;           /* no horizontal scroll, ever */
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--yellow); }
+
+/* Lists used as navigation must not show markers (they carry no class). */
+.nav ul, .site-footer ul { list-style: none; padding: 0; margin: 0; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--yellow); color: var(--ink); }
+
+/* --- Focus: always visible, never removed (WCAG 2.2 AA) ----------------- */
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* On a yellow field a yellow ring is invisible — invert it. */
+.on-yellow :focus-visible,
+.tile--yellow :focus-visible { outline-color: var(--ink); }
+
+/* --- Skip link ---------------------------------------------------------- */
+.skip {
+  position: absolute;
+  left: var(--s-4);
+  top: -200%;
+  z-index: 100;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--radius-s);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--dur) var(--ease);
+}
+.skip:focus { top: var(--s-4); }
+
+/* --- Layout ------------------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section { padding-block: clamp(var(--s-7), 8vw, var(--s-9)); }
+.section + .section { padding-block-start: 0; }
+
+.stack > * + * { margin-block-start: var(--s-4); }
+.stack-6 > * + * { margin-block-start: var(--s-6); }
+
+/* --- Header ------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  min-height: var(--header-h);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  padding-block: var(--s-3);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--cream);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.25rem;
+  line-height: 1;
+  min-height: 44px;
+}
+.brand img { width: 34px; }
+.brand:hover { color: var(--yellow); }
+
+.nav ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border-radius: 999px;
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.nav a:hover { background: var(--ink); color: var(--yellow); }
+.nav a[aria-current="page"] {
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* --- Typography helpers ------------------------------------------------- */
+.display {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Inside a tile the hero scale blows through the column — cap it. */
+.tile .display { font-size: clamp(2.25rem, 3.4vw, 3.4rem); line-height: 0.96; }
+.h2 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.h3 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+/* For long strings (an email address) inside a narrow tile. */
+.h3-sm { font-size: clamp(1.15rem, 1.5vw, 1.45rem); }
+.lede {
+  font-size: var(--text-l);
+  color: var(--sand);
+  line-height: 1.6;
+  max-width: 58ch;
+}
+.muted { color: var(--sand); }
+.small { font-size: var(--text-s); }
+.mono { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.01em; }
+.break-anywhere { overflow-wrap: anywhere; }
+/* Long email addresses must not straddle a card edge. */
+.email-display {
+  /* Sized so the full address fits one line at 360px (23 chars ≈ 12.7em). */
+  font-size: clamp(1.05rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+/* Sentence case labels — all-caps labels are a generic-design tell. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--sand);
+  display: block;
+  margin-block-end: var(--s-3);
+}
+.on-yellow .eyebrow, .tile--yellow .eyebrow { color: #5C5346; }
+
+/* --- Buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: var(--s-3) var(--s-5);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);            /* never cream/white on yellow */
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.btn:hover { background: var(--coral); color: var(--ink); transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn--ghost {
+  background: transparent;
+  color: var(--cream);
+  border-color: var(--line-strong);
+}
+.btn--ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+.btn--sm { min-height: 44px; padding: var(--s-2) var(--s-4); font-size: var(--text-s); }
+.btn svg { flex: none; }
+
+/* --- Tiles / bento board ------------------------------------------------ */
+.board {
+  display: grid;
+  gap: var(--s-3);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 60rem) {
+  .board { grid-template-columns: repeat(12, 1fr); gap: var(--s-4); }
+  .board > .span-7 { grid-column: span 7; }
+  .board > .span-5 { grid-column: span 5; }
+  .board > .span-4 { grid-column: span 4; }
+  .board > .span-3 { grid-column: span 3; }
+  .board > .span-6 { grid-column: span 6; }
+  .board > .span-12 { grid-column: span 12; }
+}
+
+.tile {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.tile--yellow { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.tile--yellow .h2, .tile--yellow .h3 { color: var(--ink); }
+.tile--yellow .lede { color: #4A4335; }
+.tile--coral { background: var(--coral); color: var(--ink); border-color: var(--coral); }
+.tile--coral .h3 { color: var(--ink); }
+.tile--coral .lede, .tile--coral p { color: var(--ink); }   /* #4A4335 on coral fails AA at 3.47:1 */
+.tile--coral .eyebrow { color: var(--ink); }               /* sandstone on coral is unreadable */
+.tile--cream { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.tile--cream .h3 { color: var(--ink); }
+.tile--cream .lede { color: #57503F; }
+.tile--flat { background: var(--ink); }
+
+/* The hero mark tile: the logo is the hero image. */
+.tile--mark {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: var(--ink);   /* flat — the brand rules forbid gradients */
+}
+.hero-mark {
+  width: clamp(16rem, 30vw, 27rem);
+  transition: transform 400ms var(--ease);
+}
+.tile--mark:hover .hero-mark { transform: rotate(-4deg) scale(1.03); }
+
+/* --- Link tiles (home → pages) ------------------------------------------ */
+.link-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 12rem;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease),
+              background var(--dur) var(--ease);
+}
+a.link-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--yellow);
+  background: #2A2F3B;
+}
+a.link-tile:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.link-tile .arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--yellow);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+a.link-tile:hover .arrow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: translateX(4px); }
+.link-tile .arrow { transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+
+/* --- Channel cards (What we do) ----------------------------------------- */
+.channels { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .channels { grid-template-columns: repeat(3, 1fr); } }
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.channel:hover { border-color: var(--line-strong); transform: translateY(-4px); }
+.channel__head { display: flex; align-items: center; gap: var(--s-3); }
+.channel__glyph {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  color: var(--cream);
+  flex: none;
+}
+.channel__glyph svg { width: 26px; height: 26px; }
+.channel__name { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.channel__handle { color: var(--sand); font-family: var(--font-mono); font-size: 0.8125rem; }
+.channel__body { color: var(--sand); flex: 1; }
+.channel__body strong { color: var(--cream); font-weight: 500; }
+.channel__stats {
+  display: flex;
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stat { display: flex; flex-direction: column; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+.stat b { font-size: 1.25rem; font-weight: 700; color: var(--yellow); line-height: 1.1; }
+.stat span { font-size: 0.75rem; color: var(--sand); }
+
+/* --- Feature list ------------------------------------------------------- */
+.grid-3 { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+.grid-2 { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+@media (min-width: 48rem) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+.feature {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.feature h3 { margin-block-end: var(--s-3); }
+.feature p { color: var(--sand); }
+.feature__num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--coral);
+  display: block;
+  margin-block-end: var(--s-3);
+}
+
+/* --- Definition rows (contact details, facts) --------------------------- */
+.defs { display: grid; gap: 0; }
+.defs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: center;
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+.defs > div:first-child { border-top: 1px solid var(--line); }
+/* Uniform 60px rows, and every value link is a real 44px tap target. */
+.defs dt, .defs dd { display: flex; align-items: center; min-height: 44px; }
+.defs dt { color: var(--sand); font-size: var(--text-s); }
+.defs dd { margin: 0; overflow-wrap: anywhere; }
+.defs dd a { color: var(--cream); text-decoration-color: var(--sand);
+             display: inline-flex; align-items: center; min-height: 44px; }
+.defs dd a:hover { color: var(--yellow); }
+
+/* --- Contact form ------------------------------------------------------- */
+.form { display: grid; gap: var(--s-5); }
+.field { display: grid; gap: var(--s-2); }
+.field label { font-weight: 500; font-size: var(--text-s); color: var(--cream); }
+.field .req { color: var(--coral); }
+.field input, .field select, .field textarea {
+  background: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  padding: 0.75rem var(--s-4);
+  min-height: 48px;
+  color: var(--cream);
+  width: 100%;
+  transition: border-color var(--dur) var(--ease);
+}
+.field textarea { min-height: 9rem; resize: vertical; line-height: 1.6; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--sand); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  border-color: var(--yellow);
+}
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239C9588' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.75rem;
+}
+.field .hint { font-size: var(--text-s); color: var(--sand); }
+.form__note { font-size: var(--text-s); color: var(--sand); }
+.form__status {
+  border: 1px solid var(--yellow);
+  border-radius: var(--radius-s);
+  padding: var(--s-4);
+  font-size: var(--text-s);
+  color: var(--cream);
+}
+.form__status[hidden] { display: none; }
+/* The endpoint tells the truth about what happened, so the styling has to be
+   able to show a failure without looking like a success. */
+.form__status[data-state="ok"]   { border-color: var(--yellow); }
+.form__status[data-state="warn"] { border-color: var(--sand); color: var(--sand); }
+.form__status[data-state="bad"]  { border-color: var(--coral); color: var(--coral); }
+.form__status[data-state="info"] { border-color: var(--sand); color: var(--sand); }
+
+/* Copy-to-clipboard button */
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--sand);
+  padding: var(--s-2) var(--s-4);
+  min-height: 44px;
+  cursor: pointer;
+  font-size: var(--text-s);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.copy:hover { color: var(--yellow); border-color: var(--yellow); }
+/* Sandstone on Duck Yellow is 1.89:1 — unusable. Invert on the yellow tile. */
+.tile--yellow .copy { color: var(--ink); border-color: rgba(20, 22, 26, 0.45); }
+.tile--yellow .copy:hover { color: var(--ink); border-color: var(--ink); }
+
+/* --- Social row --------------------------------------------------------- */
+.social { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: var(--text-s);
+  font-weight: 500;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.social a:hover { border-color: var(--yellow); color: var(--yellow); }
+.social svg { width: 18px; height: 18px; flex: none; }
+
+/* --- Page intro band ---------------------------------------------------- */
+.page-head { padding-block-start: clamp(var(--s-6), 6vw, var(--s-8)); }
+.page-head .display { margin-block-end: var(--s-4); }
+
+/* --- Note / disclaimer band --------------------------------------------- */
+.note {
+  border-left: 4px solid var(--coral);
+  background: var(--surface);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: var(--s-4) var(--s-5);
+  color: var(--sand);
+  font-size: var(--text-s);
+}
+.note strong { color: var(--cream); }
+
+/* --- Footer ------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  margin-block-start: var(--s-8);
+}
+/* :not(.colophon) — otherwise these grid rules also hit the colophon row
+   and override its flex layout, pushing the second line off-screen. */
+.site-footer > .wrap:not(.colophon) {
+  padding-block: clamp(var(--s-6), 6vw, var(--s-8));
+  display: grid;
+  gap: var(--s-6);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 48rem) {
+  .site-footer > .wrap:not(.colophon) { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+.site-footer h2, .site-footer h3 {
+  font-size: var(--text-s);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--sand);
+  margin-block-end: var(--s-3);
+}
+.site-footer ul { display: grid; gap: var(--s-1); }
+/* Footer links are tap targets, not sentence text — give them real height. */
+.site-footer ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+}
+.site-footer a { color: var(--cream); text-decoration: none; }
+.site-footer a:hover { color: var(--yellow); text-decoration: underline; }
+.footer-brand { display: flex; align-items: center; gap: var(--s-3); }
+.footer-brand img { width: 40px; }
+.footer-brand span { font-weight: 700; letter-spacing: -0.03em; font-size: 1.25rem; }
+.colophon {
+  border-top: 1px solid var(--line);
+  padding-block: var(--s-4);
+  color: var(--sand);
+  font-size: var(--text-s);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  justify-content: space-between;
+}
+
+/* --- Reveal on scroll ----------------------------------------------------
+   Fail-safe by construction: elements are visible by default. JS arms only
+   the ones sitting below the fold, so if the script never runs — or the
+   observer never fires — nothing is ever hidden. */
+.reveal.is-armed { opacity: 0; transform: translateY(14px); }
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .reveal.is-armed { opacity: 1; transform: none; }
+  .btn:hover, .channel:hover, a.link-tile:hover, .tile--mark:hover .hero-mark { transform: none; }
+}
+
+/* --- Utility ------------------------------------------------------------ */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ext::after {
+  content: "";
+  display: inline-block;
+  width: 0.7em; height: 0.7em;
+  margin-inline-start: 0.4em;
+  vertical-align: 0.05em;
+  background: currentColor;
+  clip-path: polygon(0 30%, 30% 30%, 30% 0, 100% 0, 100% 70%, 70% 70%, 70% 100%, 0 100%);
+}
+
+/* ==========================================================================
+   Editorial + motion layer
+   Everything here is fail-safe: the hidden state is gated behind a `.js`
+   class that only exists if scripting ran, so a blocked script can never
+   leave the page blank.
+   ========================================================================== */
+
+/* Hairline spec grid behind the whole page. An SVG tile rather than
+   repeating-linear-gradient, so the "no gradients" brand rule stays literally
+   true. */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M72 0H0v72' fill='none' stroke='%23F5F2EB' stroke-opacity='0.045'/%3E%3C/svg%3E");
+  /* Scrolls with the page like graph paper. `fixed` repaints badly on iOS. */
+}
+
+/* --- Footer watermark: the mark bleeding off the corner at 4.5% --- */
+.site-footer { position: relative; overflow: hidden; }
+.footer-mark {
+  position: absolute;
+  right: -70px;
+  bottom: -80px;
+  width: clamp(200px, 26vw, 380px);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+.site-footer > .wrap { position: relative; }
+
+/* --- Scroll progress rule under the header --- */
+.progress {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* --- Entrance choreography --- */
+.js .enter { opacity: 0; }
+.js .enter--rise { transform: translateY(20px); }
+.js .enter--wipe { clip-path: inset(0 0 100% 0); }
+.booted .enter {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity 620ms var(--ease) var(--d, 0ms),
+    transform 620ms var(--ease) var(--d, 0ms),
+    clip-path 760ms var(--ease) var(--d, 0ms);
+}
+
+/* --- Section heading: index number, title, hairline rule --- */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  margin-block-end: var(--s-6);
+}
+.sec-head__num { color: var(--coral); flex: none; }
+.sec-head__rule { flex: 1 1 auto; height: 1px; background: var(--line); min-width: 2rem; }
+@media (max-width: 34rem) {
+  .sec-head { flex-wrap: wrap; }
+  .sec-head__rule { flex-basis: 100%; }
+}
+
+/* --- The dry little spec line under the hero mark --- */
+.mark-spec {
+  color: var(--sand);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin-block-start: var(--s-5);
+  opacity: 0.8;
+}
+
+/* --- Corner registration ticks --- */
+.ticks { position: relative; }
+.ticks::before, .ticks::after {
+  content: "";
+  position: absolute;
+  width: 16px; height: 16px;
+  border: 2px solid var(--yellow);
+  opacity: .85;
+  pointer-events: none;
+}
+.ticks::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.ticks::after  { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+/* Yellow ticks vanish on a yellow field — invert them on accent tiles. */
+.tile--yellow .ticks::before, .tile--yellow .ticks::after,
+.tile--coral .ticks::before,  .tile--coral .ticks::after { border-color: var(--ink); }
+.tile--yellow.ticks::before, .tile--yellow.ticks::after,
+.tile--coral.ticks::before,  .tile--coral.ticks::after { border-color: var(--ink); }
+
+/* --- The living mark -----------------------------------------------------
+   The eyelid is a plain div positioned by percentage over the <img>, so the
+   master SVG stays the single source of truth and is never edited.
+   Geometry measured off the rendered 1024 viewBox: the eye sits at
+   x440-548 y372-413, and the brow clears y372, so a lid that closes from
+   y372 down reads as a smug half-lidded blink. */
+.mark-stage {
+  position: relative;
+  display: inline-block;
+  transition: transform 520ms var(--ease);
+}
+.mark-stage .lid {
+  position: absolute;
+  left: 42.969%;   /* 440 / 1024 */
+  top: 36.328%;    /* 372 / 1024 */
+  width: 10.547%;  /* 108 / 1024 */
+  height: 4.004%;  /*  41 / 1024 */
+  background: #FFC61A;      /* exactly the head fill */
+  border-radius: 0 0 45% 45%;
+  transform: scaleY(0);
+  transform-origin: top center;
+  pointer-events: none;
+}
+.mark-stage.blinking .lid { animation: blink 300ms cubic-bezier(.4,0,.6,1) both; }
+@keyframes blink {
+  0%   { transform: scaleY(0); }
+  42%  { transform: scaleY(1); }
+  58%  { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+.tile--mark:hover .mark-stage,
+.tile--mark:focus-within .mark-stage { transform: rotate(-3deg) scale(1.035); }
+
+/* --- Marquee ticker ------------------------------------------------------ */
+.ticker {
+  background: var(--yellow);
+  color: var(--ink);
+  overflow: hidden;
+  border-block: 2px solid var(--ink);
+}
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 34s linear infinite;
+}
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track { animation-play-state: paused; }
+.ticker__group {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 0.85rem 1.125rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.ticker__group span::before {
+  content: "";
+  display: inline-block;
+  width: 9px; height: 9px;
+  margin-inline-end: 2.25rem;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  vertical-align: 0.05em;
+}
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* --- Numerals line up in columns --- */
+.stat b, .defs dd, .ticker { font-variant-numeric: tabular-nums; }
+
+/* --- Channel card hover rule --- */
+.channel { position: relative; overflow: hidden; }
+.channel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 320ms var(--ease);
+}
+.channel:hover::before, .channel:focus-within::before { transform: scaleX(1); }
+.channel:hover .channel__glyph {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+.channel__glyph { transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+
+/* --- Display type: tighter, more confident --- */
+.display { letter-spacing: -0.045em; font-feature-settings: "ss01" 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing may move, and the ticker must stay readable: let it scroll instead. */
+  .ticker { overflow-x: auto; }
+  .ticker__track { animation: none !important; }
+  .js .enter, .js .enter--rise, .js .enter--wipe {
+    opacity: 1; transform: none; clip-path: none;
+  }
+  .mark-stage .lid { display: none; }
+  .tile--mark:hover .mark-stage { transform: none; }
+}
