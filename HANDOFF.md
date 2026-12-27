@@ -26,12 +26,12 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 | Raw scrape | `archive/pages/` — all 74 rendered post pages (Chrome UA, polite pacing, 0 failures) + `scrape.log` |
 | Images | `assets-src/images/` — **67/70** downloaded (3 dead Google-Chart QRs, permanently gone upstream); `image-map.json` maps every URL → local file |
 | Clean content | `content/posts/` — 74 posts as `{slug}.json` (front-matter + cleaned semantic HTML) + `{slug}.html`; `content/index.json` |
-| Logo | **RE-OPENED (D-12 supersedes D-10)** — user wants more iteration. `experiments/adfrad-logo/out/WINNER/` remains the current best mark and working asset, not final. |
+| Logo | **Vertical fan variant APPROVED (D-13)** — `WINNER/adfrad-wordmark-vertical--{ink,white}.svg`, transparent bg; horizontal mark remains primary. Route selection still open per D-12 until user re-locks. |
 | Content scope | **DECIDED (D-11)** — all 74 posts migrate, each tagged with an `era` bucket (`2009-2012` / `2013-2016` / `2017-2019`); all 67 local screenshots kept. |
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
 | Target host | Cloudflare Pages — **project not created yet** |
-| Decisions made | D-01…D-12 (D-10 superseded by D-12) |
+| Decisions made | D-01…D-13 (D-10 superseded by D-12; D-13 approves vertical variant) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
 
 ## 2. Locked constraints (inherited, do not re-litigate)
@@ -211,6 +211,23 @@ the working asset (keep the directory; derive variants via
 `#FFFFFF` palette stays the working palette until a new mark is approved.
 Re-lock with a new `D-nn` only when the user explicitly approves a final.
 
+### D-13 · Vertical fan variant approved — `fan5-lin`, transparent (2026-12-27)
+Iteration round under D-12: user asked for the mark presented vertically (90°
+CCW, A at bottom, D at top), **pivoting on the initial `a`**, fanned through
+several rotations down to horizontal, each copy behind and more transparent.
+10 variants generated in `experiments/_wordmark_stack/` (`gen_stack.py`, pure
+vector work on evo-x3; rasterised on ubuai). User picked **`fan5-lin`**:
+5 copies at 90/67.5/45/22.5/0° (sweep must LAND fully horizontal — user
+clarification), opacities 1, .5, .33, .21, .13 front→back, A-pivot at
+(231, 403) measured from the glyph's ink extent (x 144–318, y 324–483).
+**Backgrounds transparent by requirement** (ink fill for light grounds, white
+for dark). Winners promoted to
+`experiments/adfrad-logo/out/WINNER/adfrad-wordmark-vertical--{ink,white}.svg`
+with previews + transparent PNGs; WINNER README updated. The horizontal mark
+remains the primary; this is the approved vertical treatment. Rejected: the
+18°-step fans (tail floats at 18°, user read it as "bottom adfrad
+invisible"), `fan5-rev` (back-more-opaque reads wrong), `stack5` (no rotation).
+
 ## 4. Measured facts — do not re-derive these
 
 All measured 2026-12-26 unless noted. Re-verify anything DNS/DNSSEC-looking
@@ -329,11 +346,12 @@ gets a command in this file or in the session log.
    domain with a decade of inbound links. Needs a D-nn.
 4. **~~Build the extraction pipeline~~ DONE session 1** — `tools/extract_posts.py`
    + `tools/fetch_images.py` produce `content/` and `assets-src/`.
-5. **Design & brand — wordmark RE-OPENED (D-12 supersedes D-10).** User wants
-   more iteration on the mark; `WINNER/` is current-best, not final. Also
-   still open: page palette + typography for the site itself (working ink
-   `#111112` on light / `#FFFFFF` on dark per `WINNER/COLOURS.md`, until the
-   mark changes them). GPU/iteration work runs on ubuai (§4 hosts).
+5. **Design & brand — vertical fan variant approved (D-13); mark not
+   re-locked.** `WINNER/adfrad-wordmark-vertical--{ink,white}.svg` (transparent)
+   + horizontal primary are both settled assets; route selection stays open
+   per D-12 until the user re-locks. Still open: page palette + typography for
+   the site itself (working ink `#111112` on light / `#FFFFFF` on dark per
+   `WINNER/COLOURS.md`).
 6. **Create the Pages project** following duckgoesquack D-15/D-20/D-22 exactly
    (stage-by-exclusion build cmd, `path_includes: ["*"]`, `path_excludes`
    covering `inventory/*`, `experiments/*`, `tools/*`, `*.md`). Include
@@ -349,6 +367,20 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2b: vertical fan wordmark iteration → D-13 winner
+
+- `experiments/_wordmark_stack/gen_stack.py`: pure-vector fan/stack generator
+  over the WINNER path (no GPU needed; rasterised on ubuai via cairosvg+PIL).
+- 10 variants × light/dark presented; user picked `fan5-lin` after one
+  correction: sweep must end on a **fully horizontal** copy (22.5° steps),
+  original linear fade was fine all along.
+- Winners promoted to `WINNER/adfrad-wordmark-vertical--{ink,white}.svg`,
+  **transparent backgrounds** (verified: RGBA, 76% ground px alpha 0), plus
+  composited previews and transparent PNGs. WINNER README updated (stale
+  D-10 lock line fixed).
+
+**Next:** user re-lock decision; §7.3 URL scheme; site build.
 
 ### 2026-12-27 — session 2: content scope locked, wordmark unlocked, host split documented
 
