@@ -31,7 +31,7 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 | Content scope | **DECIDED (D-11)** — all 74 posts migrate, each tagged with an `era` bucket (`2009-2012` / `2013-2016` / `2017-2019`); all 67 local screenshots kept. |
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
-| Target host | Cloudflare Pages — **project not created yet** |
+| Target host | Cloudflare Pages — **LIVE at https://adfrad.pages.dev** (project `adfrad`, git-connected to `adfrad/www.adfrad.com`, build `python3 tools/build_site.py` → `dist`). `_headers` noindexes pages.dev; Blogger still serves the real domain until cutover. |
 | Site direction | **DECIDED (D-18)** — Terminal Editorial: IBM Plex Sans + JetBrains Mono (self-hosted), duckgoesquack palette adapted for light+dark; wordmark colour variants awaiting user pick. |
 | Decisions made | D-01…D-18 (D-10 superseded by D-12; D-16 re-locks; D-13/D-15 approve vertical + A-mark) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
@@ -407,14 +407,14 @@ gets a command in this file or in the session log.
 5. **Design & brand — wordmark LOCKED (D-16).** Open: page palette +
    typography for the site itself (working ink `#111112` on light /
    `#FFFFFF` on dark per `WINNER/COLOURS.md`).
-6. **Create the Pages project** following duckgoesquack D-15/D-20/D-22 exactly
-   (stage-by-exclusion build cmd, `path_includes: ["*"]`, `path_excludes`
-   covering `inventory/*`, `experiments/*`, `tools/*`, `*.md`). Include
-   `404.html` from day one.
-7. **Domain cutover plan** (separate, reversible, needs user go-ahead):
-   `www` CNAME `ghs.google.com` → `<project>.pages.dev` at Google Domains;
-   apex decision (keep Squarespace forward vs move NS to Cloudflare) deferred
-   like duckgoesquack D-16. Remember: `_headers` applies to every hostname.
+6. **~~Create the Pages project~~ DONE session 2g** — project `adfrad` live on
+   git builds (D-20/D-22 recipe followed: `path_includes ["*"]`, excludes for
+   internal dirs). `_headers` noindex-until-cutover in place — **must be
+   deleted at domain attach**.
+7. **Domain cutover plan** (needs explicit user go-ahead): `www` CNAME
+   `ghs.google.com` → `adfrad.pages.dev` at Google Domains; delete `_headers`;
+   apex decision deferred (duckgoesquack D-16). Verify redirects + 404 on the
+   real domain after.
 8. **Optional belt-and-braces:** also take Blogger's official export
    (Settings → "Export blog" → XML, needs browser login) and store alongside
    `inventory/` if obtainable.
@@ -422,6 +422,22 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2g: site built, pushed, LIVE on Cloudflare Pages
+
+- `tools/build_site.py` (stdlib, runs on Pages builder): 130 pages — 74 posts
+  at `/<slug>/`, year-grouped index, 54 label pages, 404, `_redirects` (74
+  301s), `_headers` (noindex until cutover), sitemap, robots, self-hosted
+  variable fonts (`tools/fetch_fonts.py`, 105 KB), duck-palette tokens,
+  currentColor inline wordmark. Local verify: all 200, 67/67 images.
+- Pages project `adfrad` created from evo-x3 (cf CLI + copied OAuth token,
+  §4). Source connect needed `owner_id 20367960` (from duckgoesquack project)
+  and `repo_id` (gh on ubuai `~/.local/bin`); empty push dispatched the first
+  build — deploy stage success in ~16 s.
+- Live verify on adfrad.pages.dev: home/post/labels/sitemap/robots 200; 404
+  correct; sampled 6 Blogger-path 301s all redirect to clean URLs; one
+  transient 522 on first probe (not reproduced). `x-robots-tag: noindex` live.
+- **Remaining: DNS cutover only — needs explicit user go-ahead.**
 
 ### 2026-12-27 — session 2f: installed ui-ux-pro-max skill; direction = Terminal Editorial
 
