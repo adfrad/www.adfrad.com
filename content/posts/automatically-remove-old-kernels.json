@@ -7,5 +7,6 @@
   "Linux"
  ],
  "url": "https://www.adfrad.com/2018/01/automatically-remove-old-kernels.html",
+ "era": "2017-2019",
  "body_html": "<h2>\nCentos</h2>\nsudo yum install yum-utils -y\n\nsudo package-cleanup --oldkernels --count=2\n\n<h2>\nUbuntu</h2>\n<h3>\nFree up space if you don't have any on your /boot partition</h3>\n\nFind out which kernel you are running uname -r\n\nDelete files that are not related to that kernel (e.g. rm *-79-*)\n\nNow you have space you can run apt-get autoremove --purge\n\nif you have any errors coming up add -f to force the command to complete \n\nfinally, stop it happening again by editing /etc/apt/apt.conf.d/50unattended-upgrades and changing:\n\n//Unattended-Upgrade::Remove-Unused-Dependencies \"false\";\n\nto \n\nUnattended-Upgrade::Remove-Unused-Dependencies \"true\";"
 }

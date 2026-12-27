@@ -8,5 +8,6 @@
   "Exchange"
  ],
  "url": "https://www.adfrad.com/2012/01/find-email-addresses-in-exchange-2010.html",
+ "era": "2009-2012",
  "body_html": "The quickest and easiest way to work out who (or what) is using an email address is to open up a PowerShell command window and run:\n\nget-recipient -results unlimited | where {$_.emailaddresses -match \"address@company.com\"} | select name,emailaddresses,recipienttype\n\nfor full details on the result, try\n\nget-recipient -results unlimited | where {$_.emailaddresses -match \"\naddress@company.com \"} | fl"
 }

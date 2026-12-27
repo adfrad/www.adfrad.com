@@ -7,7 +7,7 @@ font-family, colour and layout hint. Output is a neutral, semantic subset of
 HTML that a fresh design can style from scratch.
 
 Writes:
-  content/posts/<slug>.json   {slug,title,published,updated,labels,url,body_html}
+  content/posts/<slug>.json   {slug,title,published,updated,labels,url,era,body_html}
   content/posts/<slug>.html   cleaned body only (for quick reading)
   content/index.json          all posts' metadata (no body)
 
@@ -22,6 +22,9 @@ Cleaning rules (D-07):
     alt, and nothing else.
   - Lists/tables/headings/b/i/u/strong preserved as tags, no attributes.
   - HTML entities and &nbsp; normalised; trailing whitespace trimmed.
+Era tagging (D-11): every post gets an `era` bucket derived from its publish
+year — "2009-2012" (49 posts), "2013-2016" (10), "2017-2019" (15). The site
+renders this as a subtle vintage notice on old posts; nothing is dropped.
 Stdlib only.
 """
 import json
@@ -36,6 +39,18 @@ MAPFILE = ROOT / "assets-src" / "image-map.json"
 IMGDIR = ROOT / "assets-src" / "images"
 OUT = ROOT / "content" / "posts"
 INDEX = ROOT / "content" / "index.json"
+
+# D-11: era buckets (inclusive year ranges) — all 74 posts migrate, marked by era.
+ERAS = ((2009, 2012), (2013, 2016), (2017, 2019))
+
+
+def era_for(published: str) -> str:
+    year = int(published[:4])
+    for lo, hi in ERAS:
+        if lo <= year <= hi:
+            return f"{lo}-{hi}"
+    return f"{year}"  # outside known range — never silently drop the post
+
 
 DROP = {"script", "noscript", "iframe", "style", "object", "embed"}
 KEEP_ATTRS = {
@@ -141,6 +156,7 @@ def main():
             "updated": e.get("updated", {}).get("$t", ""),
             "labels": sorted(c["term"] for c in e.get("category", [])),
             "url": url,
+            "era": era_for(e.get("published", {}).get("$t", "1970")),
         }
         (OUT / f"{slug}.json").write_text(json.dumps({**meta, "body_html": body}, indent=1))
         (OUT / f"{slug}.html").write_text(body)

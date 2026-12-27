@@ -7,5 +7,6 @@
   "Linux"
  ],
  "url": "https://www.adfrad.com/2018/08/installing-latest-version-of-git-on.html",
+ "era": "2017-2019",
  "body_html": "The Centos repo for git is waaay out of date. Here's how to download an up to date version.\n\n<i>sudo yum -y install epel-release</i>\n\n<i>sudo yum -y groupinstall development</i>\n\n<i>sudo yum -y install curl-devel expat-devel gettext-devel openssl-devel perl-devel zlib-devel asciidoc xmlto docbook2X wget</i>\n\n<i>sudo ln -s /usr/bin/db2x_docbook2texi /usr/bin/docbook2x-texi</i>\n\nobtain the URL of the version of git that you want to use from https://github.com/git/git/releases\n\n<i>wget <url of git release> -O git.tar.gz</i>\n\n<i>tar -xvf git.tar.gz</i>\n\n<i>cd git*</i>\n\n<i>make all doc prefix=/usr && sudo make install install-doc installhtml install-man prefix=/usr</i>\n\nthen run <i>git --version</i> to check if you are now on the one you want."
 }

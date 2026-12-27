@@ -7,7 +7,8 @@
   "labels": [
    "jira"
   ],
-  "url": "https://www.adfrad.com/2019/07/adding-time-tracking-time-estimates-to.html"
+  "url": "https://www.adfrad.com/2019/07/adding-time-tracking-time-estimates-to.html",
+  "era": "2017-2019"
  },
  {
   "slug": "vagrant-file-sync-in-windows",
@@ -19,7 +20,8 @@
    "vagrant",
    "virtualbox"
   ],
-  "url": "https://www.adfrad.com/2018/10/vagrant-file-sync-in-windows.html"
+  "url": "https://www.adfrad.com/2018/10/vagrant-file-sync-in-windows.html",
+  "era": "2017-2019"
  },
  {
   "slug": "installing-latest-version-of-git-on",
@@ -29,7 +31,8 @@
   "labels": [
    "Linux"
   ],
-  "url": "https://www.adfrad.com/2018/08/installing-latest-version-of-git-on.html"
+  "url": "https://www.adfrad.com/2018/08/installing-latest-version-of-git-on.html",
+  "era": "2017-2019"
  },
  {
   "slug": "enabling-mac-to-use-pc-keyboard-with",
@@ -39,7 +42,8 @@
   "labels": [
    "mac"
   ],
-  "url": "https://www.adfrad.com/2018/07/enabling-mac-to-use-pc-keyboard-with.html"
+  "url": "https://www.adfrad.com/2018/07/enabling-mac-to-use-pc-keyboard-with.html",
+  "era": "2017-2019"
  },
  {
   "slug": "ubuntu-184-right-click-doesnt-work-on",
@@ -50,7 +54,8 @@
    "Linux",
    "Ubuntu"
   ],
-  "url": "https://www.adfrad.com/2018/05/ubuntu-184-right-click-doesnt-work-on.html"
+  "url": "https://www.adfrad.com/2018/05/ubuntu-184-right-click-doesnt-work-on.html",
+  "era": "2017-2019"
  },
  {
   "slug": "automatically-remove-old-kernels",
@@ -60,7 +65,8 @@
   "labels": [
    "Linux"
   ],
-  "url": "https://www.adfrad.com/2018/01/automatically-remove-old-kernels.html"
+  "url": "https://www.adfrad.com/2018/01/automatically-remove-old-kernels.html",
+  "era": "2017-2019"
  },
  {
   "slug": "get-graylog-running-on-port-80-instead",
@@ -72,7 +78,8 @@
    "graylog",
    "logging"
   ],
-  "url": "https://www.adfrad.com/2017/10/get-graylog-running-on-port-80-instead.html"
+  "url": "https://www.adfrad.com/2017/10/get-graylog-running-on-port-80-instead.html",
+  "era": "2017-2019"
  },
  {
   "slug": "touchpad-settings-keep-reverting-scroll",
@@ -82,7 +89,8 @@
   "labels": [
    "Win10"
   ],
-  "url": "https://www.adfrad.com/2017/10/touchpad-settings-keep-reverting-scroll.html"
+  "url": "https://www.adfrad.com/2017/10/touchpad-settings-keep-reverting-scroll.html",
+  "era": "2017-2019"
  },
  {
   "slug": "using-redis-failover-with-f5-and-kemp",
@@ -93,7 +101,8 @@
    "F5",
    "Kemp"
   ],
-  "url": "https://www.adfrad.com/2017/07/using-redis-failover-with-f5-and-kemp.html"
+  "url": "https://www.adfrad.com/2017/07/using-redis-failover-with-f5-and-kemp.html",
+  "era": "2017-2019"
  },
  {
   "slug": "setting-up-redis-sentinel-as-service-in",
@@ -105,7 +114,8 @@
    "Redis",
    "Ubuntu"
   ],
-  "url": "https://www.adfrad.com/2017/06/setting-up-redis-sentinel-as-service-in.html"
+  "url": "https://www.adfrad.com/2017/06/setting-up-redis-sentinel-as-service-in.html",
+  "era": "2017-2019"
  },
  {
   "slug": "configuring-graylog-for-ldap-and-active",
@@ -116,7 +126,8 @@
    "graylog",
    "monitoring"
   ],
-  "url": "https://www.adfrad.com/2017/03/configuring-graylog-for-ldap-and-active.html"
+  "url": "https://www.adfrad.com/2017/03/configuring-graylog-for-ldap-and-active.html",
+  "era": "2017-2019"
  },
  {
   "slug": "disable-shutdown-and-suspend-start-menu",
@@ -124,7 +135,8 @@
   "published": "2017-02-27T15:09:00.001+00:00",
   "updated": "2017-02-27T15:09:26.226+00:00",
   "labels": [],
-  "url": "https://www.adfrad.com/2017/02/disable-shutdown-and-suspend-start-menu.html"
+  "url": "https://www.adfrad.com/2017/02/disable-shutdown-and-suspend-start-menu.html",
+  "era": "2017-2019"
  },
  {
   "slug": "very-slow-disk-access-with-vmware-esx",
@@ -138,7 +150,8 @@
    "Hardware",
    "vmware"
   ],
-  "url": "https://www.adfrad.com/2017/01/very-slow-disk-access-with-vmware-esx.html"
+  "url": "https://www.adfrad.com/2017/01/very-slow-disk-access-with-vmware-esx.html",
+  "era": "2017-2019"
  },
  {
   "slug": "idrac-6-communication-failure-on-pe-710",
@@ -146,7 +159,8 @@
   "published": "2017-01-23T14:54:00.002+00:00",
   "updated": "2017-01-23T14:54:55.115+00:00",
   "labels": [],
-  "url": "https://www.adfrad.com/2017/01/idrac-6-communication-failure-on-pe-710.html"
+  "url": "https://www.adfrad.com/2017/01/idrac-6-communication-failure-on-pe-710.html",
+  "era": "2017-2019"
  },
  {
   "slug": "ms-onenote-onedrive-stops-syncing-using",
@@ -159,7 +173,8 @@
    "pi-hole",
    "pihole"
   ],
-  "url": "https://www.adfrad.com/2017/01/ms-onenote-onedrive-stops-syncing-using.html"
+  "url": "https://www.adfrad.com/2017/01/ms-onenote-onedrive-stops-syncing-using.html",
+  "era": "2017-2019"
  },
  {
   "slug": "static-addresses-with-graylog",
@@ -172,7 +187,8 @@
    "logging",
    "monitoring"
   ],
-  "url": "https://www.adfrad.com/2016/12/static-addresses-with-graylog.html"
+  "url": "https://www.adfrad.com/2016/12/static-addresses-with-graylog.html",
+  "era": "2013-2016"
  },
  {
   "slug": "resize-lvm-in-centos-7-using-gparted",
@@ -182,7 +198,8 @@
   "labels": [
    "Linux"
   ],
-  "url": "https://www.adfrad.com/2016/11/resize-lvm-in-centos-7-using-gparted.html"
+  "url": "https://www.adfrad.com/2016/11/resize-lvm-in-centos-7-using-gparted.html",
+  "era": "2013-2016"
  },
  {
   "slug": "connecting-esxi-6-to-unraid-nfs-share",
@@ -190,7 +207,8 @@
   "published": "2016-09-08T11:10:00.003+01:00",
   "updated": "2016-09-08T11:10:53.801+01:00",
   "labels": [],
-  "url": "https://www.adfrad.com/2016/09/connecting-esxi-6-to-unraid-nfs-share.html"
+  "url": "https://www.adfrad.com/2016/09/connecting-esxi-6-to-unraid-nfs-share.html",
+  "era": "2013-2016"
  },
  {
   "slug": "automating-with-energenie-mihome_99",
@@ -202,7 +220,8 @@
    "MiHome",
    "tips"
   ],
-  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome_99.html"
+  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome_99.html",
+  "era": "2013-2016"
  },
  {
   "slug": "automating-with-energenie-mihome_31",
@@ -214,7 +233,8 @@
    "MiHome",
    "tips"
   ],
-  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome_31.html"
+  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome_31.html",
+  "era": "2013-2016"
  },
  {
   "slug": "automating-with-energenie-mihome",
@@ -226,7 +246,8 @@
    "MiHome",
    "tips"
   ],
-  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome.html"
+  "url": "https://www.adfrad.com/2016/07/automating-with-energenie-mihome.html",
+  "era": "2013-2016"
  },
  {
   "slug": "sync-pidgin-logs-betoeen-systems-using",
@@ -240,7 +261,8 @@
    "pidgin",
    "sync"
   ],
-  "url": "https://www.adfrad.com/2014/04/sync-pidgin-logs-betoeen-systems-using.html"
+  "url": "https://www.adfrad.com/2014/04/sync-pidgin-logs-betoeen-systems-using.html",
+  "era": "2013-2016"
  },
  {
   "slug": "notepad-tips",
@@ -251,7 +273,8 @@
    "notepad++",
    "tips"
   ],
-  "url": "https://www.adfrad.com/2014/04/notepad-tips.html"
+  "url": "https://www.adfrad.com/2014/04/notepad-tips.html",
+  "era": "2013-2016"
  },
  {
   "slug": "rename-windows-72008-in-powershell",
@@ -261,7 +284,8 @@
   "labels": [
    "powershell"
   ],
-  "url": "https://www.adfrad.com/2013/03/rename-windows-72008-in-powershell.html"
+  "url": "https://www.adfrad.com/2013/03/rename-windows-72008-in-powershell.html",
+  "era": "2013-2016"
  },
  {
   "slug": "encrypting-passwords-in-cisco-routers",
@@ -271,7 +295,8 @@
   "labels": [
    "Cisco"
   ],
-  "url": "https://www.adfrad.com/2013/01/encrypting-passwords-in-cisco-routers.html"
+  "url": "https://www.adfrad.com/2013/01/encrypting-passwords-in-cisco-routers.html",
+  "era": "2013-2016"
  },
  {
   "slug": "improving-arcserve-aws-s3-backup-speeds",
@@ -282,7 +307,8 @@
    "ArcServe",
    "CA"
   ],
-  "url": "https://www.adfrad.com/2012/12/improving-arcserve-aws-s3-backup-speeds.html"
+  "url": "https://www.adfrad.com/2012/12/improving-arcserve-aws-s3-backup-speeds.html",
+  "era": "2009-2012"
  },
  {
   "slug": "accessing-external-nat-ips-on-cisco-asa",
@@ -293,7 +319,8 @@
    "ASA",
    "Cisco"
   ],
-  "url": "https://www.adfrad.com/2012/09/accessing-external-nat-ips-on-cisco-asa.html"
+  "url": "https://www.adfrad.com/2012/09/accessing-external-nat-ips-on-cisco-asa.html",
+  "era": "2009-2012"
  },
  {
   "slug": "mcafee-hips-breaks-iis-when-uninstalling",
@@ -305,7 +332,8 @@
    "McAfee",
    "Windows2008"
   ],
-  "url": "https://www.adfrad.com/2012/08/mcafee-hips-breaks-iis-when-uninstalling.html"
+  "url": "https://www.adfrad.com/2012/08/mcafee-hips-breaks-iis-when-uninstalling.html",
+  "era": "2009-2012"
  },
  {
   "slug": "default-calendar-permissions-for",
@@ -315,7 +343,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2012/08/default-calendar-permissions-for.html"
+  "url": "https://www.adfrad.com/2012/08/default-calendar-permissions-for.html",
+  "era": "2009-2012"
  },
  {
   "slug": "dell-md3200i-vmware-esx-hanging-issues",
@@ -328,7 +357,8 @@
    "SAN",
    "vmware"
   ],
-  "url": "https://www.adfrad.com/2012/04/dell-md3200i-vmware-esx-hanging-issues.html"
+  "url": "https://www.adfrad.com/2012/04/dell-md3200i-vmware-esx-hanging-issues.html",
+  "era": "2009-2012"
  },
  {
   "slug": "cant-open-discovery-search-mailbox",
@@ -339,7 +369,8 @@
    "ActiveDirectory",
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2012/04/cant-open-discovery-search-mailbox.html"
+  "url": "https://www.adfrad.com/2012/04/cant-open-discovery-search-mailbox.html",
+  "era": "2009-2012"
  },
  {
   "slug": "exchange-2010-litigation-hold-now-what",
@@ -349,7 +380,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2012/04/exchange-2010-litigation-hold-now-what.html"
+  "url": "https://www.adfrad.com/2012/04/exchange-2010-litigation-hold-now-what.html",
+  "era": "2009-2012"
  },
  {
   "slug": "adding-net-35-to-windows-2008-r2",
@@ -357,7 +389,8 @@
   "published": "2012-03-12T18:21:00.002+00:00",
   "updated": "2012-03-12T18:21:15.608+00:00",
   "labels": [],
-  "url": "https://www.adfrad.com/2012/03/adding-net-35-to-windows-2008-r2.html"
+  "url": "https://www.adfrad.com/2012/03/adding-net-35-to-windows-2008-r2.html",
+  "era": "2009-2012"
  },
  {
   "slug": "finding-whos-using-your-bandwidth-on",
@@ -369,7 +402,8 @@
    "Cisco",
    "Firewall"
   ],
-  "url": "https://www.adfrad.com/2012/02/finding-whos-using-your-bandwidth-on.html"
+  "url": "https://www.adfrad.com/2012/02/finding-whos-using-your-bandwidth-on.html",
+  "era": "2009-2012"
  },
  {
   "slug": "find-email-addresses-in-exchange-2010",
@@ -380,7 +414,8 @@
    "ActiveDirectory",
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2012/01/find-email-addresses-in-exchange-2010.html"
+  "url": "https://www.adfrad.com/2012/01/find-email-addresses-in-exchange-2010.html",
+  "era": "2009-2012"
  },
  {
   "slug": "thumbsdb-cant-be-deleted-because-its-in",
@@ -390,7 +425,8 @@
   "labels": [
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2012/01/thumbsdb-cant-be-deleted-because-its-in.html"
+  "url": "https://www.adfrad.com/2012/01/thumbsdb-cant-be-deleted-because-its-in.html",
+  "era": "2009-2012"
  },
  {
   "slug": "expanding-lvm-linux-partition",
@@ -400,7 +436,8 @@
   "labels": [
    "Linux"
   ],
-  "url": "https://www.adfrad.com/2011/12/expanding-lvm-linux-partition.html"
+  "url": "https://www.adfrad.com/2011/12/expanding-lvm-linux-partition.html",
+  "era": "2009-2012"
  },
  {
   "slug": "backing-up-ex2010-mailboxes-to-pst",
@@ -411,7 +448,8 @@
    "ActiveDirectory",
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2011/11/backing-up-ex2010-mailboxes-to-pst.html"
+  "url": "https://www.adfrad.com/2011/11/backing-up-ex2010-mailboxes-to-pst.html",
+  "era": "2009-2012"
  },
  {
   "slug": "configuring-room-finder-lists-in",
@@ -419,7 +457,8 @@
   "published": "2011-10-13T14:27:00.001+01:00",
   "updated": "2011-10-13T14:27:52.145+01:00",
   "labels": [],
-  "url": "https://www.adfrad.com/2011/10/configuring-room-finder-lists-in.html"
+  "url": "https://www.adfrad.com/2011/10/configuring-room-finder-lists-in.html",
+  "era": "2009-2012"
  },
  {
   "slug": "microsoft-seem-to-make-every-effort-to",
@@ -431,7 +470,8 @@
    "Windows2008",
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2011/09/microsoft-seem-to-make-every-effort-to.html"
+  "url": "https://www.adfrad.com/2011/09/microsoft-seem-to-make-every-effort-to.html",
+  "era": "2009-2012"
  },
  {
   "slug": "changing-default-user-and-computer-ou",
@@ -443,7 +483,8 @@
    "Windows2003",
    "Windows2008"
   ],
-  "url": "https://www.adfrad.com/2011/08/changing-default-user-and-computer-ou.html"
+  "url": "https://www.adfrad.com/2011/08/changing-default-user-and-computer-ou.html",
+  "era": "2009-2012"
  },
  {
   "slug": "0x8007010b-errors-in-task-scheduler",
@@ -454,7 +495,8 @@
    "Windows2008",
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2011/08/0x8007010b-errors-in-task-scheduler.html"
+  "url": "https://www.adfrad.com/2011/08/0x8007010b-errors-in-task-scheduler.html",
+  "era": "2009-2012"
  },
  {
   "slug": "f5-url-and-uri-variables",
@@ -464,7 +506,8 @@
   "labels": [
    "F5"
   ],
-  "url": "https://www.adfrad.com/2011/08/f5-url-and-uri-variables.html"
+  "url": "https://www.adfrad.com/2011/08/f5-url-and-uri-variables.html",
+  "era": "2009-2012"
  },
  {
   "slug": "moving-public-folders-from-exchange",
@@ -474,7 +517,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2011/04/moving-public-folders-from-exchange.html"
+  "url": "https://www.adfrad.com/2011/04/moving-public-folders-from-exchange.html",
+  "era": "2009-2012"
  },
  {
   "slug": "setting-up-exchange-2010-to-relay",
@@ -485,7 +529,8 @@
    "Exchange",
    "Windows2008"
   ],
-  "url": "https://www.adfrad.com/2011/04/setting-up-exchange-2010-to-relay.html"
+  "url": "https://www.adfrad.com/2011/04/setting-up-exchange-2010-to-relay.html",
+  "era": "2009-2012"
  },
  {
   "slug": "domain-administrator-cant-run",
@@ -495,7 +540,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2011/01/domain-administrator-cant-run.html"
+  "url": "https://www.adfrad.com/2011/01/domain-administrator-cant-run.html",
+  "era": "2009-2012"
  },
  {
   "slug": "tweak-for-more-battery-life-on-advent",
@@ -506,7 +552,8 @@
    "Android",
    "vega"
   ],
-  "url": "https://www.adfrad.com/2011/01/tweak-for-more-battery-life-on-advent.html"
+  "url": "https://www.adfrad.com/2011/01/tweak-for-more-battery-life-on-advent.html",
+  "era": "2009-2012"
  },
  {
   "slug": "advent-vega-restore-procedure",
@@ -517,7 +564,8 @@
    "Android",
    "vega"
   ],
-  "url": "https://www.adfrad.com/2010/12/advent-vega-restore-procedure.html"
+  "url": "https://www.adfrad.com/2010/12/advent-vega-restore-procedure.html",
+  "era": "2009-2012"
  },
  {
   "slug": "installing-recovery-image-clockworkmod",
@@ -528,7 +576,8 @@
    "Android",
    "vega"
   ],
-  "url": "https://www.adfrad.com/2010/12/installing-recovery-image-clockworkmod.html"
+  "url": "https://www.adfrad.com/2010/12/installing-recovery-image-clockworkmod.html",
+  "era": "2009-2012"
  },
  {
   "slug": "rooting-your-advent-vega-pov-mobii",
@@ -539,7 +588,8 @@
    "Android",
    "vega"
   ],
-  "url": "https://www.adfrad.com/2010/12/rooting-your-advent-vega-pov-mobii.html"
+  "url": "https://www.adfrad.com/2010/12/rooting-your-advent-vega-pov-mobii.html",
+  "era": "2009-2012"
  },
  {
   "slug": "exchange-20102007-servers-not-routing",
@@ -549,7 +599,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2010/12/exchange-20102007-servers-not-routing.html"
+  "url": "https://www.adfrad.com/2010/12/exchange-20102007-servers-not-routing.html",
+  "era": "2009-2012"
  },
  {
   "slug": "boxee-box-displays-subtitles-in-mkv",
@@ -559,7 +610,8 @@
   "labels": [
    "Boxee"
   ],
-  "url": "https://www.adfrad.com/2010/12/boxee-box-displays-subtitles-in-mkv.html"
+  "url": "https://www.adfrad.com/2010/12/boxee-box-displays-subtitles-in-mkv.html",
+  "era": "2009-2012"
  },
  {
   "slug": "exchange-2010-deployment",
@@ -569,7 +621,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2010/10/exchange-2010-deployment.html"
+  "url": "https://www.adfrad.com/2010/10/exchange-2010-deployment.html",
+  "era": "2009-2012"
  },
  {
   "slug": "fixed-running-vmware-vsphere-client-4x",
@@ -579,7 +632,8 @@
   "labels": [
    "vmware"
   ],
-  "url": "https://www.adfrad.com/2010/08/fixed-running-vmware-vsphere-client-4x.html"
+  "url": "https://www.adfrad.com/2010/08/fixed-running-vmware-vsphere-client-4x.html",
+  "era": "2009-2012"
  },
  {
   "slug": "fixing-mapi-session-exceeded-error-in",
@@ -589,7 +643,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2010/04/fixing-mapi-session-exceeded-error-in.html"
+  "url": "https://www.adfrad.com/2010/04/fixing-mapi-session-exceeded-error-in.html",
+  "era": "2009-2012"
  },
  {
   "slug": "fixing-mcafee-w32wecorla-false-alerts",
@@ -597,7 +652,8 @@
   "published": "2010-04-21T21:21:00.000+01:00",
   "updated": "2010-04-21T21:21:44.767+01:00",
   "labels": [],
-  "url": "https://www.adfrad.com/2010/04/fixing-mcafee-w32wecorla-false-alerts.html"
+  "url": "https://www.adfrad.com/2010/04/fixing-mcafee-w32wecorla-false-alerts.html",
+  "era": "2009-2012"
  },
  {
   "slug": "cisco-router-break-sequence",
@@ -607,7 +663,8 @@
   "labels": [
    "Cisco"
   ],
-  "url": "https://www.adfrad.com/2010/04/cisco-router-break-sequence.html"
+  "url": "https://www.adfrad.com/2010/04/cisco-router-break-sequence.html",
+  "era": "2009-2012"
  },
  {
   "slug": "exchange-activesync-errors-with",
@@ -618,7 +675,8 @@
    "Cisco",
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2010/04/exchange-activesync-errors-with.html"
+  "url": "https://www.adfrad.com/2010/04/exchange-activesync-errors-with.html",
+  "era": "2009-2012"
  },
  {
   "slug": "get-redhatcentosoracle-enterprise-linux",
@@ -629,7 +687,8 @@
    "Linux",
    "Oracle"
   ],
-  "url": "https://www.adfrad.com/2010/04/get-redhatcentosoracle-enterprise-linux.html"
+  "url": "https://www.adfrad.com/2010/04/get-redhatcentosoracle-enterprise-linux.html",
+  "era": "2009-2012"
  },
  {
   "slug": "cant-export-from-oracle",
@@ -639,7 +698,8 @@
   "labels": [
    "Oracle"
   ],
-  "url": "https://www.adfrad.com/2010/03/cant-export-from-oracle.html"
+  "url": "https://www.adfrad.com/2010/03/cant-export-from-oracle.html",
+  "era": "2009-2012"
  },
  {
   "slug": "oracle-yellow-bar-stops-cut-and-paste",
@@ -649,7 +709,8 @@
   "labels": [
    "Oracle"
   ],
-  "url": "https://www.adfrad.com/2010/03/oracle-yellow-bar-stops-cut-and-paste.html"
+  "url": "https://www.adfrad.com/2010/03/oracle-yellow-bar-stops-cut-and-paste.html",
+  "era": "2009-2012"
  },
  {
   "slug": "exchange-2007-not-receiving-internet",
@@ -659,7 +720,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2010/03/exchange-2007-not-receiving-internet.html"
+  "url": "https://www.adfrad.com/2010/03/exchange-2007-not-receiving-internet.html",
+  "era": "2009-2012"
  },
  {
   "slug": "popcorn-hour-samba-issues-with-windows",
@@ -670,7 +732,8 @@
    "Popcorn Hour",
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2010/03/popcorn-hour-samba-issues-with-windows.html"
+  "url": "https://www.adfrad.com/2010/03/popcorn-hour-samba-issues-with-windows.html",
+  "era": "2009-2012"
  },
  {
   "slug": "sharedview-free-alternative-to-webex",
@@ -682,7 +745,8 @@
    "Windows7",
    "WindowsXP"
   ],
-  "url": "https://www.adfrad.com/2010/01/sharedview-free-alternative-to-webex.html"
+  "url": "https://www.adfrad.com/2010/01/sharedview-free-alternative-to-webex.html",
+  "era": "2009-2012"
  },
  {
   "slug": "fixing-slow-ringtones-on-android-phones",
@@ -692,7 +756,8 @@
   "labels": [
    "Android"
   ],
-  "url": "https://www.adfrad.com/2009/12/fixing-slow-ringtones-on-android-phones.html"
+  "url": "https://www.adfrad.com/2009/12/fixing-slow-ringtones-on-android-phones.html",
+  "era": "2009-2012"
  },
  {
   "slug": "windows-2008-remore-desktop-gateway",
@@ -702,7 +767,8 @@
   "labels": [
    "Windows2008"
   ],
-  "url": "https://www.adfrad.com/2009/12/windows-2008-remore-desktop-gateway.html"
+  "url": "https://www.adfrad.com/2009/12/windows-2008-remore-desktop-gateway.html",
+  "era": "2009-2012"
  },
  {
   "slug": "exchange-slow-to-add-new-users-to-gal",
@@ -712,7 +778,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2009/11/exchange-slow-to-add-new-users-to-gal.html"
+  "url": "https://www.adfrad.com/2009/11/exchange-slow-to-add-new-users-to-gal.html",
+  "era": "2009-2012"
  },
  {
   "slug": "fix-windows-7-media-player-streaming",
@@ -722,7 +789,8 @@
   "labels": [
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2009/11/fix-windows-7-media-player-streaming.html"
+  "url": "https://www.adfrad.com/2009/11/fix-windows-7-media-player-streaming.html",
+  "era": "2009-2012"
  },
  {
   "slug": "windows-7-and-technisat-skystar-hd",
@@ -732,7 +800,8 @@
   "labels": [
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2009/10/windows-7-and-technisat-skystar-hd.html"
+  "url": "https://www.adfrad.com/2009/10/windows-7-and-technisat-skystar-hd.html",
+  "era": "2009-2012"
  },
  {
   "slug": "running-nokia-software-updater-on",
@@ -743,7 +812,8 @@
    "Nokia",
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2009/10/running-nokia-software-updater-on.html"
+  "url": "https://www.adfrad.com/2009/10/running-nokia-software-updater-on.html",
+  "era": "2009-2012"
  },
  {
   "slug": "setting-up-your-f5-to-use-syslog",
@@ -753,7 +823,8 @@
   "labels": [
    "F5"
   ],
-  "url": "https://www.adfrad.com/2009/10/setting-up-your-f5-to-use-syslog.html"
+  "url": "https://www.adfrad.com/2009/10/setting-up-your-f5-to-use-syslog.html",
+  "era": "2009-2012"
  },
  {
   "slug": "over-years-ive-puzzled-over-best-way-to",
@@ -763,7 +834,8 @@
   "labels": [
    "Exchange"
   ],
-  "url": "https://www.adfrad.com/2009/10/over-years-ive-puzzled-over-best-way-to.html"
+  "url": "https://www.adfrad.com/2009/10/over-years-ive-puzzled-over-best-way-to.html",
+  "era": "2009-2012"
  },
  {
   "slug": "latitude-e-series-secondary-hard-disk",
@@ -773,7 +845,8 @@
   "labels": [
    "Dell"
   ],
-  "url": "https://www.adfrad.com/2009/09/latitude-e-series-secondary-hard-disk.html"
+  "url": "https://www.adfrad.com/2009/09/latitude-e-series-secondary-hard-disk.html",
+  "era": "2009-2012"
  },
  {
   "slug": "windows-7-64-bit-and-adobe-acrobat",
@@ -783,6 +856,7 @@
   "labels": [
    "Windows7"
   ],
-  "url": "https://www.adfrad.com/2009/09/windows-7-64-bit-and-adobe-acrobat.html"
+  "url": "https://www.adfrad.com/2009/09/windows-7-64-bit-and-adobe-acrobat.html",
+  "era": "2009-2012"
  }
 ]

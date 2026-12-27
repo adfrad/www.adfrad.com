@@ -9,5 +9,6 @@
   "logging"
  ],
  "url": "https://www.adfrad.com/2017/10/get-graylog-running-on-port-80-instead.html",
+ "era": "2017-2019",
  "body_html": "If you are building a single service server (and if you are doing anything with log files the chances are that you are... then you might want to get Graylog working on a convenient port, like 80 rather than the default 9000.\n\nBy default ports below 1024 are privileged and normal applications are not allowed to run on them.\n\nIf you search the internet there are loads of conversations about how to do it the right way... well that is too complicated for me, so here's a quick and dirty way to get it set up.\n\nJust run the service using the root user rather than the graylog user - yeah I know, all kinds of a bad idea if this is externally facing, but if it's internal then I think it'll be alright.\n\nIn Ubuntu:\n\n<i>sudo vim /etc/graylog/server/server.conf</i>\n\nChange the port number for <i>rest_listen_uri</i> and <i>web_listen_uri</i> to 80\n\n<i>sudo vim  /usr/lib/systemd/system/graylog-server.service</i>\n\nChange\n\n<i>User=graylog</i> to <i>User=root</i>\n\n<i>Group=graylog</i> to <i>Group=root</i>\n\nExit and run\n\n<i>systemctl deamon-reload</i>\n\nto apply the changes you just made\n\n<i>\n</i>"
 }

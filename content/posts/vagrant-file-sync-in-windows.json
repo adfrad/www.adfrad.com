@@ -9,5 +9,6 @@
   "virtualbox"
  ],
  "url": "https://www.adfrad.com/2018/10/vagrant-file-sync-in-windows.html",
+ "era": "2017-2019",
  "body_html": "Sometimes, vagrant boxes are provided without the VirtualBox Guest Additions preinstalled (I'm looking at you Centos).\n\nIf you need them for shared folders, just install the <a href=\"https://github.com/dotless-de/vagrant-vbguest\">vagrant-vbguest</a> plugin and add the following line to your Vagrantfile:\n\n<pre>config.vm.synced_folder \".\", \"/vagrant\", type: \"virtualbox\"</pre>\n<pre> </pre>"
 }

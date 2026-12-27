@@ -7,5 +7,6 @@
   "Exchange"
  ],
  "url": "https://www.adfrad.com/2012/08/default-calendar-permissions-for.html",
+ "era": "2009-2012",
  "body_html": "By default, when you use the wizard to set up a room resource mailbox, you can only see the availability in when actually making a booking.\n\nOften, users like to get an overview of the mailbox by opening the Calendar for that mailbox, but Exchange 2010 doesn't set that up.\n\nTo assign the permission of \"Reviewer\" to Everyone (aka Default), just enter this command in Powershell\n\n<pre>Set-MailboxFolderPermission <alias>:\\Calendar -User Default -AccessRights Reviewer</pre>\n\nYou can check that the change has taken effect with\n\n<pre>[PS] C:\\>Get-MailboxFolderPermission <alias>:\\Calendar\n\nRunspaceId   : 8123cde4-1ca5-3459-9b36-a46fcc01a22a\nFolderName   : Calendar\nUser         : Default\nAccessRights : {Reviewer}\nIdentity     : Default\nIsValid      : True\n\nRunspaceId   : 8123cde4-1ca5-3459-9b36-a46fcc01a22a\nFolderName   : Calendar\nUser         : Anonymous\nAccessRights : {None}\nIdentity     : Anonymous\nIsValid      : True</pre>\n\nI hope this helps you out, please click on one of the ads to show your appreciation."
 }

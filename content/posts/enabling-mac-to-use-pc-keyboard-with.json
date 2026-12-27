@@ -7,5 +7,6 @@
   "mac"
  ],
  "url": "https://www.adfrad.com/2018/07/enabling-mac-to-use-pc-keyboard-with.html",
+ "era": "2017-2019",
  "body_html": "Ensure your Mac has ben set up with a <countryname> PC keyboard profile in preferences.\n\nThen edit (or create) the file ~/Library/KeyBindings/DefaultKeyBinding.dict\n\n{\n\n  \"\\UF729\"  = moveToBeginningOfParagraph:; // home\n\n  \"\\UF72B\"  = moveToEndOfParagraph:; // end\n\n  \"$\\UF729\" = moveToBeginningOfParagraphAndModifySelection:; // shift-home\n\n  \"$\\UF72B\" = moveToEndOfParagraphAndModifySelection:; // shift-end\n\n  \"^\\UF729\" = moveToBeginningOfDocument:; // ctrl-home\n\n  \"^\\UF72B\" = moveToEndOfDocument:; // ctrl-end\n\n  \"^$\\UF729\" = moveToBeginningOfDocumentAndModifySelection:; // ctrl-shift-home\n\n  \"^$\\UF72B\" = moveToEndOfDocumentAndModifySelection:; // ctrl-shift-end\n\n}\n\nReboot, and your home and end keys should be working perfectly!"
 }

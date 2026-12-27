@@ -5,5 +5,6 @@
  "updated": "2012-03-12T18:21:15.608+00:00",
  "labels": [],
  "url": "https://www.adfrad.com/2012/03/adding-net-35-to-windows-2008-r2.html",
+ "era": "2009-2012",
  "body_html": "Windows 2008R2 doesn;t install .NET Framework 3.5 automatically, yet when you download it from the MS website, it won't install (you get the error You must use the Role Management Tool to install or configure Microsoft .NET Framework 3.5 SP1).\n\nWhat you need to do is install it using PowerShell in a command prompt (running as an Administrator):\n\n<pre>powershell.exe -noexit -ImportSystemModules  Add-WindowsFeature net-framework </pre>\n\nEasy!"
 }

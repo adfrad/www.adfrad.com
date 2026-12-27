@@ -5,5 +5,6 @@
  "updated": "2011-10-13T14:27:52.145+01:00",
  "labels": [],
  "url": "https://www.adfrad.com/2011/10/configuring-room-finder-lists-in.html",
+ "era": "2009-2012",
  "body_html": "Outlook 2010 and Exchange 2010 make booking resources like Meeting Rooms much easier.\n\nWe all know that you can invite a resource mailbox to a meeting to reserve it for your use, but Outlook 2010 allows you to view which meeting rooms are available at a particular time.\n\n<img src=\"assets/images/086qBFXM-roomfinder.png\">\n\nTo group resources together, fire up Exchange Management Shell and type:\n\nNew-DistributionGroup -Name \u201cHead Office Meeting Rooms\u201d -Members \"Meeting Room #1\",\"Meeting Room #2\",\"Meeting Room #3\" -RoomList\n\nI hope this tip helps you, please click on an advert to show your appreciation."
 }

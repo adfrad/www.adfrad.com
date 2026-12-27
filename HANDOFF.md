@@ -16,8 +16,8 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 
 ## 1. State of play
 
-**Phase: 1 — content extracted, logo won. Site build is next.** Nothing is
-blocked.
+**Phase: 1 done — content extracted and scoped (D-11); wordmark re-opened
+(D-12). Site build + wordmark iteration are next.** Nothing is blocked.
 
 | | |
 |---|---|
@@ -26,11 +26,12 @@ blocked.
 | Raw scrape | `archive/pages/` — all 74 rendered post pages (Chrome UA, polite pacing, 0 failures) + `scrape.log` |
 | Images | `assets-src/images/` — **67/70** downloaded (3 dead Google-Chart QRs, permanently gone upstream); `image-map.json` maps every URL → local file |
 | Clean content | `content/posts/` — 74 posts as `{slug}.json` (front-matter + cleaned semantic HTML) + `{slug}.html`; `content/index.json` |
-| Logo | **LOCKED (D-10, user-approved)** — `experiments/adfrad-logo/out/WINNER/` — single-path SVG wordmark, audits passed (see its README) |
+| Logo | **RE-OPENED (D-12 supersedes D-10)** — user wants more iteration. `experiments/adfrad-logo/out/WINNER/` remains the current best mark and working asset, not final. |
+| Content scope | **DECIDED (D-11)** — all 74 posts migrate, each tagged with an `era` bucket (`2009-2012` / `2013-2016` / `2017-2019`); all 67 local screenshots kept. |
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
 | Target host | Cloudflare Pages — **project not created yet** |
-| Decisions made | D-01…D-09 |
+| Decisions made | D-01…D-12 (D-10 superseded by D-12) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
 
 ## 2. Locked constraints (inherited, do not re-litigate)
@@ -181,6 +182,35 @@ path data; derive variants by fill-swap only (`make_colour_variants.py`).
 Site design (palette, typography) now gets built around ink `#111112` on light
 / `#FFFFFF` on dark (measured in `WINNER/COLOURS.md`).
 
+### D-11 · Content scope: migrate all 74 posts, era-tag them; keep every screenshot (2026-12-27)
+User: *"go with your recommendations"* — so the §7.2 recommendation is
+adopted. **All 74 posts migrate; nothing is curated away.** Each post's JSON
+front-matter gains an `era` bucket derived from publish year — `2009-2012` (49
+posts), `2013-2016` (10), `2017-2019` (15) — computed by `era_for()` in
+`tools/extract_posts.py`. Verified after regeneration: the `era` field is the
+only diff across all 74 posts (0 body changes). The site renders era as a
+subtle vintage notice on old posts; dead tech (Exchange 2003, Advent Vega) stays
+published as-is for backlink/SEO completeness.
+
+**Screenshots: keep all — no new fetching needed.** 34/74 posts reference
+images (70 refs, 67 local files per D-08). Judgment: these are sysadmin fix
+posts where the screenshot *is* the content — error dialogs, config screens,
+diagrams — dropping them would gut the posts. They are already downloaded and
+src-rewired (D-07/D-08); the site build just copies `assets-src/images/` into
+the deployed `assets/images/`. The 3 dead Google-Chart QRs keep their dead
+upstream URLs per D-07 (honest, not silently broken).
+**Rejected:** curation (a content decision for the user, not the pipeline;
+migrating all is free once scripted); dropping era-dead posts or their images.
+
+### D-12 · Wordmark UNLOCKED — supersedes D-10 (2026-12-27)
+User wants to iterate on the wordmark further, so the D-10 lock is lifted.
+Route selection and path data are open again; do not treat
+`WINNER/adfrad-wordmark.svg` as final. It remains the current best mark and
+the working asset (keep the directory; derive variants via
+`make_colour_variants.py` in the meantime), and its ink `#111112` /
+`#FFFFFF` palette stays the working palette until a new mark is approved.
+Re-lock with a new `D-nn` only when the user explicitly approves a final.
+
 ## 4. Measured facts — do not re-derive these
 
 All measured 2026-12-26 unless noted. Re-verify anything DNS/DNSSEC-looking
@@ -237,6 +267,23 @@ duckgoesquack D-16/D-23 is the precedent: subdomain first, apex later, and
 | Image pipeline | venv `~/.venvs/dgq/bin/python` (PIL, numpy, scipy, vtracer, cairosvg); ComfyUI `127.0.0.1:8188`; models in `/home/adam/ComfyUI-Shared/`. Working models: Z-Image Turbo (drafts ~10 s), Qwen-Image 2.1 int8 (finals, ≤1328 px). Details: `LEARNINGS.md` §1. |
 | Pages deploy recipe | duckgoesquack D-15/D-20/D-22 is the full working recipe: build cmd stages by exclusion; `path_includes: ["*"]` (**never `[]`** — that silently skips every git build); GitHub App must be installed+authorized. |
 
+### Compute hosts (measured 2026-12-27) — do not confuse these
+
+The agent runs on **evo-x3** (192.168.0.201). The image pipeline row above
+(`~/.venvs/dgq`, ComfyUI `127.0.0.1:8188`, `/home/adam/ComfyUI-Shared/`)
+lives on **ubuai** = `ubuai.adfrad.com` (192.168.0.200) — a different box.
+
+| Fact | Evidence (2026-12-27) |
+|---|---|
+| `ssh ubuai.adfrad.com` works from evo-x3, key auth, no password | `hostname` → `ubuai`; `~/ComfyUI-Installs` present there |
+| evo-x3 has **no** ComfyUI install and **no** `~/.venvs/dgq` | `ls` both → absent; local `:8188` not listening |
+| Reach ComfyUI **by port** when it runs: `http://ubuai.adfrad.com:8188` | not listening at measurement time — ComfyUI is not auto-started (LEARNINGS §1); launch it on ubuai with the `start-comfyui.sh` launcher, listening on an interface reachable from evo-x3 (the documented `--listen 127.0.0.1` is only reachable on ubuai itself) |
+
+So: run image-pipeline / GPU work **on ubuai over ssh** (rsync inputs over,
+results back), or point tools at `http://ubuai.adfrad.com:8188` when ComfyUI
+is up. A "ComfyUI is down" conclusion on evo-x3 means nothing until ubuai is
+checked.
+
 ### Cloudflare Pages gotchas already paid for (from duckgoesquack, apply here)
 
 - No `404.html` ⇒ every unmatched path returns the home page with **200**. (their D-17)
@@ -268,16 +315,11 @@ gets a command in this file or in the session log.
 
 ## 7. Open work, in priority order
 
-1. **Push.** Local git is initialised (`main`, remote `origin` =
-   `https://github.com/adfrad/www.adfrad.com.git`, first commit `3807675`
-   with `.gitignore` in place). Deliberately left unpushed on 2026-12-26: the
-   instruction was "take no actions" beyond writing the workspace. Next
-   session: `git push -u origin main`.
-2. **Decide content scope.** 74 posts, 2009–2019 sysadmin fixes. Many are
-   objectively dead (Exchange 2003, Advent Vega, Windows 7). Options: migrate
-   all (backlink/SEO completeness, cheap once scripted) vs migrate all but mark
-   era vs curate. Recommendation: migrate all — curation is a content decision
-   for the user, structure first. Needs a D-nn once agreed.
+1. **~~Push~~ DONE session 1** — `main` tracks `origin/main`; verified
+   2026-12-27 (`git status -sb`). This item was stale.
+2. **~~Decide content scope~~ DONE session 2 → D-11** — all 74 posts migrate,
+   era-tagged (`era` field live in `content/`); all screenshots kept (already
+   local, no new fetching).
 3. **Decide URL scheme.** Blogger URLs are `/YYYY/MM/slug.html`. Options:
    (a) reproduce that path on Pages so old links survive unchanged;
    (b) clean URLs (`/slug/`) + `_redirects` 301 map from the old paths
@@ -287,9 +329,11 @@ gets a command in this file or in the session log.
    domain with a decade of inbound links. Needs a D-nn.
 4. **~~Build the extraction pipeline~~ DONE session 1** — `tools/extract_posts.py`
    + `tools/fetch_images.py` produce `content/` and `assets-src/`.
-5. **Design & brand — wordmark LOCKED (D-10, user-approved).**
-   Open: page palette + typography for the site itself (build around ink
-   `#111112` on light / `#FFFFFF` on dark — `WINNER/COLOURS.md`).
+5. **Design & brand — wordmark RE-OPENED (D-12 supersedes D-10).** User wants
+   more iteration on the mark; `WINNER/` is current-best, not final. Also
+   still open: page palette + typography for the site itself (working ink
+   `#111112` on light / `#FFFFFF` on dark per `WINNER/COLOURS.md`, until the
+   mark changes them). GPU/iteration work runs on ubuai (§4 hosts).
 6. **Create the Pages project** following duckgoesquack D-15/D-20/D-22 exactly
    (stage-by-exclusion build cmd, `path_includes: ["*"]`, `path_excludes`
    covering `inventory/*`, `experiments/*`, `tools/*`, `*.md`). Include
@@ -305,6 +349,22 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2: content scope locked, wordmark unlocked, host split documented
+
+- **D-11** (user: "go with your recommendations"): migrate all 74 posts,
+  era-tagged. `era_for()` added to `tools/extract_posts.py`; content
+  regenerated; verified the `era` field is the only diff (0 body/meta changes
+  beyond it). Screenshots: keep all — 34/74 posts reference images, already
+  local (D-08); build copies `assets-src/images/` → deployed `assets/images/`.
+- **D-12**: wordmark lock (D-10) lifted at user request — more iteration
+  wanted. `WINNER/` stays as current best + working palette.
+- §4 new subsection: agent host is **evo-x3** (192.168.0.201); image pipeline
+  + ComfyUI live on **ubuai** (192.168.0.200), ssh key auth verified, ComfyUI
+  reachable by port when running. §7.1 (push) found already done — struck.
+
+**Next session:** §7.3 URL scheme decision (needs user), wordmark iteration
+(on ubuai), then site build.
 
 ### 2026-12-26 — session 1: content extracted, wordmark won (unattended run)
 

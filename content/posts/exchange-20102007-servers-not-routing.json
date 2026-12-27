@@ -7,5 +7,6 @@
   "Exchange"
  ],
  "url": "https://www.adfrad.com/2010/12/exchange-20102007-servers-not-routing.html",
+ "era": "2009-2012",
  "body_html": "When installing a new Exchange 2007 server into my organisation (which already had a Exchange 2007 system installed), I can across a strange issue.\n\nEmails from the new server would be delivered to the old one, but any response from the old one would result in the following message:\n\nYour message wasn't  delivered because of security policies. Microsoft Exchange will not try  to redeliver this message for you. Please provide the following  diagnostic text to your system administrator.\n\nAfter much investigation (and a costly call to Microsoft) we found that the permissions on the Default Receive Connector was incorrect and I needed to grant Authenticated Users the \"Accept Authoritative Domain Send\" permission.\n\nOnce this was applied, emails flowed perfectly :)\n\nHopefully this hint helps you out, please click on the adverts on this page to show your appreciation.\n\n<img src=\"assets/images/Gwh1tWa6-exchange-routing-permissions.JPG\">"
 }

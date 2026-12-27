@@ -7,5 +7,6 @@
   "Linux"
  ],
  "url": "https://www.adfrad.com/2016/11/resize-lvm-in-centos-7-using-gparted.html",
+ "era": "2013-2016",
  "body_html": "Boot into gparted ISO and resize your partition to the desired size.\n\nApply the changes and boot into regular Centos.\n\nUse\n\nvgdisplay | grep \"Free  PE\"\n\nto view the free space and note the first value which is the number of free blocks\n\nlvdisplay | egrep 'Path|Size'\n\n  LV Path                /dev/centos/swap\n\n  LV Size                1.60 GiB\n\n  LV Path                /dev/centos/root\n\nLV Size                77.91 GiB\n\nNote the partition name you want to expand\n\nNow we need to extend the LV\n\nlvextend -l+<number of blocks> <partition to be grown>\n\ne.g.\n\nlvextend -l+4222 /dev/centos/root\n\nFinally, you need to extend the xfs file system to match the partition\n\nfsadm resize <partition to be grown>\n\ne.g.\n\nfsadm resize /dev/centos/root"
 }

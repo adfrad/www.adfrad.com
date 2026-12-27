@@ -8,5 +8,6 @@
   "tips"
  ],
  "url": "https://www.adfrad.com/2014/04/notepad-tips.html",
+ "era": "2013-2016",
  "body_html": "<h2>\nSome simple tips that might help you out in a squeeze...</h2>\nReplace everything after the first space (or indeed after any character)\n\nFind: \\ .+    (for a space, you can replace   with any character)\n\nReplace with: \\1"
 }

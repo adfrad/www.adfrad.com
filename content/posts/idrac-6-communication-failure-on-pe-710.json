@@ -5,5 +5,6 @@
  "updated": "2017-01-23T14:54:55.115+00:00",
  "labels": [],
  "url": "https://www.adfrad.com/2017/01/idrac-6-communication-failure-on-pe-710.html",
+ "era": "2017-2019",
  "body_html": "I recently had an issue where my Dell PowerEdge 710 was displaying an \"iDRAC 6 communication failure\"error message and refusing to boot cleanly.\n\nThis was really aggravating as it would not clear, even if I removed the physical DRAC card.\n\nEventually I came across <a href=\"http://en.community.dell.com/techcenter/systems-management/w/wiki/3464.troubleshooting-idrac6-issues\">this article</a> which advised changing the Power Recovery policy (under Securty) to \"always off\". One full power off later, and everything is working as expected!\n\nSilly Dell..."
 }

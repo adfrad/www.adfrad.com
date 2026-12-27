@@ -8,5 +8,6 @@
   "Ubuntu"
  ],
  "url": "https://www.adfrad.com/2018/05/ubuntu-184-right-click-doesnt-work-on.html",
+ "era": "2017-2019",
  "body_html": "A very quick fix, for a very silly default behaviour...\n\nBy default, Ubuntu has been set up to respond to two finger taps  as a secondary / right click. Ah there's nothing like trying to alienate Windows users eh?\n\nTo fix this behaviour, you need to install the Gnome Tweaks tool.\n\nYou can do this in the terminal with:\n\n<pre>$ sudo apt install gnome-tweak-tool</pre>\n\nOr just hit the Windows key and type 'tweak' and select Gnome Tweak\n\nOnce installed, run the app, go to Keyboard and Mouse and chnage the Mouse Click Options to Area.\n\n<img src=\"assets/images/pc4JScWB-tweak.png\">\n\nBoom! Right click is behaving like it should :)"
 }

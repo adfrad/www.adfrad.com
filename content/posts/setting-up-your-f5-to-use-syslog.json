@@ -7,5 +7,6 @@
   "F5"
  ],
  "url": "https://www.adfrad.com/2009/10/setting-up-your-f5-to-use-syslog.html",
+ "era": "2009-2012",
  "body_html": "Really quick answer to a question I seem to keep looking for....\n\n<img src=\"assets/images/jf4GhWvU-F5_Logo_Full_Color_JPEG.png\">\n\nQ: How do I set up my F5 Load Balancer to output syslog entries to a remote server (e.g. splunk)\n\nA: If you have and LTM v10+\n\n<ol><li>Log in to the command line.</li>\n<li>To add a single remote syslog server, type a command similar to the following:\n\nbigpipe syslog remote server { {host }}\n\ne.g. bigpipe syslog remote server {monitor.company.com {host 192.168.99.99}}\n\nTo add multiple remote syslog servers, type a command similar to the following:\n\nbigpipe syslog remote server { {host }  {host } ... }\n\nbigpipe syslog remote server {monitor.company.com {host 192.168.99.99} watcher.company.com {host 192.168.99.88} ... } \n\n                               </li>\n<li>To save the configuration, type the following command:\n\nbigpipe save</li>\n</ol> More information can be found at <a href=\"https://support.f5.com/kb/en-us/solutions/public/5000/500/sol5527.html\">https://support.f5.com/kb/en-us/solutions/public/5000/500/sol5527.html</a>\n\n where there is more information about different software versions."
 }
