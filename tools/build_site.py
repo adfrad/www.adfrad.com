@@ -55,16 +55,34 @@ def inline_svg(path, cls):
 MARK_SVG = FAN_SVG = FAN5_SVG = A_SVG = ""
 
 def fan5col_svg():
-    """5-colour fan with per-layer CSS vars so each mode gets a visible set."""
-    body = (ROOT / "experiments/_wordmark_stack/duck-fan--5col.svg").read_text()
-    vb = re.search(r'viewBox="([^"]+)"', body).group(1)
-    paths = re.findall(r"<path[^>]*>", body)
-    assert len(paths) == 5
-    # file order is back->front -> vars fan5..fan1
-    for n, p in enumerate(paths, 1):
-        paths[n - 1] = re.sub(r'fill="[^"]*"', f'fill="var(--fan{6-n})"', p)
+    """5-colour fan built from the frozen WINNER path (self-contained — the
+    scratch duck-fan files are gitignored, the Pages runner only has the
+    repo). Geometry = approved fan5-lin: 90/67.5/45/22.5/0 deg about the
+    a-pivot; canvas = union of rotated mark bbox + 40 pad (matches
+    fan5-lin--ink-transparent.svg). Per-layer CSS vars keep every layer
+    visible in each mode."""
+    import math
+    d = re.search(r'd="([^"]+)"', (WINNER / "adfrad-wordmark.svg").read_text()).group(1)
+    x0, y0, w, h = 104.0, 213.0, 1127.0, 310.0
+    px, py = 231.0, 403.0
+    angles = [90.0, 67.5, 45.0, 22.5, 0.0]
+    xs, ys = [], []
+    for a in angles:
+        r = math.radians(-a)
+        c, s = math.cos(r), math.sin(r)
+        for x in (x0, x0 + w):
+            for y in (y0, y0 + h):
+                dx, dy = x - px, y - py
+                xs.append(px + dx * c - dy * s); ys.append(py + dx * s + dy * c)
+    pad = 40.0
+    vb = (f"{min(xs)-pad:.1f} {min(ys)-pad:.1f} "
+          f"{max(xs)-min(xs)+2*pad:.1f} {max(ys)-min(ys)+2*pad:.1f}")
+    els = []
+    for n, a in enumerate(reversed(angles), 1):  # back first -> fan5..fan1
+        els.append(f'<path transform="rotate({-a:.2f},{px},{py})" '
+                   f'fill="var(--fan{6-n})" fill-rule="evenodd" d="{d}"/>')
     return (f'<svg class="fan" viewBox="{vb}" aria-hidden="true">'
-            + "".join(paths) + "</svg>")
+            + "".join(els) + "</svg>")
 
 def page(title, desc, body, path, noindex=False):
     canon = f"{SITE}/{path}".rstrip("/")
