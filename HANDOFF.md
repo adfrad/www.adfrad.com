@@ -423,6 +423,21 @@ gets a command in this file or in the session log.
 
 **Append new entries at the top. Never rewrite an existing one.**
 
+### 2026-12-27 — session 2h: graphical redesign — hero, panels, search
+
+- Homepage: hero (big headline + vertical fan mark via currentColor inline),
+  live search box, 74 article panels (date, title, 150-char excerpt, era +
+  label chips, hover lift). 404 gets the fan; footer gets the A app mark.
+- Search = build-time `assets/search.json` (74 entries, 87 KB, body text
+  capped 1200 chars) + vanilla JS scorer (title 8 / label 5 / body 1).
+  No third-party JS (GDPR rule holds).
+- Brand colour: ink in light mode, duck yellow in dark (`--brand` token);
+  coral for era chips + hover accents.
+- Verified live via Playwright on ubuai (playwright-core + cached chromium,
+  NODE_PATH trick, cjs): both modes screenshotted, search for "cisco"
+  returned result panels on the live site. Shots:
+  `experiments/_wordmark_stack/adfrad-{home,search}-{light,dark}.png`.
+
 ### 2026-12-27 — session 2g: site built, pushed, LIVE on Cloudflare Pages
 
 - `tools/build_site.py` (stdlib, runs on Pages builder): 130 pages — 74 posts
