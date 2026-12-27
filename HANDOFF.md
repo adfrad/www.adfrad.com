@@ -26,12 +26,12 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 | Raw scrape | `archive/pages/` — all 74 rendered post pages (Chrome UA, polite pacing, 0 failures) + `scrape.log` |
 | Images | `assets-src/images/` — **67/70** downloaded (3 dead Google-Chart QRs, permanently gone upstream); `image-map.json` maps every URL → local file |
 | Clean content | `content/posts/` — 74 posts as `{slug}.json` (front-matter + cleaned semantic HTML) + `{slug}.html`; `content/index.json` |
-| Logo | **Vertical fan variant APPROVED (D-13)** — `WINNER/adfrad-wordmark-vertical--{ink,white}.svg`, transparent bg; horizontal mark remains primary. Route selection still open per D-12 until user re-locks. |
+| Logo | **Vertical fan variant APPROVED (D-13)** — `WINNER/adfrad-wordmark-vertical--{ink,white}.svg`, transparent bg; **A-cluster app mark APPROVED (D-14)** — `WINNER/adfrad-mark-a--{ink,white}.svg` (favicon/app-icon). Horizontal mark remains primary. Route selection still open per D-12 until user re-locks. |
 | Content scope | **DECIDED (D-11)** — all 74 posts migrate, each tagged with an `era` bucket (`2009-2012` / `2013-2016` / `2017-2019`); all 67 local screenshots kept. |
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
 | Target host | Cloudflare Pages — **project not created yet** |
-| Decisions made | D-01…D-13 (D-10 superseded by D-12; D-13 approves vertical variant) |
+| Decisions made | D-01…D-14 (D-10 superseded by D-12; D-13/D-14 approve vertical + A-mark) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
 
 ## 2. Locked constraints (inherited, do not re-litigate)
@@ -228,6 +228,17 @@ remains the primary; this is the approved vertical treatment. Rejected: the
 18°-step fans (tail floats at 18°, user read it as "bottom adfrad
 invisible"), `fan5-rev` (back-more-opaque reads wrong), `stack5` (no rotation).
 
+### D-14 · A-cluster app mark cropped from fan5-lin (2026-12-27)
+User: *"I really like the way the initial a appears with the shading behind
+it"* — cropped the vertical fan to a square around the A cluster: viewBox
+`93.6 265.6 275.5 275.5` = union of the rotated `a`-glyph bbox across all
+five layers (+20 pad), front `a` centred on the pivot, ghost `d` arcs kissing
+the edges per the user's reference crop. Transparent background; ink + white
+fills. Promoted to `WINNER/adfrad-mark-a--{ink,white}.svg` (generator
+`gen_a_mark.py`); intended favicon/app-icon use. Rejected: wider crop
+including ghost `d` bboxes (A shrinks, composition drifts), shifted framing
+(A pushed off-centre).
+
 ## 4. Measured facts — do not re-derive these
 
 All measured 2026-12-26 unless noted. Re-verify anything DNS/DNSSEC-looking
@@ -367,6 +378,15 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2c: A-cluster app mark → D-14
+
+- `gen_a_mark.py`: square crop of fan5-lin around the A cluster (measured
+  glyph bboxes: a x144–318 y324–483, d x353–526 y255–484). Two framing
+  attempts rejected (too-wide with ghost d bboxes; shifted off-centre) before
+  matching the user's reference crop.
+- Promoted `WINNER/adfrad-mark-a--{ink,white}.svg` + previews/PNGs; README +
+  D-14 recorded.
 
 ### 2026-12-27 — session 2b: vertical fan wordmark iteration → D-13 winner
 
