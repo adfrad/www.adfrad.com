@@ -362,6 +362,9 @@ gets a command in this file or in the session log.
 - §4 new subsection: agent host is **evo-x3** (192.168.0.201); image pipeline
   + ComfyUI live on **ubuai** (192.168.0.200), ssh key auth verified, ComfyUI
   reachable by port when running. §7.1 (push) found already done — struck.
+- evo-x3 has no gh/https git creds but its ssh key auths to GitHub as `adfrad`
+  → `origin` switched to `git@github.com:adfrad/www.adfrad.com.git`; repo-local
+  git identity set (`adam <adam@adfrad.com>`, matching prior commits).
 
 **Next session:** §7.3 URL scheme decision (needs user), wordmark iteration
 (on ubuai), then site build.
