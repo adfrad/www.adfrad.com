@@ -386,6 +386,9 @@ gets a command in this file or in the session log.
 
 | Bug | Cause | Fix |
 |---|---|---|
+| Pages build failed in 2.7 s after the 5col pass | `build_site.py` read `experiments/_wordmark_stack/duck-fan--5col.svg` — `experiments/_*/` is gitignored, so the file never existed on the runner | generator derives the fan from the committed WINNER path; rule: build inputs must be in the repo |
+| `<password>`-style placeholders invisible on live posts | raw `<password>` in body text parsed by browsers as an unknown element | cmdify() escapes command blocks; placeholders now render |
+| Copy button overlapped long command lines | absolute-positioned button over `overflow-x:auto` pre | `pre.cmd` gets `padding-right:4.5rem` + `white-space:pre-wrap` |
 | Image dedupe silently did nothing (70 "unique" files, reuse count 1) | Blogger URL regex treated `/img/b/<ns>/` as the base; the upload-id is its own segment, so every size variant grouped alone | base now includes the upload-id segment (`fetch_images.py` BLOGGER_RE) |
 | Vectorised wordmark rendered as a solid black rectangle | "largest path = ground" heuristic — a plain rect is a *short* path string; the letters are the long ones, so a letter got dropped and the ground got inked | ground identified as vtracer's stacked path 0 (assert fill == measured bg), then everything merged into one even-odd path |
 | IoU audit reported 0.08 for a visually perfect SVG | cropped viewBox stretched over full-canvas mask — coordinate mismatch, not geometry error | compare in matching coordinates (crop mask to viewBox rect) |
@@ -422,6 +425,28 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2i: 5col accent pass, command boxes, image wrap
+
+- Hero + 404 now use the **5-colour fan** with per-mode CSS vars
+  (`--fan1..5`): light amber→ink ramp, dark duck-yellow→cream ramp — every
+  layer visible on both grounds. Built from the frozen WINNER path inside
+  `build_site.py` (self-contained).
+- **Command boxes**: `cmdify()` groups command-looking text blocks
+  (heuristic: known CLI verbs, `<placeholder>`s, prompts, long hex, leading
+  space; real-tag whitelist protects markup) into `<pre class="cmd">` —
+  mono, coral edge, copy button (`site.js`). 14 posts boxed; existing `<pre>`
+  untouched. Side fix: escaping inside boxes reveals `<password>`-style
+  placeholders browsers had been swallowing as fake tags since migration.
+- **Images** float left with text wrap (`max-width:min(52%,460px)`),
+  full-width block under 640 px.
+- Pages build `fd99cc45` FAILED: generator read gitignored
+  `experiments/_*` scratch files — runner only has the repo. Fixed by
+  deriving the fan in-repo (`972415ef` success). Rule: build inputs must be
+  committed.
+- Verified live via Playwright (ubuai; had to `pkill -x chrome` — 26 leaked
+  processes; run one mode per invocation): 5col hero both modes, cisco cmd
+  boxes + copy, image wrap. Shots `v3-*.png`.
 
 ### 2026-12-27 — session 2h: graphical redesign — hero, panels, search
 
