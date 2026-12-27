@@ -26,12 +26,12 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 | Raw scrape | `archive/pages/` — all 74 rendered post pages (Chrome UA, polite pacing, 0 failures) + `scrape.log` |
 | Images | `assets-src/images/` — **67/70** downloaded (3 dead Google-Chart QRs, permanently gone upstream); `image-map.json` maps every URL → local file |
 | Clean content | `content/posts/` — 74 posts as `{slug}.json` (front-matter + cleaned semantic HTML) + `{slug}.html`; `content/index.json` |
-| Logo | **Vertical fan variant APPROVED (D-13)** — `WINNER/adfrad-wordmark-vertical--{ink,white}.svg`, transparent bg; **A-cluster app mark APPROVED (D-14)** — `WINNER/adfrad-mark-a--{ink,white}.svg` (favicon/app-icon). Horizontal mark remains primary. Route selection still open per D-12 until user re-locks. |
+| Logo | **Vertical fan variant APPROVED (D-13)** — `WINNER/adfrad-wordmark-vertical--{ink,white}.svg`, transparent bg; **A-cluster app mark APPROVED (D-15)** — `WINNER/adfrad-mark-a--{ink,white}.svg` (favicon/app-icon, `a` glyph only). Horizontal mark remains primary. Route selection still open per D-12 until user re-locks. |
 | Content scope | **DECIDED (D-11)** — all 74 posts migrate, each tagged with an `era` bucket (`2009-2012` / `2013-2016` / `2017-2019`); all 67 local screenshots kept. |
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
 | Target host | Cloudflare Pages — **project not created yet** |
-| Decisions made | D-01…D-14 (D-10 superseded by D-12; D-13/D-14 approve vertical + A-mark) |
+| Decisions made | D-01…D-15 (D-10 superseded by D-12; D-13/D-15 approve vertical + A-mark) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
 
 ## 2. Locked constraints (inherited, do not re-litigate)
@@ -239,6 +239,17 @@ fills. Promoted to `WINNER/adfrad-mark-a--{ink,white}.svg` (generator
 including ghost `d` bboxes (A shrinks, composition drifts), shifted framing
 (A pushed off-centre).
 
+### D-15 · A app mark corrected: only the `a` glyph, no ghost `d` (2026-12-27)
+User: *"the mark-a-* files still have the parts of the d showing, I just want
+the a showing"* — supersedes D-14's crop approach. The mark is now built from
+the initial `a` glyph alone (WINNER path subpaths 2+6 = outer contour +
+counter, identified by per-contour alpha-bbox rendering; note: measure
+alpha, not luminance — transparent PNGs read as all-ink in L mode), fanned
+5× like fan5-lin (90/67.5/45/22.5/0° about (231,403), opacity
+1/.5/.33/.21/.13), square transparent viewBox centred on the cluster.
+`WINNER/adfrad-mark-a--{ink,white}.svg` replaced; generator `gen_a_mark.py`
+asserts subpath structure so a re-vectorised base can't pass silently.
+
 ## 4. Measured facts — do not re-derive these
 
 All measured 2026-12-26 unless noted. Re-verify anything DNS/DNSSEC-looking
@@ -378,6 +389,15 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2d: A app mark rebuilt from the `a` glyph alone → D-15
+
+- D-14 crop left ghost `d` fragments in frame (user rejected). Rebuilt as
+  five fanned copies of the extracted `a` glyph (subpaths 2+6 of the WINNER
+  path, located via per-contour alpha-bbox render on ubuai).
+- WINNER `adfrad-mark-a--{ink,white}.svg` + previews/PNGs replaced; README +
+  D-15 recorded. Gotcha logged: RGBA→L conversion makes transparent px read
+  as ink; measure the alpha channel.
 
 ### 2026-12-27 — session 2c: A-cluster app mark → D-14
 
