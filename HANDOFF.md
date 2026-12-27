@@ -343,6 +343,7 @@ duckgoesquack D-16/D-23 is the precedent: subdomain first, apex later, and
 | `gh` | authed as `adfrad`, scopes `repo,workflow,read:org,gist`; git credential helper wired |
 | `cf` CLI | on PATH via nvm node 26; `cf whoami` → authenticated, `adam@adfrad.com`, OAuth token at `~/.config/cloudflare/config/default.json`. duckgoesquack note: **token expires same-day** — expect `cf login` each session. |
 | Image pipeline | venv `~/.venvs/dgq/bin/python` (PIL, numpy, scipy, vtracer, cairosvg); ComfyUI `127.0.0.1:8188`; models in `/home/adam/ComfyUI-Shared/`. Working models: Z-Image Turbo (drafts ~10 s), Qwen-Image 2.1 int8 (finals, ≤1328 px). Details: `LEARNINGS.md` §1. |
+| `cf` CLI | **On evo-x3 now** (2026-12-27): `cf@1.4.0` via `~/.npm-global/bin/cf`; OAuth token copied from ubuai to `~/.config/cloudflare/config/default.json` (mode 600) — `cf whoami` → tokenValid true. `wrangler` 4.177 also at `~/.npm-global/bin`. ubuai copy remains at `~/.nvm/versions/node/v26.8.1/bin/cf`. duckgoesquack note: **tokens can lapse** — if invalid, re-copy from ubuai or `cf login`. |
 | Pages deploy recipe | duckgoesquack D-15/D-20/D-22 is the full working recipe: build cmd stages by exclusion; `path_includes: ["*"]` (**never `[]`** — that silently skips every git build); GitHub App must be installed+authorized. |
 
 ### Compute hosts (measured 2026-12-27) — do not confuse these
