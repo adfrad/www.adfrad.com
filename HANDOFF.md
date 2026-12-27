@@ -26,12 +26,13 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 | Raw scrape | `archive/pages/` — all 74 rendered post pages (Chrome UA, polite pacing, 0 failures) + `scrape.log` |
 | Images | `assets-src/images/` — **67/70** downloaded (3 dead Google-Chart QRs, permanently gone upstream); `image-map.json` maps every URL → local file |
 | Clean content | `content/posts/` — 74 posts as `{slug}.json` (front-matter + cleaned semantic HTML) + `{slug}.html`; `content/index.json` |
-| Logo | **Vertical fan variant APPROVED (D-13)** — `WINNER/adfrad-wordmark-vertical--{ink,white}.svg`, transparent bg; **A-cluster app mark APPROVED (D-15)** — `WINNER/adfrad-mark-a--{ink,white}.svg` (favicon/app-icon, `a` glyph only). Horizontal mark remains primary. Route selection still open per D-12 until user re-locks. |
+| Logo | **LOCKED (D-16 re-lock closes D-12)** — `WINNER/`: horizontal primary, vertical fan (D-13), A app mark (D-15); all transparent-ground. Path data frozen; fill-swap only. |
+| URL scheme | **DECIDED (D-17)** — clean `/slug/` canonicals + root `_redirects` 301 map from Blogger `/YYYY/MM/slug.html` (74 lines, generated at build time). |
 | Content scope | **DECIDED (D-11)** — all 74 posts migrate, each tagged with an `era` bucket (`2009-2012` / `2013-2016` / `2017-2019`); all 67 local screenshots kept. |
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
 | Target host | Cloudflare Pages — **project not created yet** |
-| Decisions made | D-01…D-15 (D-10 superseded by D-12; D-13/D-15 approve vertical + A-mark) |
+| Decisions made | D-01…D-17 (D-10 superseded by D-12; D-16 re-locks; D-13/D-15 approve vertical + A-mark) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
 
 ## 2. Locked constraints (inherited, do not re-litigate)
@@ -250,6 +251,27 @@ alpha, not luminance — transparent PNGs read as all-ink in L mode), fanned
 `WINNER/adfrad-mark-a--{ink,white}.svg` replaced; generator `gen_a_mark.py`
 asserts subpath structure so a re-vectorised base can't pass silently.
 
+### D-16 · Wordmark RE-LOCKED — D-12 iteration round closed (2026-12-27)
+User approved the lock with all three marks settled: horizontal primary
+(`adfrad-wordmark.svg`, route Bv1), vertical fan (`adfrad-wordmark-vertical--
+{ink,white}.svg`, D-13), A app mark (`adfrad-mark-a--{ink,white}.svg`, D-15),
+all in `WINNER/`, all transparent-ground. Path data is frozen: no route
+re-selection, no re-tracing, no path edits — variants by fill-swap only
+(`make_colour_variants.py`). Any future change requires a new superseding
+D-nn with a reason. Working palette stays ink `#111112` / `#FFFFFF` until
+site typography/palette decisions build on it.
+
+### D-17 · URL scheme: clean `/slug/` canonicals + `_redirects` 301 map (2026-12-27)
+User picked the recommendation. Posts live at `https://www.adfrad.com/<slug>/`
+(Pages serves extensionless canonicals; their D-21 precedent). Every old
+Blogger path `/YYYY/MM/slug.html` gets a 301 in a root `_redirects` file —
+74 lines, scriptable from `content/index.json` (each entry carries the
+original `url` + `slug`); generate at build time so it can never drift from
+content. Static pages (when they exist) follow the same rule. Canonical tags
+on every page = the clean URL. **Rejected:** reproducing Blogger paths as
+canonicals (decade-old date-stamped URLs forever, against duckgoesquack
+house style); no-redirect option (throws away a decade of inbound links).
+
 ## 4. Measured facts — do not re-derive these
 
 All measured 2026-12-26 unless noted. Re-verify anything DNS/DNSSEC-looking
@@ -359,21 +381,14 @@ gets a command in this file or in the session log.
 2. **~~Decide content scope~~ DONE session 2 → D-11** — all 74 posts migrate,
    era-tagged (`era` field live in `content/`); all screenshots kept (already
    local, no new fetching).
-3. **Decide URL scheme.** Blogger URLs are `/YYYY/MM/slug.html`. Options:
-   (a) reproduce that path on Pages so old links survive unchanged;
-   (b) clean URLs (`/slug/`) + `_redirects` 301 map from the old paths
-   (Pages supports `_redirects`; the map is 74 lines, scriptable from
-   `manifest.csv`). Recommendation: (b) — duckgoesquack precedent is
-   extensionless canonicals, and a 301 map is the professional move for a
-   domain with a decade of inbound links. Needs a D-nn.
+3. **~~Decide URL scheme~~ DONE session 2e → D-17** — clean `/slug/` +
+   generated `_redirects` 301 map. Build step must emit `_redirects` from
+   `content/index.json`.
 4. **~~Build the extraction pipeline~~ DONE session 1** — `tools/extract_posts.py`
    + `tools/fetch_images.py` produce `content/` and `assets-src/`.
-5. **Design & brand — vertical fan variant approved (D-13); mark not
-   re-locked.** `WINNER/adfrad-wordmark-vertical--{ink,white}.svg` (transparent)
-   + horizontal primary are both settled assets; route selection stays open
-   per D-12 until the user re-locks. Still open: page palette + typography for
-   the site itself (working ink `#111112` on light / `#FFFFFF` on dark per
-   `WINNER/COLOURS.md`).
+5. **Design & brand — wordmark LOCKED (D-16).** Open: page palette +
+   typography for the site itself (working ink `#111112` on light /
+   `#FFFFFF` on dark per `WINNER/COLOURS.md`).
 6. **Create the Pages project** following duckgoesquack D-15/D-20/D-22 exactly
    (stage-by-exclusion build cmd, `path_includes: ["*"]`, `path_excludes`
    covering `inventory/*`, `experiments/*`, `tools/*`, `*.md`). Include
@@ -389,6 +404,13 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2e: wordmark re-locked, URL scheme decided
+
+- **D-16**: user approved formal re-lock (all three marks settled); D-12
+  iteration round closed. Path data frozen, fill-swap only.
+- **D-17**: user picked clean `/slug/` URLs + generated `_redirects` 301 map
+  from the 74 Blogger paths.
 
 ### 2026-12-27 — session 2d: A app mark rebuilt from the `a` glyph alone → D-15
 

@@ -1,8 +1,8 @@
 # WINNER — adfrad wordmark
 
-**Status: horizontal mark remains the primary mark; a vertical fan variant
-was user-approved 2026-12-27 (HANDOFF D-13, superseding the D-10 lock which
-D-12 lifted).** Do not edit path data; fill-swap only.
+**Status: LOCKED (HANDOFF D-16, 2026-12-27) — three settled marks: the
+horizontal primary below, the vertical fan (D-13), and the A app mark
+(D-15). Path data frozen; fill-swap only.**
 
 **`adfrad-wordmark.svg` is the mark.** Route B (mirror-bowls), variation v1,
 seed 20413469, rendered by Qwen-Image 2.1 int8 at 1328×768 on 2026-12-26,
