@@ -52,7 +52,19 @@ def inline_svg(path, cls):
     inner = "".join(re.findall(r"<path[^>]*>", body))
     return f'<svg class="{cls}" viewBox="{vb}" aria-hidden="true">{inner}</svg>'
 
-MARK_SVG = FAN_SVG = A_SVG = ""
+MARK_SVG = FAN_SVG = FAN5_SVG = A_SVG = ""
+
+def fan5col_svg():
+    """5-colour fan with per-layer CSS vars so each mode gets a visible set."""
+    body = (ROOT / "experiments/_wordmark_stack/duck-fan--5col.svg").read_text()
+    vb = re.search(r'viewBox="([^"]+)"', body).group(1)
+    paths = re.findall(r"<path[^>]*>", body)
+    assert len(paths) == 5
+    # file order is back->front -> vars fan5..fan1
+    for n, p in enumerate(paths, 1):
+        paths[n - 1] = re.sub(r'fill="[^"]*"', f'fill="var(--fan{6-n})"', p)
+    return (f'<svg class="fan" viewBox="{vb}" aria-hidden="true">'
+            + "".join(paths) + "</svg>")
 
 def page(title, desc, body, path, noindex=False):
     canon = f"{SITE}/{path}".rstrip("/")
@@ -79,16 +91,76 @@ def page(title, desc, body, path, noindex=False):
 </main>
 <footer><span class="foot-mark">{A_SVG}</span> adfrad — sysadmin field notes,
 2009–2019 · migrated intact from Blogger</footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
 """
 
 def rewrite_body(body_html, url_to_slug):
     body_html = body_html.replace('src="assets/images/', 'src="/assets/images/')
-    return re.sub(
+    body_html = re.sub(
         r'href="https?://(?:www\.)?adfrad\.com(/[^"]*)"',
         lambda m: f'href="/{url_to_slug[m.group(1)]}"' if m.group(1) in url_to_slug else m.group(0),
         body_html)
+    return cmdify(body_html)
+
+
+CMD_START = re.compile(
+    r"^(enable|username|password|line|service|no|ip|interface|router|access-class"
+    r"|global|static|sudo|apt|apt-get|yum|dnf|systemctl|chmod|chown|cd|mkdir|echo"
+    r"|cat|vim|nano|iptables|ssh|scp|git|python|pip|curl|wget|mount|umount|fdisk"
+    r"|dd|grep|sed|awk|export|source|exit|write|copy|banner|hostname|crypto|domain"
+    r"|logging|snmp|ntp|vlan|switchport|permit|deny|class|policy|access-list|isakmp"
+    r"|transform|bgp|ospf|key|peer|group|mode|auth|vrf|route|nat|pat|object|same"
+    r"-security|nat-control|crypto)\b")
+
+def is_cmd(line):
+    """Heuristic: a line the reader should type (config/CLI), not prose.
+    Must contain no HTML tags (checked by caller) and no sentence punctuation
+    at the end. Leading whitespace (kept by the extractor) counts as a signal."""
+    s = line.strip()
+    if not s or len(s) > 120 or re.search(r"[.!?:,]$", s):
+        return False
+    return bool(
+        ("<" in s and ">" in s) or re.search(r"[0-9a-fA-F]{16,}", s)
+        or re.match(r"^(\S+[#>$]\s|[$#>]\s)", s) or CMD_START.match(s)
+        or line != line.lstrip())
+
+REAL_TAG = re.compile(r"</?(?:a|img|pre|code|b|strong|i|em|u|h[1-6]|ul|ol|li"
+                      r"|table|tr|td|th|tbody|thead|blockquote|small|hr|p)\b")
+
+def cmdify(body):
+    """Wrap runs of command-looking text blocks in <pre class=cmd> boxes.
+    Existing <pre> blocks are protected. Escaping inside the box also fixes
+    <placeholder> text the browser used to swallow as a fake tag."""
+    parts = re.split(r"(<pre.*?</pre>)", body, flags=re.S)
+    for i, part in enumerate(parts):
+        if i % 2:
+            continue
+        blocks = re.split(r"\n\n+", part)
+        out, j = [], 0
+        while j < len(blocks):
+            b = blocks[j]
+            lines = [l for l in b.split("\n") if l.strip()]
+            if lines and not REAL_TAG.search(b) and all(is_cmd(l) for l in lines):
+                group = [b]
+                j += 1
+                while j < len(blocks):
+                    nb = blocks[j]
+                    nl = [l for l in nb.split("\n") if l.strip()]
+                    if nl and not REAL_TAG.search(nb) and all(is_cmd(l) for l in nl):
+                        group.append(nb)
+                        j += 1
+                    else:
+                        break
+                joined = "\n".join(g.strip("\n") for g in group)
+                out.append('<pre class="cmd">'
+                           + html_mod.escape(joined, quote=False) + "</pre>")
+            else:
+                out.append(b)
+                j += 1
+        parts[i] = "\n\n".join(out)
+    return "".join(parts)
 
 def card(p):
     return f"""<a class="card" href="/{p['slug']}/index.html">
@@ -100,7 +172,7 @@ def card(p):
         "</span></a>"
 
 def build():
-    global MARK_SVG, FAN_SVG, A_SVG
+    global MARK_SVG, FAN_SVG, FAN5_SVG, A_SVG
     posts = json.loads((CONTENT / "index.json").read_text())
     posts.sort(key=lambda p: p["published"], reverse=True)
     for p in posts:
@@ -117,6 +189,7 @@ def build():
 
     MARK_SVG = inline_svg(WINNER / "adfrad-wordmark.svg", "mark")
     FAN_SVG = inline_svg(WINNER / "adfrad-wordmark-vertical--ink.svg", "fan")
+    FAN5_SVG = fan5col_svg()
     A_SVG = inline_svg(WINNER / "adfrad-mark-a--ink.svg", "amark")
 
     if OUT.exists():
@@ -157,7 +230,7 @@ def build():
 Android root jobs to Graylog ports. Every post kept exactly as published,
 era-tagged, and searchable.</p>
 </div>
-<div class="hero-mark">{FAN_SVG}</div>
+<div class="hero-mark">{FAN5_SVG}</div>
 </section>
 <section class="search-wrap" id="search">
 <input id="q" type="search" placeholder="search 74 posts — try “exchange”, “cisco”, “android”…"
@@ -180,6 +253,7 @@ era-tagged, and searchable.</p>
     (OUT / "assets/search.json").write_text(
         json.dumps(idx_data, ensure_ascii=False, separators=(",", ":")))
     (OUT / "assets/search.js").write_text(SEARCH_JS)
+    (OUT / "assets/site.js").write_text(SITE_JS)
 
     # ---- labels
     (OUT / "labels").mkdir()
@@ -205,7 +279,7 @@ era-tagged, and searchable.</p>
     # ---- 404, redirects, headers, sitemap, robots
     (OUT / "404.html").write_text(
         page("Not found", "Page not found.",
-             f'<div class="nf">{FAN_SVG}<div><h1>404</h1><p>That page isn\'t here. '
+             f'<div class="nf">{FAN5_SVG}<div><h1>404</h1><p>That page isn\'t here. '
              '<a href="/index.html">← the archive</a> might have what you want.</p></div></div>',
              "404", noindex=True))
     reds = ["# Blogger-era paths -> clean URLs (D-17). Generated by tools/build_site.py."]
@@ -230,6 +304,22 @@ era-tagged, and searchable.</p>
     (OUT / "assets/site.css").write_text(STYLE)
     n = sum(1 for _ in OUT.rglob("*.html"))
     print(f"built {n} html pages -> {OUT}")
+
+SITE_JS = """
+document.querySelectorAll('pre').forEach(pre => {
+  const btn = document.createElement('button');
+  btn.className = 'copybtn'; btn.type = 'button'; btn.textContent = 'copy';
+  btn.setAttribute('aria-label', 'Copy code to clipboard');
+  btn.addEventListener('click', async () => {
+    const text = [...pre.childNodes].filter(n => n !== btn)
+      .map(n => n.textContent).join('');
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'copied ✓'; }
+    catch { btn.textContent = 'select + ctrl-c'; }
+    setTimeout(() => btn.textContent = 'copy', 1500);
+  });
+  pre.appendChild(btn);
+});
+"""
 
 SEARCH_JS = """
 (async function(){
@@ -311,6 +401,24 @@ a{color:var(--accent)} a:hover{color:var(--accent2)}
 .chip{font:400 .68rem var(--mono);background:var(--code-bg);border-radius:3px;
  padding:.12rem .45rem;color:var(--muted)}
 .chip.era{color:var(--accent2);border:1px solid var(--border)}
+/* 5-colour fan vars: front->back, tuned per mode so every layer is visible */
+:root{--fan1:#D97706; --fan2:#EA580C; --fan3:#9C9588; --fan4:#14161A; --fan5:#57534E;}
+@media (prefers-color-scheme: dark){:root{--fan1:#FFC61A; --fan2:#FF6B4A;
+  --fan3:#9C9588; --fan4:#F5F2EB; --fan5:#3F4550;}}
+.hero-mark .fan{color:var(--brand)}
+/* command boxes */
+pre.cmd{position:relative;border:1px solid var(--border);
+ border-left:3px solid var(--accent2);padding-right:4.5rem;white-space:pre-wrap}
+pre{position:relative}
+.copybtn{position:absolute;top:.45rem;right:.45rem;font:600 .65rem var(--mono);
+ background:var(--surface);border:1px solid var(--border);border-radius:4px;
+ padding:.2rem .5rem;cursor:pointer;color:var(--muted)}
+.copybtn:hover{color:var(--accent);border-color:var(--accent)}
+/* images: text wraps around, image left-aligned */
+.post-body img{float:left;margin:.4rem 1.4rem .9rem 0;max-width:min(52%,460px)}
+.post-body::after{content:"";display:block;clear:both}
+@media (max-width:640px){.post-body img{float:none;display:block;max-width:100%;
+ margin:.75rem 0}}
 /* posts */
 article{max-width:72ch}
 .era{background:var(--code-bg);border-left:3px solid var(--accent);padding:.5rem .75rem;
