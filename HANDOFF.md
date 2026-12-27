@@ -31,7 +31,7 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 | Content scope | **DECIDED (D-11)** — all 74 posts migrate, each tagged with an `era` bucket (`2009-2012` / `2013-2016` / `2017-2019`); all 67 local screenshots kept. |
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
-| Target host | Cloudflare Pages — **LIVE at https://adfrad.pages.dev** (project `adfrad`, git-connected to `adfrad/www.adfrad.com`, build `python3 tools/build_site.py` → `dist`). `_headers` noindexes pages.dev; Blogger still serves the real domain until cutover. |
+| Target host | Cloudflare Pages — **LIVE at https://dev.adfrad.com** (and `adfrad.pages.dev`); project `adfrad`, git-connected to `adfrad/www.adfrad.com`, build `python3 tools/build_site.py` → `dist`. `_headers` noindexes every hostname (correct for dev; **must be deleted at www cutover**). Blogger still serves `www` until cutover. |
 | Site direction | **DECIDED (D-18)** — Terminal Editorial: IBM Plex Sans + JetBrains Mono (self-hosted), duckgoesquack palette adapted for light+dark; wordmark colour variants awaiting user pick. |
 | Decisions made | D-01…D-18 (D-10 superseded by D-12; D-16 re-locks; D-13/D-15 approve vertical + A-mark) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
@@ -315,6 +315,7 @@ before acting on it; domains move.
 | `adfrad.com` NS | `ns-cloud-c{1..4}.googledomains.com` | domain at **Google Domains** (now Squarespace Domains) |
 | `adfrad.com` A | `198.49.23.144` → `server: Squarespace`, 301 → `http://www.adfrad.com` | apex is Squarespace **forwarding** to www |
 | `www.adfrad.com` | CNAME → `ghs.google.com` → `142.251.29.121` | Blogger |
+| `dev.adfrad.com` | CNAME → `adfrad.pages.dev` (added 2026-12-27, session 2j) | Pages dev host, noindex via `_headers`, GTS cert |
 
 **Cutover implication (not yet a decision):** a Pages subdomain attach for `www`
 is a plain CNAME change — doable at Google Domains without touching NS. The
@@ -415,9 +416,11 @@ gets a command in this file or in the session log.
    internal dirs). `_headers` noindex-until-cutover in place — **must be
    deleted at domain attach**.
 7. **Domain cutover plan** (needs explicit user go-ahead): `www` CNAME
-   `ghs.google.com` → `adfrad.pages.dev` at Google Domains; delete `_headers`;
-   apex decision deferred (duckgoesquack D-16). Verify redirects + 404 on the
-   real domain after.
+   `ghs.google.com` → `adfrad.pages.dev` at Google Domains; delete `_headers`
+   (**otherwise the real site is noindexed**); apex decision deferred
+   (duckgoesquack D-16). `dev.adfrad.com` is DONE (session 2j) and keeps the
+   noindex — same pattern as duckgoesquack D-23. Verify redirects + 404 on
+   the real domain after.
 8. **Optional belt-and-braces:** also take Blogger's official export
    (Settings → "Export blog" → XML, needs browser login) and store alongside
    `inventory/` if obtainable.
@@ -425,6 +428,16 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2j: dev.adfrad.com attached to Pages
+
+- `cf pages domains create adfrad --name dev.adfrad.com`; user added CNAME
+  `dev → adfrad.pages.dev` at Google Domains (no NS move needed for a
+  subdomain — duckgoesquack precedent). Google Trust Services cert issued in
+  ~3 min.
+- Verified: home/post 200, Blogger-path 301, 404, valid cert
+  (issuer GTS WE6), `x-robots-tag: noindex, nofollow` present — correct for
+  the dev host; `_headers` must be deleted at www cutover.
 
 ### 2026-12-27 — session 2i: 5col accent pass, command boxes, image wrap
 
