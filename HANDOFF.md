@@ -32,7 +32,8 @@ live originals at `/scripts/duckgoesquack` and `/home/adam/sites/duckgoesquack`.
 | Comments | Hidden from the blog → nothing to migrate |
 | Target repo | `adfrad/www.adfrad.com` on GitHub — pushed (see §8 session 1) |
 | Target host | Cloudflare Pages — **project not created yet** |
-| Decisions made | D-01…D-17 (D-10 superseded by D-12; D-16 re-locks; D-13/D-15 approve vertical + A-mark) |
+| Site direction | **DECIDED (D-18)** — Terminal Editorial: IBM Plex Sans + JetBrains Mono (self-hosted), duckgoesquack palette adapted for light+dark; wordmark colour variants awaiting user pick. |
+| Decisions made | D-01…D-18 (D-10 superseded by D-12; D-16 re-locks; D-13/D-15 approve vertical + A-mark) |
 | Verification harness | none yet — adopt duckgoesquack's `tools/check.js` pattern when the site exists |
 
 ## 2. Locked constraints (inherited, do not re-litigate)
@@ -272,6 +273,22 @@ on every page = the clean URL. **Rejected:** reproducing Blogger paths as
 canonicals (decade-old date-stamped URLs forever, against duckgoesquack
 house style); no-redirect option (throws away a decade of inbound links).
 
+### D-18 · Site direction: Terminal Editorial + duckgoesquack palette (2026-12-27)
+ui-ux-pro-max skill searches (all DB matches, no fabrication): style
+*Minimalism & Swiss Style*, pairing *Developer Mono* (IBM Plex Sans body +
+JetBrains Mono code/meta), pattern *Scroll-Triggered Storytelling* rejected
+as too gimmicky for a fixes archive. User picked **Terminal Editorial**.
+Accent: user directed the **duckgoesquack palette** (duck yellow `#FFC61A`,
+warm coral `#FF6B4A`, deep ink `#14161A`, elevated charcoal `#232731`, warm
+cream `#F5F2EB`, sandstone `#9C9588` —
+`reference/duckgoesquack-brand/modern_indie_dark_mode_palette.md`), adapted
+for visibility on adfrad's light+dark modes; their rules carry over (never
+cream-on-yellow; 60-30-10). Wordmark colour variants in every palette colour
++ a 5-colour-per-layer fan and A-mark generated for evaluation in
+`experiments/_wordmark_stack/duck-{fan,a}--*.svg` (transparent; generator
+`gen_duck_colours.py`); user picks before site tokens are frozen. Fonts
+self-hosted (OFL), no third-party runtime requests.
+
 ## 4. Measured facts — do not re-derive these
 
 All measured 2026-12-26 unless noted. Re-verify anything DNS/DNSSEC-looking
@@ -404,6 +421,16 @@ gets a command in this file or in the session log.
 ## 8. Session log
 
 **Append new entries at the top. Never rewrite an existing one.**
+
+### 2026-12-27 — session 2f: installed ui-ux-pro-max skill; direction = Terminal Editorial
+
+- Installed `@giljae/pi-ui-ux-pro-max` (pi-package port of the MIT
+  ui-ux-pro-max-skill; reviewed tarball: data + py scripts only).
+- Design-system + domain searches → user picked **Terminal Editorial**
+  (IBM Plex Sans + JetBrains Mono) and duckgoesquack palette → D-18.
+- Generated duck-palette variants of vertical fan AND A mark (6 single-colour
+  + 1 five-colour-per-layer each, transparent), sheets composited on
+  `#FAFAFA`/`#14161A`. Awaiting user colour pick.
 
 ### 2026-12-27 — session 2e: wordmark re-locked, URL scheme decided
 
